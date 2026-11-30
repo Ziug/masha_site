@@ -1,47 +1,42 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Check, ChevronDown, Copy, ExternalLink, Send } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Copy, ExternalLink, Send } from 'lucide-react';
 import autumnIvyBranch from '../assets/flora/autumn_ivy_branch.png';
-import purpleParrotTulips from '../assets/flora/purple_parrot_tulips.png';
-import { SITE_CONFIG, type Dictionary, type Locale } from '../config/siteConfig';
+import trailingHeartleafVine from '../assets/flora/trailing_heartleaf_vine.png';
+import { COPY, SITE_CONFIG } from '../config/siteConfig';
+import { BotanicStepBar } from './BotanicStepBar';
 import { BotanicalDrift } from './BotanicalDrift';
+import { EngravedCorners, LaceDivider } from './EngravedOrnaments';
 
-interface BookingProps {
-  locale: Locale;
-  t: Dictionary;
-}
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
-const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
-
-export function Booking({ locale, t }: BookingProps) {
+export function Booking() {
   const prefersReduced = useReducedMotion();
-  const [placement, setPlacement] = useState('');
-  const [size, setSize] = useState('');
+  const [step, setStep] = useState(0);
+  const [stepDir, setStepDir] = useState(1);
+
   const [direction, setDirection] = useState('');
+  const [size, setSize] = useState('');
+  const [placement, setPlacement] = useState('');
   const [timing, setTiming] = useState('');
   const [details, setDetails] = useState('');
-  const [previewOpen, setPreviewOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const filledCount = useMemo(() => {
-    let count = 0;
-    if (direction) count += 1;
-    if (placement.trim()) count += 1;
-    if (size) count += 1;
-    if (timing.trim()) count += 1;
-    if (details.trim()) count += 1;
-    return count;
-  }, [direction, placement, size, timing, details]);
+  const goToStep = (next: number) => {
+    const clamped = Math.max(0, Math.min(COPY.booking.steps.length - 1, next));
+    setStepDir(clamped >= step ? 1 : -1);
+    setStep(clamped);
+  };
 
   const assembledMessage = useMemo(() => {
-    const lines = [t.booking.templateGreeting];
-    if (direction) lines.push(`${t.booking.templateType}: ${direction}`);
-    if (placement.trim()) lines.push(`${t.booking.templatePlacement}: ${placement.trim()}`);
-    if (size) lines.push(`${t.booking.templateSize}: ${size}`);
-    if (timing.trim()) lines.push(`${t.booking.templateWhen}: ${timing.trim()}`);
-    if (details.trim()) lines.push(`${t.booking.templateDetails}: ${details.trim()}`);
+    const lines: string[] = [COPY.booking.templateGreeting];
+    if (direction) lines.push(`${COPY.booking.templateType}: ${direction}`);
+    if (size) lines.push(`${COPY.booking.templateSize}: ${size}`);
+    if (placement.trim()) lines.push(`${COPY.booking.templatePlacement}: ${placement.trim()}`);
+    if (timing.trim()) lines.push(`${COPY.booking.templateWhen}: ${timing.trim()}`);
+    if (details.trim()) lines.push(`${COPY.booking.templateDetails}: ${details.trim()}`);
     return lines.join('\n');
-  }, [direction, placement, size, timing, details, t.booking]);
+  }, [direction, size, placement, timing, details]);
 
   const telegramDirectUrl = useMemo(() => {
     const base = SITE_CONFIG.socials.telegramUrl;
@@ -71,309 +66,341 @@ export function Booking({ locale, t }: BookingProps) {
     window.open(telegramDirectUrl, '_blank', 'noopener,noreferrer');
   };
 
+  const handleInstagramWithTemplate = async (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    await copyMessage();
+    window.open(SITE_CONFIG.socials.instagramUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  const stepVariants = prefersReduced
+    ? {
+        enter: { opacity: 0 },
+        center: { opacity: 1 },
+        exit: { opacity: 0 },
+      }
+    : {
+        enter: (dir: number) => ({ opacity: 0, x: dir > 0 ? 14 : -14 }),
+        center: { opacity: 1, x: 0 },
+        exit: (dir: number) => ({ opacity: 0, x: dir > 0 ? -14 : 14 }),
+      };
+
+  const hasStep2Input = Boolean(placement.trim() || timing.trim() || details.trim());
+
   return (
     <section
       id="booking"
       aria-labelledby="booking-heading"
-      className="relative overflow-hidden border-t border-border-bark/80 bg-bark-espresso py-20 sm:py-28 lg:py-32"
+      className="relative overflow-hidden bg-forest-deep pt-12 pb-24 sm:pt-16 sm:pb-32"
     >
-      <div aria-hidden="true" className="espresso-glow pointer-events-none absolute inset-0" />
+      <LaceDivider className="mb-16 px-5 sm:mb-20" />
 
-      {/* Botanical Margins: Autumn Ivy (Left) & Dried Burgundy Tulips (Right) */}
       <BotanicalDrift
         src={autumnIvyBranch}
         origin="bottom left"
         variant="slow"
-        parallax={24}
+        parallax={22}
         className="absolute -bottom-10 -left-14 z-0 hidden w-56 opacity-45 lg:block"
       />
       <BotanicalDrift
-        src={purpleParrotTulips}
+        src={trailingHeartleafVine}
         origin="top right"
         variant="alt"
-        parallax={26}
-        className="absolute top-14 -right-14 z-0 hidden w-56 opacity-45 lg:block"
+        parallax={20}
+        className="absolute top-16 -right-12 z-0 hidden w-52 opacity-40 lg:block"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Direct Zero-Friction DM Actions */}
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-8">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-12">
+          {/* Left: Direct Zero-Friction Chat Links */}
           <div className="lg:col-span-5">
-            <p className="mb-3 font-mono text-[11px] tracking-[0.18em] text-sage uppercase">
-              {t.booking.eyebrow}
-            </p>
             <h2
               id="booking-heading"
-              className="font-serif text-4xl font-light tracking-[-0.01em] text-bone sm:text-5xl"
+              className="font-display text-4xl font-normal tracking-[-0.01em] text-bone sm:text-5xl lg:text-[3.5rem]"
             >
-              {t.booking.heading}
+              {COPY.booking.heading}
             </h2>
-            <p className="mt-4 text-sm leading-relaxed font-light text-muted sm:text-base">
-              {t.booking.intro}
+
+            <p className="mt-4 text-sm text-muted">
+              {SITE_CONFIG.city}, {SITE_CONFIG.studioNote}
             </p>
 
-            {/* Status & City Note */}
-            <div className="mt-7 border-y border-border-bark py-4">
-              <p className="font-mono text-[11px] tracking-[0.15em] text-bone uppercase">
-                {SITE_CONFIG.bookingStatus.label[locale]}
-              </p>
-              <p className="mt-1.5 text-sm font-light text-muted">
-                {SITE_CONFIG.city[locale]}, {SITE_CONFIG.studioNote[locale].toLowerCase()}
-              </p>
-            </div>
-
-            {/* Direct DM Buttons */}
-            <div className="mt-7 space-y-3">
-              <p className="font-mono text-[10px] tracking-[0.16em] text-brass uppercase">
-                {t.booking.directLabel}
-              </p>
+            <div className="mt-8 space-y-3">
               <a
                 href={telegramDirectUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[52px] w-full items-center justify-between border border-bone/30 bg-bone px-5 font-mono text-[11px] font-medium tracking-[0.16em] text-forest-deep uppercase transition-[background-color,transform] duration-150 hover:bg-vellum active:scale-[0.985]"
+                className="flex min-h-[54px] w-full items-center justify-between border border-bone/30 bg-bone px-5 text-xs font-medium tracking-[0.12em] text-forest-deep uppercase transition-[background-color,transform] duration-150 hover:bg-vellum active:scale-[0.98]"
               >
                 <span className="inline-flex items-center gap-2.5">
                   <Send className="h-4 w-4" strokeWidth={1.6} />
-                  {t.booking.telegramCta}
+                  {COPY.booking.telegramCta}
                 </span>
-                <span className="text-[10px] opacity-75">
+                <span className="text-xs font-normal tracking-normal normal-case opacity-75">
                   {SITE_CONFIG.socials.telegramHandle}
                 </span>
               </a>
 
               <a
                 href={SITE_CONFIG.socials.instagramUrl}
+                onClick={handleInstagramWithTemplate}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[52px] w-full items-center justify-between border border-border-bark bg-bark-elevated/70 px-5 font-mono text-[11px] tracking-[0.16em] text-bone uppercase transition-[border-color,background-color,transform] duration-150 hover:border-brass/70 hover:bg-bark-elevated active:scale-[0.985]"
+                className="flex min-h-[54px] w-full items-center justify-between border border-brass/35 bg-bark-espresso/75 px-5 text-xs font-medium tracking-[0.12em] text-bone uppercase transition-[border-color,background-color,transform] duration-150 hover:border-brass/75 hover:bg-bark-elevated active:scale-[0.98]"
               >
                 <span className="inline-flex items-center gap-2.5">
-                  <ExternalLink className="h-4 w-4" strokeWidth={1.6} />
-                  {t.booking.instagramCta}
+                  <ExternalLink className="h-4 w-4 text-brass" strokeWidth={1.6} />
+                  {COPY.booking.instagramCta}
                 </span>
-                <span className="text-[10px] text-muted">
+                <span className="text-xs font-normal tracking-normal text-muted normal-case">
                   {SITE_CONFIG.socials.instagramHandle}
                 </span>
               </a>
             </div>
           </div>
 
-          {/* Right Column: Elevated Editorial Stationery Booking Note Builder */}
-          <div className="border border-border-bark/90 border-t-2 border-t-brass/45 bg-forest-card/90 p-5 sm:p-8 lg:col-span-7">
-            <div className="mb-6 border-b border-border-moss/80 pb-4">
-              <p className="font-mono text-[10px] tracking-[0.18em] text-brass uppercase">
-                {t.booking.builderEyebrow}
-              </p>
-              <h3 className="mt-1.5 font-serif text-2xl font-light text-bone sm:text-3xl">
-                {t.booking.builderTitle}
-              </h3>
-              <p className="mt-1 text-xs font-light text-muted">
-                {t.booking.builderHint}
-              </p>
-            </div>
+          {/* Right: Compact Multi-Step Botanical Booking Stationery */}
+          <div className="engraved-frame relative bg-bark-espresso/85 p-5 shadow-[0_22px_54px_rgba(0,0,0,0.38)] sm:p-8 lg:col-span-7">
+            <EngravedCorners className="text-brass/60" />
 
-            <div className="space-y-6">
-              {/* Direction: Full-width tactile radio rows on mobile, 3-up on desktop */}
-              <fieldset>
-                <legend className="mb-2 font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
-                  {t.booking.typeLabel}
-                </legend>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                  {t.booking.typeOptions.map((opt) => {
-                    const active = direction === opt;
-                    return (
-                      <button
-                        key={opt}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => setDirection(active ? '' : opt)}
-                        className={`flex min-h-[48px] w-full items-center gap-3 border px-3.5 py-2.5 text-left text-[15px] leading-snug transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.985] sm:text-sm ${
-                          active
-                            ? 'border-brass/85 bg-brass/12 text-bone shadow-[inset_0_0_0_1px_rgba(181,149,99,0.2)]'
-                            : 'border-border-moss bg-forest-deep/55 text-bone/85 hover:border-brass/55 hover:text-bone'
-                        }`}
-                      >
-                        <span
-                          aria-hidden="true"
-                          className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors duration-150 ${
-                            active
-                              ? 'border-brass bg-brass text-forest-deep'
-                              : 'border-sage/60 bg-transparent'
-                          }`}
-                        >
-                          {active && <Check className="h-2.5 w-2.5" strokeWidth={2.6} />}
+            <h3 className="font-display mb-5 text-2xl font-normal text-bone sm:text-3xl">
+              {COPY.booking.builderTitle}
+            </h3>
+
+            {/* Botanical Vine Progress Bar */}
+            <BotanicStepBar
+              steps={COPY.booking.steps}
+              currentStep={step}
+              onStepSelect={goToStep}
+            />
+
+            {/* Step Viewport */}
+            <div className="min-h-[250px] border-t border-brass/18 pt-6">
+              <AnimatePresence mode="wait" custom={stepDir} initial={false}>
+                {step === 0 && (
+                  <motion.div
+                    key="step-0"
+                    custom={stepDir}
+                    variants={stepVariants}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: prefersReduced ? 0.05 : 0.2, ease: EASE_OUT }}
+                    className="space-y-6"
+                  >
+                    {/* Format */}
+                    <fieldset>
+                      <legend className="mb-2.5 text-xs font-medium tracking-[0.08em] text-muted uppercase">
+                        {COPY.booking.typeLabel}
+                      </legend>
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                        {COPY.booking.typeOptions.map((opt) => {
+                          const active = direction === opt;
+                          return (
+                            <button
+                              key={opt}
+                              type="button"
+                              aria-pressed={active}
+                              onClick={() => setDirection(active ? '' : opt)}
+                              className={`flex min-h-[48px] w-full items-center gap-2.5 border px-3.5 py-2.5 text-left text-[15px] leading-snug transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.985] sm:px-3 sm:text-[13px] ${
+                                active
+                                  ? 'border-brass/85 bg-brass/14 text-bone shadow-[inset_0_0_0_1px_rgba(181,149,99,0.22)]'
+                                  : 'border-border-bark bg-forest-deep/70 text-bone/85 hover:border-brass/55 hover:text-bone'
+                              }`}
+                            >
+                              <span
+                                aria-hidden="true"
+                                className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors duration-150 ${
+                                  active
+                                    ? 'border-brass bg-brass text-forest-deep'
+                                    : 'border-sage/60 bg-transparent'
+                                }`}
+                              >
+                                {active && <Check className="h-2.5 w-2.5" strokeWidth={2.6} />}
+                              </span>
+                              <span>{opt}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </fieldset>
+
+                    {/* Size */}
+                    <fieldset>
+                      <legend className="mb-2.5 text-xs font-medium tracking-[0.08em] text-muted uppercase">
+                        {COPY.booking.sizeLabel}
+                      </legend>
+                      <div className="grid grid-cols-3 gap-2">
+                        {COPY.booking.sizeOptions.map((opt) => {
+                          const active = size === opt.value;
+                          return (
+                            <button
+                              key={opt.value}
+                              type="button"
+                              aria-pressed={active}
+                              onClick={() => setSize(active ? '' : opt.value)}
+                              className={`flex min-h-[60px] flex-col items-center justify-center gap-0.5 border px-2 py-2.5 text-center transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.985] ${
+                                active
+                                  ? 'border-brass/85 bg-brass/14 text-bone shadow-[inset_0_0_0_1px_rgba(181,149,99,0.22)]'
+                                  : 'border-border-bark bg-forest-deep/70 text-bone/85 hover:border-brass/55 hover:text-bone'
+                              }`}
+                            >
+                              <span className="text-[13px] leading-tight font-medium">
+                                {opt.label}
+                              </span>
+                              <span
+                                className={`text-[11px] leading-tight tabular-nums ${
+                                  active ? 'text-bone/80' : 'text-sage'
+                                }`}
+                              >
+                                {opt.range}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </fieldset>
+                  </motion.div>
+                )}
+
+                {step === 1 && (
+                  <motion.div
+                    key="step-1"
+                    custom={stepDir}
+                    variants={stepVariants}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: prefersReduced ? 0.05 : 0.2, ease: EASE_OUT }}
+                    className="space-y-4"
+                  >
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <label className="block">
+                        <span className="mb-2 block text-xs font-medium tracking-[0.08em] text-muted uppercase">
+                          {COPY.booking.placementLabel}
                         </span>
-                        <span>{opt}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </fieldset>
+                        <input
+                          type="text"
+                          value={placement}
+                          onChange={(e) => setPlacement(e.target.value)}
+                          placeholder={COPY.booking.placementPlaceholder}
+                          enterKeyHint="next"
+                          autoComplete="off"
+                          className="min-h-[48px] w-full border border-border-bark bg-forest-deep/90 px-3.5 text-base leading-snug text-bone placeholder:text-sage/75 transition-colors duration-150 focus:border-brass focus:bg-forest-deep focus:ring-1 focus:ring-brass/35 focus:outline-none"
+                        />
+                      </label>
 
-              {/* Placement & Preferred Timing (16px inputs for iOS Safari zoom hygiene) */}
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <label className="block">
-                  <span className="mb-2 block font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
-                    {t.booking.placementLabel}
-                  </span>
-                  <input
-                    type="text"
-                    value={placement}
-                    onChange={(e) => setPlacement(e.target.value)}
-                    placeholder={t.booking.placementPlaceholder}
-                    enterKeyHint="next"
-                    autoComplete="off"
-                    className="min-h-[48px] w-full border border-border-moss/95 border-b-sage/50 bg-forest-deep/90 px-3.5 text-base leading-snug text-bone placeholder:text-sage/80 transition-colors duration-150 focus:border-brass focus:bg-forest-deep focus:ring-1 focus:ring-brass/35 focus:outline-none"
-                  />
-                </label>
-
-                <label className="block">
-                  <span className="mb-2 block font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
-                    {t.booking.monthLabel}
-                  </span>
-                  <input
-                    type="text"
-                    value={timing}
-                    onChange={(e) => setTiming(e.target.value)}
-                    placeholder={t.booking.monthPlaceholder}
-                    enterKeyHint="next"
-                    autoComplete="off"
-                    className="min-h-[48px] w-full border border-border-moss/95 border-b-sage/50 bg-forest-deep/90 px-3.5 text-base leading-snug text-bone placeholder:text-sage/80 transition-colors duration-150 focus:border-brass focus:bg-forest-deep focus:ring-1 focus:ring-brass/35 focus:outline-none"
-                  />
-                </label>
-              </div>
-
-              {/* Approx. Size: Balanced 3-column segmented grid on mobile & desktop */}
-              <fieldset>
-                <legend className="mb-2 font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
-                  {t.booking.sizeLabel}
-                </legend>
-                <div className="grid grid-cols-3 gap-2">
-                  {t.booking.sizeOptions.map((opt) => {
-                    const active = size === opt.value;
-                    return (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => setSize(active ? '' : opt.value)}
-                        className={`flex min-h-[60px] flex-col items-center justify-center gap-0.5 border px-2 py-2.5 text-center transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.985] ${
-                          active
-                            ? 'border-brass/85 bg-brass/12 text-bone shadow-[inset_0_0_0_1px_rgba(181,149,99,0.2)]'
-                            : 'border-border-moss bg-forest-deep/55 text-bone/85 hover:border-brass/55 hover:text-bone'
-                        }`}
-                      >
-                        <span className="text-[13px] leading-tight font-medium">
-                          {opt.label}
+                      <label className="block">
+                        <span className="mb-2 block text-xs font-medium tracking-[0.08em] text-muted uppercase">
+                          {COPY.booking.monthLabel}
                         </span>
-                        <span
-                          className={`font-mono text-[11px] leading-tight ${
-                            active ? 'text-bone/80' : 'text-sage'
-                          }`}
-                        >
-                          {opt.range}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </fieldset>
+                        <input
+                          type="text"
+                          value={timing}
+                          onChange={(e) => setTiming(e.target.value)}
+                          placeholder={COPY.booking.monthPlaceholder}
+                          enterKeyHint="next"
+                          autoComplete="off"
+                          className="min-h-[48px] w-full border border-border-bark bg-forest-deep/90 px-3.5 text-base leading-snug text-bone placeholder:text-sage/75 transition-colors duration-150 focus:border-brass focus:bg-forest-deep focus:ring-1 focus:ring-brass/35 focus:outline-none"
+                        />
+                      </label>
+                    </div>
 
-              {/* Mood or Idea (16px textarea) */}
-              <label className="block">
-                <span className="mb-2 block font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
-                  {t.booking.noteLabel}
-                </span>
-                <textarea
-                  rows={3}
-                  value={details}
-                  onChange={(e) => setDetails(e.target.value)}
-                  placeholder={t.booking.notePlaceholder}
-                  enterKeyHint="done"
-                  className="min-h-[92px] w-full resize-none border border-border-moss/95 border-b-sage/50 bg-forest-deep/90 px-3.5 py-3 text-base leading-snug text-bone placeholder:text-sage/80 transition-colors duration-150 focus:border-brass focus:bg-forest-deep focus:ring-1 focus:ring-brass/35 focus:outline-none"
-                />
-              </label>
-
-              {/* Compact Collapsible Message Preview Disclosure */}
-              <div>
-                <button
-                  type="button"
-                  aria-expanded={previewOpen}
-                  aria-controls="booking-note-preview"
-                  onClick={() => setPreviewOpen((o) => !o)}
-                  className="flex min-h-[44px] w-full items-center justify-between gap-3 border border-border-moss/85 bg-forest-deep/65 px-3.5 py-2.5 text-left transition-colors duration-150 hover:border-brass/55"
-                >
-                  <span className="flex min-w-0 items-center gap-2.5">
-                    <span className="truncate font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
-                      {t.booking.previewLabel}
-                    </span>
-                    {filledCount > 0 && (
-                      <span className="shrink-0 whitespace-nowrap font-mono text-[11px] text-brass">
-                        {filledCount} {t.booking.filledOfWord} 5
+                    <label className="block">
+                      <span className="mb-2 block text-xs font-medium tracking-[0.08em] text-muted uppercase">
+                        {COPY.booking.noteLabel}
                       </span>
-                    )}
-                  </span>
-                  <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-mono text-[10px] tracking-[0.14em] text-sage uppercase">
-                    <span>{previewOpen ? t.booking.previewHide : t.booking.previewShow}</span>
-                    <ChevronDown
-                      className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                        previewOpen ? 'rotate-180 text-bone' : ''
-                      }`}
-                      strokeWidth={1.6}
-                    />
-                  </span>
-                </button>
+                      <textarea
+                        rows={2}
+                        value={details}
+                        onChange={(e) => setDetails(e.target.value)}
+                        placeholder={COPY.booking.notePlaceholder}
+                        enterKeyHint="done"
+                        className="min-h-[80px] w-full resize-none border border-border-bark bg-forest-deep/90 px-3.5 py-3 text-base leading-snug text-bone placeholder:text-sage/75 transition-colors duration-150 focus:border-brass focus:bg-forest-deep focus:ring-1 focus:ring-brass/35 focus:outline-none"
+                      />
+                    </label>
+                  </motion.div>
+                )}
 
-                <AnimatePresence initial={false}>
-                  {previewOpen && (
-                    <motion.div
-                      id="booking-note-preview"
-                      initial={prefersReduced ? { opacity: 1 } : { height: 0, opacity: 0 }}
-                      animate={prefersReduced ? { opacity: 1 } : { height: 'auto', opacity: 1 }}
-                      exit={prefersReduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                      transition={{
-                        duration: prefersReduced ? 0.05 : 0.24,
-                        ease: EASE_EDITORIAL,
-                      }}
-                      className="overflow-hidden"
-                    >
-                      <pre className="mt-2 whitespace-pre-wrap border border-border-moss/80 bg-forest-deep/90 p-3.5 font-sans text-[13px] leading-relaxed text-bone/90">
+                {step === 2 && (
+                  <motion.div
+                    key="step-2"
+                    custom={stepDir}
+                    variants={stepVariants}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: prefersReduced ? 0.05 : 0.2, ease: EASE_OUT }}
+                    className="space-y-4"
+                  >
+                    <div>
+                      <p className="mb-2 text-xs font-medium tracking-[0.08em] text-muted uppercase">
+                        {COPY.booking.previewLabel}
+                      </p>
+                      <pre className="whitespace-pre-wrap border border-border-bark/90 bg-forest-deep/90 p-4 font-sans text-sm leading-relaxed text-bone/92">
                         {assembledMessage}
                       </pre>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+                      <p className="mt-2 text-xs text-sage">{COPY.booking.readyHint}</p>
+                    </div>
 
-              {/* Action Bar: Unmistakable Primary Bone Telegram CTA + Secondary Copy */}
-              <div className="flex flex-col gap-2.5 pt-1 sm:flex-row">
+                    <div className="flex flex-col gap-2.5 pt-1 sm:flex-row">
+                      <button
+                        type="button"
+                        onClick={handleCopyAndOpenTelegram}
+                        className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2.5 whitespace-nowrap border border-bone/30 bg-bone px-5 text-xs font-medium tracking-[0.12em] text-forest-deep uppercase transition-[background-color,transform] duration-150 hover:bg-vellum active:scale-[0.98]"
+                      >
+                        <Send className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
+                        <span>{COPY.booking.copyAndTelegram}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={copyMessage}
+                        className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap border border-border-bark bg-forest-deep/75 px-5 text-xs font-medium tracking-[0.1em] text-bone uppercase transition-[border-color,color,transform] duration-150 hover:border-brass/70 active:scale-[0.98]"
+                      >
+                        {copied ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-brass" strokeWidth={1.8} />
+                            <span>{COPY.booking.copied}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" strokeWidth={1.5} />
+                            <span>{COPY.booking.copyNote}</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Step Footer Controls */}
+            <div className="mt-6 flex items-center justify-between gap-3 border-t border-brass/18 pt-5">
+              {step > 0 ? (
                 <button
                   type="button"
-                  onClick={handleCopyAndOpenTelegram}
-                  className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2.5 border border-bone/30 bg-bone px-5 font-mono text-[11px] font-medium tracking-[0.15em] text-forest-deep uppercase transition-[background-color,transform] duration-150 hover:bg-vellum active:scale-[0.985]"
+                  onClick={() => goToStep(step - 1)}
+                  className="inline-flex min-h-[44px] items-center gap-2 px-2 text-xs font-medium tracking-[0.1em] text-muted uppercase transition-colors duration-150 hover:text-bone active:scale-[0.97]"
                 >
-                  <Send className="h-3.5 w-3.5" strokeWidth={1.6} />
-                  <span>{t.booking.copyAndTelegram}</span>
+                  <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.6} />
+                  <span>{COPY.booking.stepBack}</span>
                 </button>
+              ) : (
+                <span />
+              )}
+
+              {step < 2 && (
                 <button
                   type="button"
-                  onClick={copyMessage}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 border border-border-moss bg-forest-deep/75 px-5 font-mono text-[11px] tracking-[0.14em] text-bone uppercase transition-[border-color,color,transform] duration-150 hover:border-brass/70 active:scale-[0.985]"
+                  onClick={() => goToStep(step + 1)}
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2.5 border border-brass/65 bg-brass/14 px-6 text-xs font-medium tracking-[0.12em] text-bone uppercase transition-[border-color,background-color,transform] duration-150 hover:border-brass hover:bg-brass/22 active:scale-[0.97]"
                 >
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-brass" strokeWidth={1.8} />
-                      <span>{t.booking.copied}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" strokeWidth={1.5} />
-                      <span>{t.booking.copyNote}</span>
-                    </>
-                  )}
+                  <span>
+                    {step === 1 && !hasStep2Input ? COPY.booking.stepSkip : COPY.booking.stepNext}
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5 text-brass" strokeWidth={1.6} />
                 </button>
-              </div>
+              )}
             </div>
           </div>
         </div>

@@ -2,20 +2,18 @@ import work01 from '../assets/tattoos/work-01-thorny-lilies.jpg';
 import work02 from '../assets/tattoos/work-02-thorny-shoulder.jpg';
 import work03 from '../assets/tattoos/work-03-braided-heart.jpg';
 import work04 from '../assets/tattoos/work-04-engraved-revolver.jpg';
-import type { Locale } from '../config/siteConfig';
 
 export type WorkCategory = 'botanical' | 'ornamental' | 'graphic' | 'illustrative';
 
 export interface TattooWork {
   id: string;
-  indexLabel?: string;
-  title: Record<Locale, string>;
+  title: string;
   image: string;
-  alt: Record<Locale, string>;
-  placement: Record<Locale, string>;
+  alt: string;
+  placement: string;
   category: WorkCategory;
-  technique?: Record<Locale, string>;
-  note?: Record<Locale, string>;
+  technique?: string;
+  note?: string;
   aspect?: 'portrait' | 'square' | 'landscape';
   featured?: boolean;
   /** CSS object-position for subtle focal framing, e.g. '50% 35%' */
@@ -25,40 +23,25 @@ export interface TattooWork {
 }
 
 /**
- * Selected Works Archive
+ * Избранные работы
  *
- * Adding a new tattoo takes ~30 seconds:
- * 1. Drop your photo into `src/assets/tattoos/` and import it above.
- * 2. Append a new object to `WORKS` below.
+ * Добавить новую работу за 30 секунд:
+ * 1. Положите фото в `src/assets/tattoos/` и импортируйте выше.
+ * 2. Добавьте новый объект в массив `WORKS` ниже.
  *
- * The editorial 12-column layout automatically balances any count (4 to 12+ works)
- * with zero orphan cards, and category filter pills appear automatically at 7+ works.
+ * Раскладка автоматически балансирует любое количество работ (от 4 до 12+)
+ * без пустых карточек, а фильтры по стилю появятся сами при 7+ работах.
  */
 export const WORKS: TattooWork[] = [
   {
     id: 'thorny-lilies',
-    title: {
-      en: 'Wild Lilies & Thorns',
-      ru: 'Дикие лилии и шипы',
-    },
+    title: 'Дикие лилии и шипы',
     image: work01,
-    alt: {
-      en: 'Botanical blackwork tattoo of dark lilies entwined with thorny cyber-sigilism stems on the outer thigh',
-      ru: 'Ботаническая татуировка с тёмными лилиями и шипастыми ветвями на бедре',
-    },
-    placement: {
-      en: 'Outer Thigh',
-      ru: 'Бедро',
-    },
+    alt: 'Ботаническая татуировка с тёмными лилиями и шипастыми ветвями на бедре',
+    placement: 'Бедро',
     category: 'botanical',
-    technique: {
-      en: 'Fine line & soft whip shading',
-      ru: 'Тонкий контур и мягкий випшейдинг',
-    },
-    note: {
-      en: 'Dark botanical lilies woven through organic thorny stems, shaped along the natural curve of the thigh.',
-      ru: 'Тёмные лилии, сплетённые с органичными шипастыми ветвями по естественной линии бедра.',
-    },
+    technique: 'Тонкий контур и мягкий випшейдинг',
+    note: 'Тёмные лилии и органичные шипастые ветви по естественной линии бедра.',
     aspect: 'portrait',
     featured: true,
     objectPosition: '54% 52%',
@@ -66,83 +49,38 @@ export const WORKS: TattooWork[] = [
   },
   {
     id: 'thorny-shoulder-wrap',
-    title: {
-      en: 'Thorny Sigil Wrap',
-      ru: 'Шипастый орнамент',
-    },
+    title: 'Шипастый орнамент',
     image: work02,
-    alt: {
-      en: 'Organic thorny blackwork ornament wrapping across the shoulder and upper arm',
-      ru: 'Органичный шипастый блэкворк-орнамент на плече и предплечье',
-    },
-    placement: {
-      en: 'Shoulder & Upper Arm',
-      ru: 'Плечо и рука',
-    },
+    alt: 'Органичный шипастый блэкворк-орнамент на плече и руке',
+    placement: 'Плечо и рука',
     category: 'ornamental',
-    technique: {
-      en: 'Freehand-fitted organic blackwork',
-      ru: 'Органичный блэкворк по анатомии',
-    },
-    note: {
-      en: 'Sculptural thorny tendrils drawn to follow the collarbone and shoulder movement with crisp negative space.',
-      ru: 'Скульптурные шипастые линии, собранные по движению плеча с чистым негативным пространством.',
-    },
+    technique: 'Органичный блэкворк по анатомии',
+    note: 'Шипастые линии, собранные по движению плеча с чистым негативным пространством.',
     aspect: 'portrait',
     featured: true,
     objectPosition: '50% 45%',
   },
   {
     id: 'braided-heart',
-    title: {
-      en: 'Braided Heart Study',
-      ru: 'Плетёное сердце',
-    },
+    title: 'Плетёное сердце',
     image: work03,
-    alt: {
-      en: 'Dark graphic blackwork tattoo of expressive faces framed inside a braided-hair heart silhouette',
-      ru: 'Тёмная графическая татуировка с выразительными лицами внутри сердца из кос',
-    },
-    placement: {
-      en: 'Inner Arm',
-      ru: 'Внутренняя сторона руки',
-    },
+    alt: 'Тёмная графическая татуировка с выразительными лицами внутри сердца из кос',
+    placement: 'Внутренняя сторона руки',
     category: 'graphic',
-    technique: {
-      en: 'Fine linework & stipple contrast',
-      ru: 'Тонкая графика и точечное затенение',
-    },
-    note: {
-      en: 'Dark manga-inspired graphic study enclosed in a braided-hair heart, balancing dense ink with delicate stippling.',
-      ru: 'Тёмная графическая работа с плотным контрастом и деликатным точечным штрихом.',
-    },
+    technique: 'Тонкая графика и точечное затенение',
+    note: 'Графическая работа с плотным контрастом и деликатным точечным штрихом.',
     aspect: 'portrait',
     objectPosition: '50% 48%',
   },
   {
     id: 'engraved-revolver',
-    title: {
-      en: 'Engraved Revolver & Script',
-      ru: 'Гравюрный револьвер',
-    },
+    title: 'Гравюрный револьвер',
     image: work04,
-    alt: {
-      en: 'Engraved vintage revolver tattoo paired with ornate custom lettering on the upper arm',
-      ru: 'Гравюрная татуировка с винтажным револьвером и орнаментальной надписью на плече',
-    },
-    placement: {
-      en: 'Upper Arm',
-      ru: 'Плечо',
-    },
+    alt: 'Гравюрная татуировка с винтажным револьвером и орнаментальной надписью на плече',
+    placement: 'Плечо',
     category: 'illustrative',
-    technique: {
-      en: 'Etched hatching & custom lettering',
-      ru: 'Гравюрная штриховка и леттеринг',
-    },
-    note: {
-      en: 'Vintage engraved steel texture paired with bespoke ornamental script, built with fine hatching.',
-      ru: 'Винтажная гравюрная фактура в паре с индивидуальным орнаментальным леттерингом.',
-    },
+    technique: 'Гравюрная штриховка и леттеринг',
+    note: 'Винтажная гравюрная фактура в паре с индивидуальным леттерингом.',
     aspect: 'portrait',
     objectPosition: '50% 46%',
   },

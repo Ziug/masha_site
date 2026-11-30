@@ -1,38 +1,38 @@
 /* ==========================================================================
-   Masha Tattoo — Herbarium & Forest Attic Design Tokens
-   Source of truth for color roles, typography, spacing, and quiet motion.
+   Masha Tattoo — Forest Herbarium & Engraved Folio Design Tokens
    ========================================================================== */
 
 :root {
-  /* Core Surfaces — Deep Pine Forest & Warm Espresso Bark */
+  /* Core Surfaces — Deep Pine Forest & Warm Espresso Wood */
   --bg-forest-deep: #131B16;
   --bg-forest-card: #1A241E;
   --bg-bark-espresso: #231B16;
   --bg-bark-elevated: #2D231C;
   --surface-vellum: #ECE5D8;
 
-  /* Structural Hairlines */
+  /* Engraved Hairlines */
   --border-moss: #2E3D33;
   --border-bark: #45362B;
   --border-subtle: rgba(232, 224, 210, 0.12);
 
-  /* Ink & Parchment Typography (WCAG AA/AAA verified on dark surfaces) */
+  /* Ink & Parchment Typography */
   --text-bone: #E8E0D2;
   --text-muted: #B8B0A1;
   --text-sage: #8F9F8B;
 
-  /* Botanical & Dried-Floral Accents */
+  /* Botanical, Brass & Dried-Floral Accents */
   --accent-moss: #5B6E4E;
   --accent-moss-hover: #7A9165;
   --accent-burgundy: #6E2C36;
   --accent-burgundy-soft: #96525C;
   --accent-brass: #B59563;
 
-  /* Editorial Easing & Timing */
+  /* Emil-craft Easing & Timing */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 240ms;
+  --duration-press: 150ms;
+  --duration-ui: 220ms;
   --duration-reveal: 650ms;
-  --duration-slow: 900ms;
 }
 
 @theme {
@@ -55,7 +55,6 @@
   --color-burgundy-soft: #96525C;
   --color-brass: #B59563;
 
-  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Viaoda Libre", Georgia, "Times New Roman", serif;
+  --font-sans: "Golos Text", -apple-system, BlinkMacSystemFont, sans-serif;
 }

@@ -2,13 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from 'lucide-react';
 import type { TattooWork } from '../data/works';
-import type { Dictionary, Locale } from '../config/siteConfig';
+import { COPY } from '../config/siteConfig';
 
 interface SpecimenLightboxProps {
   works: TattooWork[];
   currentIndex: number | null;
-  locale: Locale;
-  t: Dictionary;
   onClose: () => void;
   onNavigate: (nextIndex: number) => void;
 }
@@ -16,8 +14,6 @@ interface SpecimenLightboxProps {
 export function SpecimenLightbox({
   works,
   currentIndex,
-  locale,
-  t,
   onClose,
   onNavigate,
 }: SpecimenLightboxProps) {
@@ -42,12 +38,10 @@ export function SpecimenLightbox({
     onNavigate((currentIndex + 1) % works.length);
   }, [currentIndex, works.length, onNavigate]);
 
-  // Reset zoom on index change
   useEffect(() => {
     setZoomed(false);
   }, [currentIndex]);
 
-  // Lock body scroll cleanly without layout shift + focus trap + keyboard navigation
   useEffect(() => {
     if (!isOpen) return;
 
@@ -60,7 +54,6 @@ export function SpecimenLightbox({
       document.body.style.paddingRight = `${scrollbarWidth}px`;
     }
 
-    // Move initial focus inside dialog
     requestAnimationFrame(() => {
       closeBtnRef.current?.focus();
     });
@@ -123,11 +116,11 @@ export function SpecimenLightbox({
           ref={dialogRef}
           role="dialog"
           aria-modal="true"
-          aria-label={work.title[locale]}
+          aria-label={work.title}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: prefersReduced ? 0.05 : 0.24 }}
+          transition={{ duration: prefersReduced ? 0.05 : 0.2 }}
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
@@ -136,24 +129,23 @@ export function SpecimenLightbox({
           className="fixed inset-0 z-[70] flex items-center justify-center bg-forest-deep/94 p-3 backdrop-blur-md sm:p-6 lg:p-10"
         >
           <motion.div
-            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.98 }}
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
-            transition={{ duration: prefersReduced ? 0.05 : 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex max-h-[92svh] w-full max-w-5xl flex-col overflow-hidden border border-border-bark bg-bark-espresso shadow-2xl lg:flex-row"
+            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
+            transition={{ duration: prefersReduced ? 0.05 : 0.26, ease: [0.23, 1, 0.32, 1] }}
+            className="engraved-frame relative flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden bg-bark-espresso shadow-[0_28px_70px_rgba(0,0,0,0.6)] lg:flex-row"
           >
-            {/* Top Bar Controls (Mobile & Desktop Overlay) */}
-            <div className="flex items-center justify-between border-b border-border-bark/80 px-4 py-2.5 lg:hidden">
-              <span className="font-mono text-[11px] tracking-[0.16em] text-sage uppercase">
-                № {String(currentIndex + 1).padStart(2, '0')} {t.works.lightbox.ofWord}{' '}
-                {String(works.length).padStart(2, '0')}
+            {/* Mobile Top Controls */}
+            <div className="flex items-center justify-between border-b border-border-bark/80 px-4 py-2 lg:hidden">
+              <span className="text-xs tracking-[0.06em] text-muted tabular-nums">
+                {currentIndex + 1} {COPY.works.lightbox.ofWord} {works.length}
               </span>
               <div className="flex items-center gap-1">
                 <button
                   type="button"
                   onClick={() => setZoomed((z) => !z)}
-                  aria-label={zoomed ? t.works.lightbox.zoomOut : t.works.lightbox.zoomIn}
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-bone/85 hover:text-bone"
+                  aria-label={zoomed ? COPY.works.lightbox.zoomOut : COPY.works.lightbox.zoomIn}
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-bone/85 active:scale-[0.95]"
                 >
                   {zoomed ? (
                     <ZoomOut className="h-4.5 w-4.5" strokeWidth={1.5} />
@@ -164,8 +156,8 @@ export function SpecimenLightbox({
                 <button
                   type="button"
                   onClick={onClose}
-                  aria-label={t.works.lightbox.close}
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-bone/85 hover:text-bone"
+                  aria-label={COPY.works.lightbox.close}
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-bone/85 active:scale-[0.95]"
                 >
                   <X className="h-5 w-5" strokeWidth={1.5} />
                 </button>
@@ -177,36 +169,35 @@ export function SpecimenLightbox({
               <button
                 type="button"
                 onClick={() => setZoomed((z) => !z)}
-                aria-label={zoomed ? t.works.lightbox.zoomOut : t.works.lightbox.zoomIn}
-                className={`relative block overflow-hidden focus-visible:outline-brass ${
+                aria-label={zoomed ? COPY.works.lightbox.zoomOut : COPY.works.lightbox.zoomIn}
+                className={`relative block overflow-hidden ${
                   zoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'
                 }`}
               >
                 <img
                   src={work.image}
-                  alt={work.alt[locale]}
-                  className={`max-h-[58svh] w-auto object-contain transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:max-h-[82svh] ${
+                  alt={work.alt}
+                  className={`max-h-[58dvh] w-auto object-contain transition-transform duration-400 ease-[cubic-bezier(0.23,1,0.32,1)] lg:max-h-[82dvh] ${
                     zoomed ? 'scale-150 sm:scale-175' : 'scale-100'
                   }`}
                 />
               </button>
 
-              {/* Prev / Next Arrows */}
               {works.length > 1 && (
                 <>
                   <button
                     type="button"
                     onClick={goPrev}
-                    aria-label={t.works.lightbox.prev}
-                    className="absolute top-1/2 left-2 inline-flex min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center border border-border-moss/80 bg-forest-deep/80 text-bone transition-colors hover:border-brass/60 hover:bg-forest-card sm:left-4"
+                    aria-label={COPY.works.lightbox.prev}
+                    className="absolute top-1/2 left-2 inline-flex min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center border border-brass/30 bg-forest-deep/85 text-bone transition-[border-color,background-color,transform] duration-150 hover:border-brass/75 hover:bg-forest-card active:scale-[0.95] sm:left-4"
                   >
                     <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
                   </button>
                   <button
                     type="button"
                     onClick={goNext}
-                    aria-label={t.works.lightbox.next}
-                    className="absolute top-1/2 right-2 inline-flex min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center border border-border-moss/80 bg-forest-deep/80 text-bone transition-colors hover:border-brass/60 hover:bg-forest-card sm:right-4"
+                    aria-label={COPY.works.lightbox.next}
+                    className="absolute top-1/2 right-2 inline-flex min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center border border-brass/30 bg-forest-deep/85 text-bone transition-[border-color,background-color,transform] duration-150 hover:border-brass/75 hover:bg-forest-card active:scale-[0.95] sm:right-4"
                   >
                     <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
                   </button>
@@ -214,23 +205,21 @@ export function SpecimenLightbox({
               )}
             </div>
 
-            {/* Archival Curator Metadata Sidebar */}
-            <div className="flex shrink-0 flex-col justify-between border-t border-border-bark/80 bg-bark-espresso p-5 lg:w-80 lg:border-t-0 lg:border-l lg:p-7">
+            {/* Quiet Metadata Sidebar */}
+            <div className="flex shrink-0 flex-col justify-between border-t border-border-bark/80 bg-bark-espresso p-5 lg:w-76 lg:border-t-0 lg:border-l lg:p-7">
               <div>
-                {/* Desktop Top Row */}
                 <div className="mb-6 hidden items-center justify-between lg:flex">
-                  <span className="font-mono text-[11px] tracking-[0.16em] text-sage uppercase">
-                    № {String(currentIndex + 1).padStart(2, '0')} {t.works.lightbox.ofWord}{' '}
-                    {String(works.length).padStart(2, '0')}
+                  <span className="text-xs tracking-[0.06em] text-muted tabular-nums">
+                    {currentIndex + 1} {COPY.works.lightbox.ofWord} {works.length}
                   </span>
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
                       onClick={() => setZoomed((z) => !z)}
                       aria-label={
-                        zoomed ? t.works.lightbox.zoomOut : t.works.lightbox.zoomIn
+                        zoomed ? COPY.works.lightbox.zoomOut : COPY.works.lightbox.zoomIn
                       }
-                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-muted transition-colors hover:text-bone"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-muted transition-colors hover:text-bone active:scale-[0.95]"
                     >
                       {zoomed ? (
                         <ZoomOut className="h-4 w-4" strokeWidth={1.5} />
@@ -242,42 +231,33 @@ export function SpecimenLightbox({
                       ref={closeBtnRef}
                       type="button"
                       onClick={onClose}
-                      aria-label={t.works.lightbox.close}
-                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-muted transition-colors hover:text-bone"
+                      aria-label={COPY.works.lightbox.close}
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-muted transition-colors hover:text-bone active:scale-[0.95]"
                     >
                       <X className="h-5 w-5" strokeWidth={1.5} />
                     </button>
                   </div>
                 </div>
 
-                <p className="font-mono text-[10px] tracking-[0.16em] text-brass uppercase">
-                  {t.works.categories[work.category]}
-                </p>
-                <h3 className="mt-2 font-serif text-2xl font-light text-bone sm:text-3xl">
-                  {work.title[locale]}
+                <h3 className="font-display text-3xl font-normal text-bone">
+                  {work.title}
                 </h3>
 
                 {work.note && (
-                  <p className="mt-3 text-sm leading-relaxed font-light text-muted">
-                    {work.note[locale]}
+                  <p className="mt-3 text-sm leading-relaxed text-muted">
+                    {work.note}
                   </p>
                 )}
 
-                <dl className="mt-5 space-y-3 border-t border-border-bark pt-4 text-xs">
+                <dl className="mt-5 space-y-2.5 border-t border-border-bark pt-4 text-xs">
                   <div className="flex justify-between gap-4">
-                    <dt className="font-mono text-[10px] tracking-[0.14em] text-sage uppercase">
-                      {t.works.lightbox.placementLabel}
-                    </dt>
-                    <dd className="text-right text-bone/90">{work.placement[locale]}</dd>
+                    <dt className="text-sage">{COPY.works.lightbox.placementLabel}</dt>
+                    <dd className="text-right text-bone/90">{work.placement}</dd>
                   </div>
                   {work.technique && (
                     <div className="flex justify-between gap-4">
-                      <dt className="font-mono text-[10px] tracking-[0.14em] text-sage uppercase">
-                        {t.works.lightbox.techniqueLabel}
-                      </dt>
-                      <dd className="text-right text-bone/90">
-                        {work.technique[locale]}
-                      </dd>
+                      <dt className="text-sage">{COPY.works.lightbox.techniqueLabel}</dt>
+                      <dd className="text-right text-bone/90">{work.technique}</dd>
                     </div>
                   )}
                 </dl>
@@ -287,9 +267,9 @@ export function SpecimenLightbox({
                 <a
                   href="#booking"
                   onClick={onClose}
-                  className="inline-flex min-h-[44px] w-full items-center justify-center border border-bone/30 bg-bone px-5 font-mono text-[11px] tracking-[0.15em] text-forest-deep uppercase transition-colors hover:bg-vellum"
+                  className="inline-flex min-h-[46px] w-full items-center justify-center border border-bone/30 bg-bone px-5 text-xs font-medium tracking-[0.12em] text-forest-deep uppercase transition-[background-color,transform] duration-150 hover:bg-vellum active:scale-[0.97]"
                 >
-                  {t.hero.ctaBook}
+                  {COPY.works.lightbox.ctaBook}
                 </a>
               </div>
             </div>
