@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Masha Tattoo — Herbarium & Forest Attic Design Tokens
+   Source of truth for color roles, typography, spacing, and quiet motion.
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces — Deep Pine Forest & Warm Espresso Bark */
+  --bg-forest-deep: #131B16;
+  --bg-forest-card: #1A241E;
+  --bg-bark-espresso: #231B16;
+  --bg-bark-elevated: #2D231C;
+  --surface-vellum: #ECE5D8;
+
+  /* Structural Hairlines */
+  --border-moss: #2E3D33;
+  --border-bark: #45362B;
+  --border-subtle: rgba(232, 224, 210, 0.12);
+
+  /* Ink & Parchment Typography (WCAG AA/AAA verified on dark surfaces) */
+  --text-bone: #E8E0D2;
+  --text-muted: #B8B0A1;
+  --text-sage: #8F9F8B;
+
+  /* Botanical & Dried-Floral Accents */
+  --accent-moss: #5B6E4E;
+  --accent-moss-hover: #7A9165;
+  --accent-burgundy: #6E2C36;
+  --accent-burgundy-soft: #96525C;
+  --accent-brass: #B59563;
+
+  /* Editorial Easing & Timing */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 240ms;
+  --duration-reveal: 650ms;
+  --duration-slow: 900ms;
+}
+
+@theme {
+  --color-forest-deep: #131B16;
+  --color-forest-card: #1A241E;
+  --color-bark-espresso: #231B16;
+  --color-bark-elevated: #2D231C;
+  --color-vellum: #ECE5D8;
+
+  --color-border-moss: #2E3D33;
+  --color-border-bark: #45362B;
+
+  --color-bone: #E8E0D2;
+  --color-muted: #B8B0A1;
+  --color-sage: #8F9F8B;
+
+  --color-moss: #5B6E4E;
+  --color-moss-hover: #7A9165;
+  --color-burgundy: #6E2C36;
+  --color-burgundy-soft: #96525C;
+  --color-brass: #B59563;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
