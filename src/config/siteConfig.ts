@@ -9,7 +9,12 @@ export const SITE_CONFIG = {
   artistName: 'Маша',
   brandMarkText: 'Маша',
   city: 'Санкт-Петербург',
-  studioNote: 'приватная студия, по записи',
+  studioNote: 'тату-коворкинг, по записи',
+  studio: {
+    spaceName: 'Гуд Плейс Тату Спот',
+    streetAddress: 'ул. Достоевского, 40-44Б',
+    yandexMapsUrl: 'https://yandex.ru/maps/org/gud_pleys_tatu_spot/175728010810',
+  },
   socials: {
     telegramHandle: '@mashhket',
     telegramUrl: 'https://t.me/mashhket',

@@ -131,7 +131,17 @@ export function Booking() {
             </h2>
 
             <p className="mt-4 text-sm text-muted">
-              {SITE_CONFIG.city}, {SITE_CONFIG.studioNote}
+              {SITE_CONFIG.city}, {SITE_CONFIG.studio.streetAddress}
+            </p>
+            <p className="mt-1.5 text-xs text-sage">
+              <a
+                href={SITE_CONFIG.studio.yandexMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="editorial-link text-sage transition-colors hover:text-bone"
+              >
+                {SITE_CONFIG.studio.spaceName} на Яндекс Картах
+              </a>
             </p>
 
             <div className="mt-8 space-y-3">

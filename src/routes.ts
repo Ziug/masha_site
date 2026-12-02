@@ -54,11 +54,18 @@ function studioEntity(includeDescription = true) {
         }
       : {}),
     priceRange: '₽₽',
+    hasMap: 'https://yandex.ru/maps/org/gud_pleys_tatu_spot/175728010810',
     address: {
       '@type': 'PostalAddress',
+      streetAddress: 'ул. Достоевского, 40-44Б',
       addressLocality: 'Санкт-Петербург',
       addressRegion: 'Санкт-Петербург',
       addressCountry: 'RU',
+    },
+    containedInPlace: {
+      '@type': 'Place',
+      name: 'Гуд Плейс Тату Спот',
+      hasMap: 'https://yandex.ru/maps/org/gud_pleys_tatu_spot/175728010810',
     },
     areaServed: {
       '@type': 'City',

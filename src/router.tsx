@@ -4,12 +4,14 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type AnchorHTMLAttributes,
   type MouseEvent,
   type ReactNode,
 } from 'react';
 import { getRouteByPath, normalizePathname } from './routes';
+import { trackPageView } from './utils/analytics';
 
 interface RouterContextValue {
   pathname: string;
@@ -97,20 +99,30 @@ export function RouterProvider({ initialPath, children }: RouterProviderProps) {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Keep document.title and meta description in sync during client-side navigation
+  const isFirstRender = useRef(true);
+
+  // Keep document.title, meta description, and Yandex.Metrika hits in sync during client-side navigation
   useEffect(() => {
     if (typeof document === 'undefined') return;
     const route = getRouteByPath(pathname);
-    if (!route) return;
-    document.title = route.title;
-    const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) {
-      descEl.setAttribute('content', route.description);
+    if (route) {
+      document.title = route.title;
+      const descEl = document.querySelector('meta[name="description"]');
+      if (descEl) {
+        descEl.setAttribute('content', route.description);
+      }
+      const canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (canonicalEl) {
+        canonicalEl.setAttribute('href', route.canonical);
+      }
     }
-    const canonicalEl = document.querySelector('link[rel="canonical"]');
-    if (canonicalEl) {
-      canonicalEl.setAttribute('href', route.canonical);
+
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
     }
+
+    trackPageView(window.location.href);
   }, [pathname]);
 
   const navigate = useCallback(

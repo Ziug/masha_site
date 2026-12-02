@@ -1,4 +1,4 @@
-import { ExternalLink, Send } from 'lucide-react';
+import { ExternalLink, MapPin, Send } from 'lucide-react';
 import moodChrysanthemums from '../assets/mood/mood-chrysanthemums.webp';
 import moodMoss from '../assets/mood/mood-moss.webp';
 import moodRoses from '../assets/mood/mood-roses.webp';
@@ -140,17 +140,29 @@ export function AboutPage() {
             id="studio-heading"
             className="font-display text-2xl font-normal text-bone sm:text-3xl"
           >
-            Приватная студия в Санкт-Петербурге
+            Пространство в центре Санкт-Петербурга
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-            Приём ведётся строго по предварительной записи в спокойной приватной студии. Здесь нет
-            лишнего шума, проходного потока людей и спешки, поэтому во время сеанса легко расслабиться
-            и чувствовать себя уверенно.
+            Приём ведётся по предварительной записи в тату-коворкинге{' '}
+            <span className="text-bone">{SITE_CONFIG.studio.spaceName}</span> по адресу{' '}
+            <span className="text-bone">{SITE_CONFIG.studio.streetAddress}</span>. Спокойное,
+            аккуратное пространство без суеты, где легко расслабиться во время сеанса.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-            Точный адрес и ориентиры, как удобнее добраться, я отправляю лично после подтверждения
+            Подробные ориентиры входа я дополнительно отправляю перед сеансом после подтверждения
             записи.
           </p>
+          <div className="mt-5">
+            <a
+              href={SITE_CONFIG.studio.yandexMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-2 border border-brass/40 bg-forest-deep/70 px-4 text-xs font-medium tracking-[0.08em] text-bone uppercase transition-[border-color,background-color] duration-150 hover:border-brass hover:bg-forest-deep"
+            >
+              <MapPin className="h-3.5 w-3.5 text-brass" strokeWidth={1.6} />
+              <span>Открыть на Яндекс Картах</span>
+            </a>
+          </div>
         </article>
 
         <article className="engraved-frame relative bg-bark-espresso/85 p-6">

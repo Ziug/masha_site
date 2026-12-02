@@ -1,3 +1,4 @@
+import { MapPin } from 'lucide-react';
 import fishBone from '../assets/logo-fish-bone.webp';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { Link } from '../router';
@@ -12,11 +13,11 @@ const SECTION_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-brass/18 bg-forest-deep py-12 pb-[calc(3rem+env(safe-area-inset-bottom,0px))]">
+    <footer className="border-t border-brass/18 bg-forest-deep pt-10 pb-[calc(2.5rem+env(safe-area-inset-bottom,0px))] sm:py-12 sm:pb-[calc(3rem+env(safe-area-inset-bottom,0px))]">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
-          {/* Brand Colophon */}
-          <div className="md:col-span-4">
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-12 md:gap-8">
+          {/* Brand Colophon & Location */}
+          <div className="border-b border-brass/14 pb-6 md:col-span-4 md:border-b-0 md:pb-0">
             <Link to="/" className="stamp-mark inline-flex items-center gap-3">
               <img
                 src={fishBone}
@@ -28,60 +29,72 @@ export function Footer() {
               <span className="font-display text-lg text-bone">{SITE_CONFIG.artistName}</span>
             </Link>
             <p className="mt-3 text-xs leading-relaxed text-muted">
-              {SITE_CONFIG.city}, {SITE_CONFIG.studioNote}
+              {SITE_CONFIG.city}, {SITE_CONFIG.studio.streetAddress}
             </p>
+            <a
+              href={SITE_CONFIG.studio.yandexMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="editorial-link mt-2 inline-flex min-h-[36px] items-center gap-1.5 text-xs text-sage transition-colors hover:text-bone"
+            >
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-brass" strokeWidth={1.6} />
+              <span>{SITE_CONFIG.studio.spaceName}</span>
+            </a>
           </div>
 
-          {/* Site Sections */}
-          <div className="md:col-span-3">
-            <p className="mb-3 text-xs font-medium tracking-[0.08em] text-sage uppercase">
-              Разделы
-            </p>
-            <ul className="space-y-1.5 text-sm text-muted">
-              {SECTION_LINKS.map((item) => (
-                <li key={item.to}>
-                  <Link
-                    to={item.to}
-                    className="editorial-link min-h-[36px] transition-colors hover:text-bone"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          {/* Mobile 2-Column Nav Grid (Sections + Styles side-by-side) */}
+          <div className="grid grid-cols-2 gap-x-6 gap-y-4 md:contents">
+            {/* Site Sections */}
+            <div className="md:col-span-3">
+              <p className="mb-2.5 text-[11px] font-medium tracking-[0.1em] text-sage uppercase">
+                Разделы
+              </p>
+              <ul className="space-y-0.5 text-sm text-muted">
+                {SECTION_LINKS.map((item) => (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      className="editorial-link min-h-[38px] transition-colors hover:text-bone"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Styles */}
+            <div className="md:col-span-3">
+              <p className="mb-2.5 text-[11px] font-medium tracking-[0.1em] text-sage uppercase">
+                Стили
+              </p>
+              <ul className="space-y-0.5 text-sm text-muted">
+                {STYLE_LINKS.map((style) => (
+                  <li key={style.slug}>
+                    <Link
+                      to={style.path}
+                      className="editorial-link min-h-[38px] transition-colors hover:text-bone"
+                    >
+                      {style.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          {/* Styles */}
-          <div className="md:col-span-3">
-            <p className="mb-3 text-xs font-medium tracking-[0.08em] text-sage uppercase">
-              Стили
-            </p>
-            <ul className="space-y-1.5 text-sm text-muted">
-              {STYLE_LINKS.map((style) => (
-                <li key={style.slug}>
-                  <Link
-                    to={style.path}
-                    className="editorial-link min-h-[36px] transition-colors hover:text-bone"
-                  >
-                    {style.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Socials & Legal */}
-          <div className="md:col-span-2">
-            <p className="mb-3 text-xs font-medium tracking-[0.08em] text-sage uppercase">
+          {/* Socials — Horizontal row on mobile, clean column on desktop */}
+          <div className="border-t border-brass/14 pt-5 md:col-span-2 md:border-t-0 md:pt-0">
+            <p className="mb-2.5 text-[11px] font-medium tracking-[0.1em] text-sage uppercase">
               Связь
             </p>
-            <ul className="space-y-1.5 text-sm text-muted">
+            <ul className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted md:flex-col md:gap-0 md:space-y-0.5">
               <li>
                 <a
                   href={SITE_CONFIG.socials.telegramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="editorial-link min-h-[36px] transition-colors hover:text-bone"
+                  className="editorial-link min-h-[38px] transition-colors hover:text-bone"
                 >
                   Telegram
                 </a>
@@ -91,9 +104,19 @@ export function Footer() {
                   href={SITE_CONFIG.socials.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="editorial-link min-h-[36px] transition-colors hover:text-bone"
+                  className="editorial-link min-h-[38px] transition-colors hover:text-bone"
                 >
                   Instagram
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE_CONFIG.studio.yandexMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="editorial-link min-h-[38px] transition-colors hover:text-bone"
+                >
+                  Яндекс Карты
                 </a>
               </li>
             </ul>
@@ -101,9 +124,8 @@ export function Footer() {
         </div>
 
         {/* Bottom Quiet Legal Line */}
-        <div className="mt-10 flex flex-col gap-3 border-t border-brass/14 pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>{SITE_CONFIG.artistName}, {SITE_CONFIG.city}</p>
-          <div className="flex flex-wrap items-center gap-6">
+        <div className="mt-7 flex flex-col gap-3 border-t border-brass/14 pt-5 text-xs text-muted sm:mt-10 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 sm:order-2">
             <Link to="/terms/" className="editorial-link min-h-[36px] transition-colors hover:text-bone">
               Правила записи
             </Link>
@@ -111,6 +133,9 @@ export function Footer() {
               Конфиденциальность
             </Link>
           </div>
+          <p className="text-sage sm:order-1">
+            {SITE_CONFIG.artistName}, {SITE_CONFIG.city}
+          </p>
         </div>
       </div>
     </footer>
