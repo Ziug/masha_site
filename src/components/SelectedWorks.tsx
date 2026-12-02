@@ -1,33 +1,21 @@
-import { lazy, Suspense, useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import {
   AnimatePresence,
   animate,
-  m,
+  motion,
   useMotionValue,
   useReducedMotion,
   useTransform,
   type PanInfo,
 } from 'motion/react';
 import { ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
-import greenLeafyVine from '../assets/flora/green_leafy_vine.webp';
-import purpleParrotTulips from '../assets/flora/purple_parrot_tulips.webp';
+import greenLeafyVine from '../assets/flora/green_leafy_vine.png';
+import purpleParrotTulips from '../assets/flora/purple_parrot_tulips.png';
 import { COPY } from '../config/siteConfig';
 import { WORKS, type TattooWork, type WorkCategory } from '../data/works';
 import { BotanicalDrift } from './BotanicalDrift';
 import { EngravedCorners, LaceDivider } from './EngravedOrnaments';
-
-const SpecimenLightbox = lazy(() =>
-  import('./SpecimenLightbox').then((mod) => ({ default: mod.SpecimenLightbox }))
-);
-
-const CARD_SIZES = '(max-width: 640px) 300px, (max-width: 1024px) 360px, 400px';
-
-function getWorkSrcSet(work: TattooWork) {
-  if (work.thumb && work.card) {
-    return `${work.thumb} 180w, ${work.card} ${work.width ?? 760}w`;
-  }
-  return undefined;
-}
+import { SpecimenLightbox } from './SpecimenLightbox';
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
@@ -42,8 +30,8 @@ interface ActiveDeckCardProps {
 }
 
 /**
- * Isolated active card with its own local `x` motion value so an entering card
- * never shares drag state with an exiting card.
+ * Isolated active card for the mobile Herbarium Card Deck with its own local `x`
+ * motion value so an entering card never shares drag state with an exiting card.
  */
 function ActiveDeckCard({
   work,
@@ -85,7 +73,7 @@ function ActiveDeckCard({
   };
 
   return (
-    <m.div
+    <motion.div
       drag={canSwipe ? 'x' : false}
       dragConstraints={{ left: -340, right: 340 }}
       dragElastic={0.14}
@@ -133,20 +121,31 @@ function ActiveDeckCard({
             }
       }
       transition={{ duration: prefersReduced ? 0.05 : 0.28, ease: EASE_OUT }}
+      role="button"
+      tabIndex={0}
+      aria-label={`${work.title}, ${work.placement}`}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onOpenLightbox(workIndex, e.currentTarget);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          onStep(1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          onStep(-1);
+        }
+      }}
       className="engraved-frame group absolute inset-0 z-30 cursor-grab bg-bark-espresso p-2.5 shadow-[0_24px_56px_rgba(0,0,0,0.52)] active:cursor-grabbing sm:p-3.5"
     >
       <EngravedCorners className="text-brass/65 transition-colors duration-200 group-hover:text-brass" />
       <div className="relative h-full w-full overflow-hidden bg-forest-deep">
         <img
-          src={work.card ?? work.image}
-          srcSet={getWorkSrcSet(work)}
-          sizes={CARD_SIZES}
-          width={work.width ?? 760}
-          height={work.height ?? 1013}
+          src={work.image}
           alt={work.alt}
           draggable={false}
-          loading="lazy"
-          decoding="async"
+          loading="eager"
+          fetchPriority="high"
           style={{
             objectPosition: work.objectPosition ?? '50% 50%',
             transform: work.cropScale ? `scale(${work.cropScale})` : undefined,
@@ -154,7 +153,6 @@ function ActiveDeckCard({
           className="pointer-events-none h-full w-full object-cover select-none"
         />
 
-        {/* Dedicated Zoom Trigger (single interactive control inside card — no nested-interactive) */}
         <button
           type="button"
           onPointerDown={(e) => e.stopPropagation()}
@@ -162,22 +160,13 @@ function ActiveDeckCard({
             e.stopPropagation();
             onOpenLightbox(workIndex, e.currentTarget);
           }}
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowRight') {
-              e.preventDefault();
-              onStep(1);
-            } else if (e.key === 'ArrowLeft') {
-              e.preventDefault();
-              onStep(-1);
-            }
-          }}
-          aria-label={`${COPY.works.lightbox.zoomIn}: ${work.title}, ${work.placement}`}
+          aria-label={`${COPY.works.lightbox.zoomIn}: ${work.title}`}
           className="absolute right-3 bottom-3 inline-flex h-10 w-10 items-center justify-center border border-brass/40 bg-forest-deep/85 text-bone/90 backdrop-blur-xs transition-[border-color,background-color,transform] duration-150 hover:border-brass hover:bg-forest-deep hover:text-bone active:scale-[0.94]"
         >
           <Maximize2 className="h-4 w-4" strokeWidth={1.6} />
         </button>
       </div>
-    </m.div>
+    </motion.div>
   );
 }
 
@@ -240,8 +229,6 @@ export function SelectedWorks() {
       {/* Quiet botanical margins */}
       <BotanicalDrift
         src={purpleParrotTulips}
-        width={447}
-        height={559}
         origin="top left"
         variant="alt"
         parallax={24}
@@ -249,8 +236,6 @@ export function SelectedWorks() {
       />
       <BotanicalDrift
         src={greenLeafyVine}
-        width={523}
-        height={477}
         origin="bottom right"
         variant="slow"
         parallax={22}
@@ -296,15 +281,72 @@ export function SelectedWorks() {
           )}
         </div>
 
-        {/* Tactile Herbarium Card Deck + Editorial Plate Inspector */}
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Left: Physical Fanned Card Stack */}
-          <div className="flex min-w-0 flex-col items-center lg:col-span-6">
+        {/* DESKTOP (PC): Dedicated Gallery Grid */}
+        <div
+          className={`hidden lg:grid lg:gap-8 xl:gap-10 ${
+            visibleWorks.length === 1
+              ? 'lg:grid-cols-1 max-w-md'
+              : visibleWorks.length === 2
+                ? 'lg:grid-cols-2 max-w-3xl'
+                : 'lg:grid-cols-3'
+          }`}
+        >
+          {visibleWorks.map((work, idx) => (
+            <motion.article
+              key={work.id}
+              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.45, delay: Math.min(idx * 0.04, 0.2), ease: EASE_OUT }}
+              className="group flex flex-col"
+            >
+              <button
+                type="button"
+                onClick={(e) => openLightbox(idx, e.currentTarget)}
+                aria-label={`${COPY.works.lightbox.zoomIn}: ${work.title}`}
+                className="engraved-frame relative block w-full cursor-pointer bg-bark-espresso p-3 text-left shadow-[0_18px_44px_rgba(0,0,0,0.42)] transition-[border-color,transform] duration-200 hover:border-brass/70 active:scale-[0.99]"
+              >
+                <EngravedCorners className="text-brass/50 transition-colors duration-200 group-hover:text-brass/90" />
+
+                <div className="relative aspect-[3/4] w-full overflow-hidden bg-forest-deep">
+                  <img
+                    src={work.card ?? work.image}
+                    alt={work.alt}
+                    loading={idx < 3 ? 'eager' : 'lazy'}
+                    decoding={idx < 3 ? 'sync' : 'async'}
+                    style={{
+                      objectPosition: work.objectPosition ?? '50% 50%',
+                      transform: work.cropScale ? `scale(${work.cropScale})` : undefined,
+                    }}
+                    className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03]"
+                  />
+
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center border border-brass/40 bg-forest-deep/85 text-bone/90 opacity-0 backdrop-blur-xs transition-[opacity,border-color] duration-200 group-hover:opacity-100 group-hover:border-brass"
+                  >
+                    <Maximize2 className="h-3.5 w-3.5" strokeWidth={1.6} />
+                  </span>
+                </div>
+              </button>
+
+              <div className="mt-3 flex items-baseline justify-between gap-3 px-0.5">
+                <h3 className="font-display text-2xl font-normal text-bone">
+                  {work.title}
+                </h3>
+                <span className="shrink-0 text-xs text-muted">{work.placement}</span>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+
+        {/* MOBILE / TABLET (< lg): Tactile Herbarium Card Deck */}
+        <div className="grid grid-cols-1 items-center gap-10 lg:hidden">
+          <div className="flex flex-col items-center">
             <div
-              className="relative mx-auto aspect-[3/4] w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[400px]"
+              className="relative mx-auto aspect-[3/4] w-full max-w-[300px] sm:max-w-[360px]"
               style={{ touchAction: 'pan-y' }}
             >
-              {/* Static Back Card #2 (deepest, outside AnimatePresence so keys never collide) */}
               {thirdWork && (
                 <div
                   aria-hidden="true"
@@ -317,11 +359,7 @@ export function SelectedWorks() {
                 >
                   <div className="relative h-full w-full overflow-hidden bg-forest-deep">
                     <img
-                      src={thirdWork.card ?? thirdWork.image}
-                      srcSet={getWorkSrcSet(thirdWork)}
-                      sizes={CARD_SIZES}
-                      width={thirdWork.width ?? 760}
-                      height={thirdWork.height ?? 1013}
+                      src={thirdWork.image}
                       alt=""
                       draggable={false}
                       loading="lazy"
@@ -333,7 +371,6 @@ export function SelectedWorks() {
                 </div>
               )}
 
-              {/* Static Back Card #1 (peeking directly behind active card) */}
               {nextWork && (
                 <div
                   aria-hidden="true"
@@ -346,14 +383,10 @@ export function SelectedWorks() {
                 >
                   <div className="relative h-full w-full overflow-hidden bg-forest-deep">
                     <img
-                      src={nextWork.card ?? nextWork.image}
-                      srcSet={getWorkSrcSet(nextWork)}
-                      sizes={CARD_SIZES}
-                      width={nextWork.width ?? 760}
-                      height={nextWork.height ?? 1013}
+                      src={nextWork.image}
                       alt=""
                       draggable={false}
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
                       style={{ objectPosition: nextWork.objectPosition ?? '50% 50%' }}
                       className="h-full w-full object-cover brightness-[0.82] select-none"
@@ -362,7 +395,6 @@ export function SelectedWorks() {
                 </div>
               )}
 
-              {/* Active Draggable Top Plate (isolated motion value per card) */}
               <AnimatePresence initial={false} mode="popLayout" custom={exitDir}>
                 {activeWork && (
                   <ActiveDeckCard
@@ -380,9 +412,8 @@ export function SelectedWorks() {
             </div>
           </div>
 
-          {/* Right: Active Plate Details, Controls & Miniature Contact Strip */}
           {activeWork && (
-            <div className="flex min-w-0 flex-col lg:col-span-6">
+            <div className="flex flex-col">
               <div className="flex items-center justify-between gap-4 border-b border-brass/20 pb-4">
                 <span className="text-xs tracking-[0.08em] text-muted tabular-nums">
                   {safeIndex + 1} {COPY.works.lightbox.ofWord} {count}
@@ -408,28 +439,27 @@ export function SelectedWorks() {
                 </div>
               </div>
 
-              <div className="min-h-[116px] pt-5">
+              <div className="min-h-[104px] pt-5">
                 <AnimatePresence mode="wait" initial={false}>
-                  <m.div
+                  <motion.div
                     key={activeWork.id}
                     initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
                     transition={{ duration: prefersReduced ? 0.05 : 0.18, ease: EASE_OUT }}
                   >
-                    <h3 className="font-display text-3xl font-normal text-bone sm:text-4xl">
+                    <h3 className="font-display text-3xl font-normal text-bone">
                       {activeWork.title}
                     </h3>
                     <p className="mt-2 text-sm text-muted">{activeWork.placement}</p>
                     {activeWork.technique && (
                       <p className="mt-1 text-xs text-sage">{activeWork.technique}</p>
                     )}
-                  </m.div>
+                  </motion.div>
                 </AnimatePresence>
               </div>
 
-              {/* Miniature Engraved Contact Strip */}
-              <div className="mt-6">
+              <div className="mt-5">
                 <div
                   className="flex gap-2.5 overflow-x-auto pb-2"
                   style={{ touchAction: 'pan-x' }}
@@ -446,16 +476,14 @@ export function SelectedWorks() {
                         aria-selected={isSelected}
                         aria-label={item.title}
                         onClick={() => selectCard(idx)}
-                        className={`relative h-20 w-16 shrink-0 overflow-hidden border p-1 transition-[border-color,opacity,transform] duration-150 active:scale-[0.95] sm:h-24 sm:w-[74px] ${
+                        className={`relative h-20 w-16 shrink-0 overflow-hidden border p-1 transition-[border-color,opacity,transform] duration-150 active:scale-[0.95] ${
                           isSelected
                             ? 'border-brass bg-bark-espresso opacity-100'
                             : 'border-border-moss bg-forest-card/50 opacity-55 hover:border-brass/50 hover:opacity-85'
                         }`}
                       >
                         <img
-                          src={item.thumb ?? item.image}
-                          width={180}
-                          height={item.aspect === 'landscape' ? 135 : 240}
+                          src={item.image}
                           alt=""
                           loading="lazy"
                           decoding="async"
@@ -468,7 +496,7 @@ export function SelectedWorks() {
                 </div>
               </div>
 
-              <div className="mt-5">
+              <div className="mt-4">
                 <button
                   type="button"
                   onClick={(e) => openLightbox(safeIndex, e.currentTarget)}
@@ -483,19 +511,15 @@ export function SelectedWorks() {
         </div>
       </div>
 
-      {lightboxIndex !== null && (
-        <Suspense fallback={null}>
-          <SpecimenLightbox
-            works={visibleWorks}
-            currentIndex={lightboxIndex}
-            onClose={closeLightbox}
-            onNavigate={(nextIdx) => {
-              setActiveIndex(nextIdx);
-              setLightboxIndex(nextIdx);
-            }}
-          />
-        </Suspense>
-      )}
+      <SpecimenLightbox
+        works={visibleWorks}
+        currentIndex={lightboxIndex}
+        onClose={closeLightbox}
+        onNavigate={(nextIdx) => {
+          setActiveIndex(nextIdx);
+          setLightboxIndex(nextIdx);
+        }}
+      />
     </section>
   );
 }
