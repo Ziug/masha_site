@@ -27,22 +27,22 @@ interface TendrilSpec {
   radius: number;
 }
 
-// Deterministic organic botanical nodes avoiding the 3 step circles (t ≈ 0, 0.5, 1)
+// Deterministic organic botanical nodes avoiding the 3 step circles (t ~ 0, 0.5, 1)
 const LEAVES: LeafSpec[] = [
-  { t: 0.08, side: -1, size: 7.5, angleOffset: -0.58, shade: '#4D6143', hasBud: false },
-  { t: 0.13, side: 1, size: 8.5, angleOffset: 0.54, shade: '#5B6E4E', hasBud: true },
-  { t: 0.19, side: -1, size: 9.2, angleOffset: -0.62, shade: '#556949', hasBud: false },
-  { t: 0.25, side: 1, size: 8.0, angleOffset: 0.5, shade: '#667B57', hasBud: false },
-  { t: 0.31, side: -1, size: 9.8, angleOffset: -0.55, shade: '#4E6244', hasBud: true },
-  { t: 0.37, side: 1, size: 8.6, angleOffset: 0.6, shade: '#5E7251', hasBud: false },
-  { t: 0.42, side: -1, size: 7.4, angleOffset: -0.52, shade: '#6A805A', hasBud: false },
-  { t: 0.58, side: 1, size: 7.8, angleOffset: 0.56, shade: '#526647', hasBud: false },
-  { t: 0.64, side: -1, size: 9.4, angleOffset: -0.6, shade: '#5F7452', hasBud: true },
-  { t: 0.7, side: 1, size: 8.8, angleOffset: 0.52, shade: '#4C6042', hasBud: false },
-  { t: 0.76, side: -1, size: 8.4, angleOffset: -0.56, shade: '#677C58', hasBud: false },
-  { t: 0.82, side: 1, size: 9.6, angleOffset: 0.58, shade: '#576B4B', hasBud: true },
-  { t: 0.88, side: -1, size: 7.8, angleOffset: -0.5, shade: '#637855', hasBud: false },
-  { t: 0.93, side: 1, size: 7.0, angleOffset: 0.48, shade: '#6E845E', hasBud: false },
+  { t: 0.08, side: -1, size: 7.5, angleOffset: -0.58, shade: '#43583D', hasBud: false },
+  { t: 0.13, side: 1, size: 8.6, angleOffset: 0.54, shade: '#526849', hasBud: true },
+  { t: 0.19, side: -1, size: 9.2, angleOffset: -0.62, shade: '#4A5F43', hasBud: false },
+  { t: 0.25, side: 1, size: 8.0, angleOffset: 0.5, shade: '#5F7552', hasBud: false },
+  { t: 0.31, side: -1, size: 9.8, angleOffset: -0.55, shade: '#45593E', hasBud: true },
+  { t: 0.37, side: 1, size: 8.6, angleOffset: 0.6, shade: '#566C4C', hasBud: false },
+  { t: 0.42, side: -1, size: 7.4, angleOffset: -0.52, shade: '#657C58', hasBud: false },
+  { t: 0.58, side: 1, size: 7.8, angleOffset: 0.56, shade: '#4A5F43', hasBud: false },
+  { t: 0.64, side: -1, size: 9.4, angleOffset: -0.6, shade: '#596F4E', hasBud: true },
+  { t: 0.7, side: 1, size: 8.8, angleOffset: 0.52, shade: '#44573D', hasBud: false },
+  { t: 0.76, side: -1, size: 8.4, angleOffset: -0.56, shade: '#627855', hasBud: false },
+  { t: 0.82, side: 1, size: 9.6, angleOffset: 0.58, shade: '#4F6547', hasBud: true },
+  { t: 0.88, side: -1, size: 7.8, angleOffset: -0.5, shade: '#5C7251', hasBud: false },
+  { t: 0.93, side: 1, size: 7.0, angleOffset: 0.48, shade: '#6B825D', hasBud: false },
 ];
 
 const TENDRILS: TendrilSpec[] = [
@@ -88,7 +88,7 @@ function drawProceduralLiana(
   const midY = height * 0.5;
   const samples = 96;
 
-  // 1. Subtle dormant guide stem
+  // 1. Subtle dormant oxidized-brass guide stem
   ctx.save();
   ctx.beginPath();
   for (let i = 0; i <= samples; i++) {
@@ -97,14 +97,14 @@ function drawProceduralLiana(
     if (i === 0) ctx.moveTo(pt.x, pt.y);
     else ctx.lineTo(pt.x, pt.y);
   }
-  ctx.strokeStyle = 'rgba(181, 149, 99, 0.17)';
+  ctx.strokeStyle = 'rgba(197, 163, 106, 0.18)';
   ctx.lineWidth = 1;
   ctx.stroke();
   ctx.restore();
 
   if (progress <= 0.005) return;
 
-  // 2. Secondary curling brass vine intertwined around primary stem
+  // 2. Secondary curling oxidized-brass filigree intertwined around primary stem
   ctx.save();
   ctx.beginPath();
   const maxStep = Math.max(2, Math.floor(samples * progress));
@@ -117,7 +117,7 @@ function drawProceduralLiana(
     if (i === 0) ctx.moveTo(x, y);
     else ctx.lineTo(x, y);
   }
-  ctx.strokeStyle = 'rgba(181, 149, 99, 0.48)';
+  ctx.strokeStyle = 'rgba(197, 163, 106, 0.54)';
   ctx.lineWidth = 0.85;
   ctx.lineCap = 'round';
   ctx.stroke();
@@ -131,20 +131,19 @@ function drawProceduralLiana(
     const p0 = vinePoint(t0, width, midY);
     const p1 = vinePoint(t1, width, midY);
 
-    // Organic taper: thicker woody base -> tender growing tip
     const tipFactor = 1 - t0 / Math.max(progress, 0.01);
     const lineW = 0.95 + tipFactor * 1.35;
 
     ctx.beginPath();
     ctx.moveTo(p0.x, p0.y);
     ctx.lineTo(p1.x, p1.y);
-    ctx.strokeStyle = i > segs * 0.72 ? '#7A9165' : '#9E8558';
+    ctx.strokeStyle = i > segs * 0.72 ? '#7D966D' : '#B0915C';
     ctx.lineWidth = lineW;
     ctx.lineCap = 'round';
     ctx.stroke();
   }
 
-  // 4. Procedural curling tendrils (усики лианы)
+  // 4. Procedural curling tendrils
   for (const tendril of TENDRILS) {
     if (progress <= tendril.t) continue;
     const grow = easeOutCubic((progress - tendril.t) / 0.13);
@@ -171,14 +170,14 @@ function drawProceduralLiana(
       ctx.lineTo(sx, sy);
     }
 
-    ctx.strokeStyle = 'rgba(181, 149, 99, 0.58)';
+    ctx.strokeStyle = 'rgba(197, 163, 106, 0.62)';
     ctx.lineWidth = 0.8;
     ctx.lineCap = 'round';
     ctx.stroke();
     ctx.restore();
   }
 
-  // 5. Procedural unfurling botanical leaves & tiny dried-burgundy buds
+  // 5. Procedural unfurling botanical leaves & deep dried-rose buds (#7D2F3B)
   for (const leaf of LEAVES) {
     if (progress <= leaf.t) continue;
     const bloom = easeOutCubic((progress - leaf.t) / 0.12);
@@ -187,7 +186,6 @@ function drawProceduralLiana(
     const base = vinePoint(leaf.t, width, midY);
     const stemAngle = vineAngle(leaf.t, width, midY);
     const sway = Math.sin(breezePhase + leaf.t * 11) * 0.055;
-    // Unfurl outward from folded against the stem
     const angle = stemAngle + leaf.angleOffset * (0.28 + 0.72 * bloom) + sway;
     const len = leaf.size * (0.3 + 0.7 * bloom);
     const wid = len * 0.46;
@@ -196,7 +194,6 @@ function drawProceduralLiana(
     ctx.translate(base.x, base.y);
     ctx.rotate(angle);
 
-    // Leaf petiole + pointed botanical blade
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.quadraticCurveTo(len * 0.42, -wid, len, 0);
@@ -204,36 +201,35 @@ function drawProceduralLiana(
     ctx.closePath();
 
     ctx.fillStyle = leaf.shade;
-    ctx.globalAlpha = 0.88 * bloom;
+    ctx.globalAlpha = 0.9 * bloom;
     ctx.fill();
 
-    ctx.strokeStyle = 'rgba(181, 149, 99, 0.62)';
+    ctx.strokeStyle = 'rgba(197, 163, 106, 0.65)';
     ctx.lineWidth = 0.75;
     ctx.stroke();
 
-    // Fine central vein
     ctx.beginPath();
     ctx.moveTo(len * 0.12, 0);
     ctx.lineTo(len * 0.78, 0);
-    ctx.strokeStyle = 'rgba(232, 224, 210, 0.34)';
+    ctx.strokeStyle = 'rgba(239, 232, 220, 0.34)';
     ctx.lineWidth = 0.55;
     ctx.stroke();
 
     ctx.restore();
 
-    // Tiny dried-burgundy / brass axil bud
+    // Deep dried-rose & antique brass axil bud
     if (leaf.hasBud && bloom > 0.55) {
       const budBloom = easeOutCubic((bloom - 0.55) / 0.45);
       ctx.save();
       ctx.translate(base.x, base.y);
       ctx.rotate(stemAngle + leaf.side * 1.15);
       ctx.beginPath();
-      ctx.ellipse(3.6 * budBloom, 0, 2.2 * budBloom, 1.3 * budBloom, 0, 0, Math.PI * 2);
-      ctx.fillStyle = '#8E3E4A';
-      ctx.globalAlpha = 0.9 * budBloom;
+      ctx.ellipse(3.8 * budBloom, 0, 2.35 * budBloom, 1.4 * budBloom, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#7D2F3B';
+      ctx.globalAlpha = 0.95 * budBloom;
       ctx.fill();
-      ctx.strokeStyle = 'rgba(181, 149, 99, 0.55)';
-      ctx.lineWidth = 0.5;
+      ctx.strokeStyle = 'rgba(197, 163, 106, 0.65)';
+      ctx.lineWidth = 0.55;
       ctx.stroke();
       ctx.restore();
     }
@@ -248,7 +244,6 @@ export function BotanicStepBar({
   const trackRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  // Target progress: step 0 already has a small living sprout (0.14), step 1 -> 0.54, step 2 -> 1.0
   const targetRef = useRef(currentStep === 0 ? 0.14 : currentStep === 1 ? 0.54 : 1);
   const currentRef = useRef(targetRef.current);
 
@@ -269,7 +264,7 @@ export function BotanicStepBar({
     let height = 44;
     let rafId = 0;
     let isVisible = true;
-    let startTime = performance.now();
+    const startTime = performance.now();
 
     const resize = () => {
       const rect = track.getBoundingClientRect();
@@ -353,10 +348,10 @@ export function BotanicStepBar({
                   <span
                     className={`relative flex h-7 w-7 items-center justify-center rounded-full border transition-[background-color,border-color,transform] duration-200 ${
                       isActive
-                        ? 'border-brass bg-forest-deep shadow-[0_0_0_3px_rgba(181,149,99,0.14)]'
+                        ? 'border-brass bg-forest-deep shadow-[0_0_0_3px_rgba(197,163,106,0.16)]'
                         : isCompleted
-                          ? 'border-brass/85 bg-[#243225]'
-                          : 'border-border-bark bg-forest-deep group-hover:border-brass/50'
+                          ? 'border-brass bg-burgundy'
+                          : 'border-border-bark bg-forest-deep group-hover:border-brass/55'
                     }`}
                   >
                     <svg
@@ -368,18 +363,18 @@ export function BotanicStepBar({
                       {isCompleted ? (
                         <path
                           d="M7 1.5 C7.9 4.6, 9.4 6.1, 12.5 7 C9.4 7.9, 7.9 9.4, 7 12.5 C6.1 9.4, 4.6 7.9, 1.5 7 C4.6 6.1, 6.1 4.6, 7 1.5 Z"
-                          fill="#B59563"
+                          fill="#C5A36A"
                         />
                       ) : isActive ? (
                         <>
                           <path
                             d="M7 2 C8.8 4.4, 9.6 6.2, 7 11.5 C4.4 6.2, 5.2 4.4, 7 2 Z"
-                            fill="#B59563"
+                            fill="#C5A36A"
                           />
-                          <circle cx="7" cy="6.6" r="1.1" fill="#131B16" />
+                          <circle cx="7" cy="6.6" r="1.2" fill="#7D2F3B" />
                         </>
                       ) : (
-                        <circle cx="7" cy="7" r="2" stroke="#8F9F8B" strokeWidth="1" />
+                        <circle cx="7" cy="7" r="2" stroke="#93A68E" strokeWidth="1" />
                       )}
                     </svg>
                   </span>

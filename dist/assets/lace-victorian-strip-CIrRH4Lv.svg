@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 48" width="320" height="48" fill="none">
+  <title>Victorian Botanical Lace Trim (Seamless Repeat)</title>
+  <g stroke="#ECE4D6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top double selvedge rail with fine pearl beading -->
+    <line x1="0" y1="2.5" x2="320" y2="2.5" stroke-width="0.8" opacity="0.72"/>
+    <line x1="0" y1="6" x2="320" y2="6" stroke-width="0.55" stroke-dasharray="1.5 2.5" opacity="0.58"/>
+
+    <!-- Fine diamond bobbin-net ground across the upper band -->
+    <path d="M0 6 L10 16 L20 6 L30 16 L40 6 L50 16 L60 6 L70 16 L80 6 L90 16 L100 6 L110 16 L120 6 L130 16 L140 6 L150 16 L160 6 L170 16 L180 6 L190 16 L200 6 L210 16 L220 6 L230 16 L240 6 L250 16 L260 6 L270 16 L280 6 L290 16 L300 6 L310 16 L320 6" stroke-width="0.45" opacity="0.34"/>
+    <path d="M0 16 L10 6 L20 16 L30 6 L40 16 L50 6 L60 16 L70 6 L80 16 L90 6 L100 16 L110 6 L120 16 L130 6 L140 16 L150 6 L160 16 L170 6 L180 16 L190 6 L200 16 L210 6 L220 16 L230 6 L240 16 L250 6 L260 6 L270 16 L280 6 L290 16 L300 6 L310 16 L320 16" stroke-width="0.45" opacity="0.28"/>
+
+    <!-- Horizontal corded insertion band -->
+    <line x1="0" y1="16.5" x2="320" y2="16.5" stroke-width="0.7" opacity="0.62"/>
+
+    <!-- Scalloped gothic-botanical arches (4 repeats of 80px) -->
+    <!-- Arch 1: x=0..80 -->
+    <path d="M0 16.5 C6 30, 18 41, 40 43.5 C62 41, 74 30, 80 16.5" stroke-width="1.05" opacity="0.88"/>
+    <path d="M5 16.5 C11 27.5, 22 36.5, 40 38.5 C58 36.5, 69 27.5, 75 16.5" stroke-width="0.65" opacity="0.6"/>
+    <!-- Botanical floret + eyelet inside Arch 1 -->
+    <ellipse cx="40" cy="27.5" rx="3.2" ry="5.5" stroke-width="0.85" opacity="0.85"/>
+    <path d="M40 22 C35 24, 30 27.5, 27 25.5 C29.5 29.5, 34.5 31.5, 40 29" stroke-width="0.75" opacity="0.75"/>
+    <path d="M40 22 C45 24, 50 27.5, 53 25.5 C50.5 29.5, 45.5 31.5, 40 29" stroke-width="0.75" opacity="0.75"/>
+    <circle cx="40" cy="27.5" r="1.1" fill="#ECE4D6" opacity="0.8"/>
+    <circle cx="23.5" cy="24" r="1.4" stroke-width="0.65" opacity="0.65"/>
+    <circle cx="56.5" cy="24" r="1.4" stroke-width="0.65" opacity="0.65"/>
+    <!-- Picot edge loops under Arch 1 -->
+    <circle cx="15" cy="34.5" r="1.15" stroke-width="0.6" opacity="0.72"/>
+    <circle cx="24" cy="40.5" r="1.2" stroke-width="0.6" opacity="0.78"/>
+    <circle cx="32" cy="43.8" r="1.2" stroke-width="0.65" opacity="0.82"/>
+    <circle cx="40" cy="45.6" r="1.45" stroke-width="0.75" opacity="0.9"/>
+    <circle cx="48" cy="43.8" r="1.2" stroke-width="0.65" opacity="0.82"/>
+    <circle cx="56" cy="40.5" r="1.2" stroke-width="0.6" opacity="0.78"/>
+    <circle cx="65" cy="34.5" r="1.15" stroke-width="0.6" opacity="0.72"/>
+
+    <!-- Arch 2: x=80..160 -->
+    <path d="M80 16.5 C86 30, 98 41, 120 43.5 C142 41, 154 30, 160 16.5" stroke-width="1.05" opacity="0.88"/>
+    <path d="M85 16.5 C91 27.5, 102 36.5, 120 38.5 C138 36.5, 149 27.5, 155 16.5" stroke-width="0.65" opacity="0.6"/>
+    <ellipse cx="120" cy="27.5" rx="3.2" ry="5.5" stroke-width="0.85" opacity="0.85"/>
+    <path d="M120 22 C115 24, 110 27.5, 107 25.5 C109.5 29.5, 114.5 31.5, 120 29" stroke-width="0.75" opacity="0.75"/>
+    <path d="M120 22 C125 24, 130 27.5, 133 25.5 C130.5 29.5, 125.5 31.5, 120 29" stroke-width="0.75" opacity="0.75"/>
+    <circle cx="120" cy="27.5" r="1.1" fill="#ECE4D6" opacity="0.8"/>
+    <circle cx="103.5" cy="24" r="1.4" stroke-width="0.65" opacity="0.65"/>
+    <circle cx="136.5" cy="24" r="1.4" stroke-width="0.65" opacity="0.65"/>
+    <circle cx="95" cy="34.5" r="1.15" stroke-width="0.6" opacity="0.72"/>
+    <circle cx="104" cy="40.5" r="1.2" stroke-width="0.6" opacity="0.78"/>
+    <circle cx="112" cy="43.8" r="1.2" stroke-width="0.65" opacity="0.82"/>
+    <circle cx="120" cy="45.6" r="1.45" stroke-width="0.75" opacity="0.9"/>
+    <circle cx="128" cy="43.8" r="1.2" stroke-width="0.65" opacity="0.82"/>
+    <circle cx="136" cy="40.5" r="1.2" stroke-width="0.6" opacity="0.78"/>
+    <circle cx="145" cy="34.5" r="1.15" stroke-width="0.6" opacity="0.72"/>
+
+    <!-- Arch 3: x=160..240 -->
+    <path d="M160 16.5 C166 30, 178 41, 200 43.5 C222 41, 234 30, 240 16.5" stroke-width="1.05" opacity="0.88"/>
+    <path d="M165 16.5 C171 27.5, 182 36.5, 200 38.5 C218 36.5, 229 27.5, 235 16.5" stroke-width="0.65" opacity="0.6"/>
+    <ellipse cx="200" cy="27.5" rx="3.2" ry="5.5" stroke-width="0.85" opacity="0.85"/>
+    <path d="M200 22 C195 24, 190 27.5, 187 25.5 C189.5 29.5, 194.5 31.5, 200 29" stroke-width="0.75" opacity="0.75"/>
+    <path d="M200 22 C205 24, 210 27.5, 213 25.5 C210.5 29.5, 205.5 31.5, 200 29" stroke-width="0.75" opacity="0.75"/>
+    <circle cx="200" cy="27.5" r="1.1" fill="#ECE4D6" opacity="0.8"/>
+    <circle cx="183.5" cy="24" r="1.4" stroke-width="0.65" opacity="0.65"/>
+    <circle cx="216.5" cy="24" r="1.4" stroke-width="0.65" opacity="0.65"/>
+    <circle cx="175" cy="34.5" r="1.15" stroke-width="0.6" opacity="0.72"/>
+    <circle cx="184" cy="40.5" r="1.2" stroke-width="0.6" opacity="0.78"/>
+    <circle cx="192" cy="43.8" r="1.2" stroke-width="0.65" opacity="0.82"/>
+    <circle cx="200" cy="45.6" r="1.45" stroke-width="0.75" opacity="0.9"/>
+    <circle cx="208" cy="43.8" r="1.2" stroke-width="0.65" opacity="0.82"/>
+    <circle cx="216" cy="40.5" r="1.2" stroke-width="0.6" opacity="0.78"/>
+    <circle cx="225" cy="34.5" r="1.15" stroke-width="0.6" opacity="0.72"/>
+
+    <!-- Arch 4: x=240..320 -->
+    <path d="M240 16.5 C246 30, 258 41, 280 43.5 C302 41, 314 30, 320 16.5" stroke-width="1.05" opacity="0.88"/>
+    <path d="M245 16.5 C251 27.5, 262 36.5, 280 38.5 C298 36.5, 309 27.5, 315 16.5" stroke-width="0.65" opacity="0.6"/>
+    <ellipse cx="280" cy="27.5" rx="3.2" ry="5.5" stroke-width="0.85" opacity="0.85"/>
+    <path d="M280 22 C275 24, 270 27.5, 267 25.5 C269.5 29.5, 274.5 31.5, 280 29" stroke-width="0.75" opacity="0.75"/>
+    <path d="M280 22 C285 24, 290 27.5, 293 25.5 C290.5 29.5, 285.5 31.5, 280 29" stroke-width="0.75" opacity="0.75"/>
+    <circle cx="280" cy="27.5" r="1.1" fill="#ECE4D6" opacity="0.8"/>
+    <circle cx="263.5" cy="24" r="1.4" stroke-width="0.65" opacity="0.65"/>
+    <circle cx="296.5" cy="24" r="1.4" stroke-width="0.65" opacity="0.65"/>
+    <circle cx="255" cy="34.5" r="1.15" stroke-width="0.6" opacity="0.72"/>
+    <circle cx="264" cy="40.5" r="1.2" stroke-width="0.6" opacity="0.78"/>
+    <circle cx="272" cy="43.8" r="1.2" stroke-width="0.65" opacity="0.82"/>
+    <circle cx="280" cy="45.6" r="1.45" stroke-width="0.75" opacity="0.9"/>
+    <circle cx="288" cy="43.8" r="1.2" stroke-width="0.65" opacity="0.82"/>
+    <circle cx="296" cy="40.5" r="1.2" stroke-width="0.6" opacity="0.78"/>
+    <circle cx="305" cy="34.5" r="1.15" stroke-width="0.6" opacity="0.72"/>
+
+    <!-- Inter-arch botanical drops (at x=0/320, 80, 160, 240) -->
+    <path d="M80 16.5 L80 29 M77 24 L80 29 L83 24" stroke-width="0.7" opacity="0.68"/>
+    <circle cx="80" cy="31.5" r="1.3" fill="#ECE4D6" opacity="0.72"/>
+    <path d="M160 16.5 L160 29 M157 24 L160 29 L163 24" stroke-width="0.7" opacity="0.68"/>
+    <circle cx="160" cy="31.5" r="1.3" fill="#ECE4D6" opacity="0.72"/>
+    <path d="M240 16.5 L240 29 M237 24 L240 29 L243 24" stroke-width="0.7" opacity="0.68"/>
+    <circle cx="240" cy="31.5" r="1.3" fill="#ECE4D6" opacity="0.72"/>
+    <path d="M0 16.5 L0 29 M0 29 L3 24 M320 16.5 L320 29 M317 24 L320 29" stroke-width="0.7" opacity="0.68"/>
+  </g>
+</svg>

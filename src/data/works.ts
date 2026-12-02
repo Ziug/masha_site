@@ -49,6 +49,10 @@ export interface TattooWork {
   category: WorkCategory;
   technique?: string;
   note?: string;
+  /** Укажите `true`, когда фото показывает зажившую татуировку */
+  healed?: boolean;
+  /** Примерный размер работы, например '10–15 см' */
+  approxSize?: string;
   aspect?: 'portrait' | 'square' | 'landscape';
   featured?: boolean;
   /** CSS object-position for subtle focal framing, e.g. '50% 35%' */
@@ -57,12 +61,27 @@ export interface TattooWork {
   cropScale?: number;
 }
 
+export interface BookingReference {
+  kind: 'work' | 'flash';
+  id: string;
+  title: string;
+  placement?: string;
+  approxSize?: string;
+  price?: string;
+  thumb?: string;
+}
+
+export { FLASH_PREVIEW, WARM_LEAD_META } from './flashes';
+export type { FlashItem, FlashStatus, WarmLeadMeta } from './flashes';
+
 /**
  * Избранные работы
  *
  * Добавить новую работу за 30 секунд:
  * 1. Положите фото в `src/assets/tattoos/` и импортируйте выше.
  * 2. Добавьте новый объект в массив `WORKS` ниже.
+ * 3. Если фото зажившей татуировки — добавьте `healed: true`.
+ *    При желании укажите примерный размер, например `approxSize: '10–15 см'`.
  */
 export const WORKS: TattooWork[] = [
   {

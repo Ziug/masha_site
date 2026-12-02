@@ -1,12 +1,13 @@
 import { lazy, Suspense, useCallback, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Maximize2 } from 'lucide-react';
-import { EngravedCorners, LaceDivider } from '../components/EngravedOrnaments';
+import { GothicCorners, LaceTrim } from '../components/EngravedOrnaments';
 import { PageShell } from '../components/PageShell';
-import { COPY } from '../config/siteConfig';
+import { COPY, SITE_CONFIG } from '../config/siteConfig';
 import { STYLE_LIST } from '../data/styles';
 import { WORKS, type TattooWork, type WorkCategory } from '../data/works';
-import { Link } from '../router';
+import { Link, useNavigate } from '../router';
 import { getRouteByPath } from '../routes';
+import { trackGoal } from '../utils/analytics';
 
 const SpecimenLightbox = lazy(() =>
   import('../components/SpecimenLightbox').then((mod) => ({ default: mod.SpecimenLightbox }))
@@ -15,6 +16,10 @@ const SpecimenLightbox = lazy(() =>
 const GALLERY_CARD_SIZES = '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 310px';
 
 type FilterValue = 'all' | WorkCategory;
+
+export interface WorksPageProps {
+  onBookSimilar?: (work: TattooWork) => void;
+}
 
 const FILTER_OPTIONS: Array<{ value: FilterValue; label: string }> = [
   { value: 'all', label: COPY.works.allFilter },
@@ -31,28 +36,65 @@ function getWorkSrcSet(work: TattooWork): string | undefined {
   return undefined;
 }
 
-export function WorksPage() {
+function formatFolioNumber(index: number): string {
+  return String(index + 1).padStart(2, '0');
+}
+
+export function WorksPage({ onBookSimilar }: WorksPageProps = {}) {
   const route = getRouteByPath('/works/');
+  const navigate = useNavigate();
   const [activeCategory, setActiveCategory] = useState<FilterValue>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
+  const skipFocusRestoreRef = useRef(false);
 
   const visibleWorks = useMemo(() => {
     if (activeCategory === 'all') return WORKS;
     return WORKS.filter((work) => work.category === activeCategory);
   }, [activeCategory]);
 
-  const openLightbox = useCallback((index: number, trigger?: HTMLElement | null) => {
-    if (trigger) lastTriggerRef.current = trigger;
-    setLightboxIndex(index);
-  }, []);
+  const openLightbox = useCallback(
+    (index: number, trigger?: HTMLElement | null) => {
+      if (trigger) lastTriggerRef.current = trigger;
+      const targetWork = visibleWorks[index];
+      if (targetWork) {
+        trackGoal('open_lightbox', { work: targetWork.id });
+      }
+      setLightboxIndex(index);
+    },
+    [visibleWorks]
+  );
 
   const closeLightbox = useCallback(() => {
     setLightboxIndex(null);
     requestAnimationFrame(() => {
+      if (skipFocusRestoreRef.current) {
+        skipFocusRestoreRef.current = false;
+        return;
+      }
       lastTriggerRef.current?.focus();
     });
   }, []);
+
+  const handleBookSimilar = useCallback(
+    (work: TattooWork) => {
+      if (onBookSimilar) {
+        onBookSimilar(work);
+      } else {
+        trackGoal('book_similar_from_lightbox', { work: work.id });
+        navigate('/#booking');
+      }
+    },
+    [onBookSimilar, navigate]
+  );
+
+  const handleBookSimilarFromLightbox = useCallback(
+    (work: TattooWork) => {
+      skipFocusRestoreRef.current = true;
+      handleBookSimilar(work);
+    },
+    [handleBookSimilar]
+  );
 
   const gridColumnsClass =
     visibleWorks.length === 1
@@ -88,10 +130,10 @@ export function WorksPage() {
         </p>
       </section>
 
-      {/* Category Filter Tabs */}
+      {/* Apothecary Index Filter Tabs */}
       <section aria-label="Галерея работ">
         <div
-          className="mb-8 flex flex-wrap gap-2 sm:mb-10"
+          className="mb-8 flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-brass/20 pb-3 sm:mb-10 sm:gap-x-7"
           role="tablist"
           aria-label="Фильтр по стилю татуировки"
         >
@@ -109,19 +151,29 @@ export function WorksPage() {
                   setActiveCategory(option.value);
                   setLightboxIndex(null);
                 }}
-                className={`min-h-[42px] border px-4 text-xs tracking-[0.06em] transition-[border-color,background-color,color,transform] duration-150 active:scale-[0.97] ${
+                className={`inline-flex min-h-[44px] items-center gap-2 border-b-2 text-xs tracking-[0.09em] uppercase transition-[border-color,color,transform] duration-150 active:scale-[0.97] ${
                   isSelected
-                    ? 'border-brass/80 bg-brass/15 text-bone'
-                    : 'border-border-moss bg-transparent text-muted hover:border-brass/45 hover:text-bone'
+                    ? 'border-brass font-medium text-bone'
+                    : 'border-transparent text-muted hover:border-brass/40 hover:text-bone'
                 }`}
               >
-                {option.label}
+                {isSelected && (
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 8 8"
+                    className="h-2 w-2 shrink-0 text-brass"
+                    fill="currentColor"
+                  >
+                    <path d="M4 0L8 4L4 8L0 4Z" />
+                  </svg>
+                )}
+                <span>{option.label}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Engraved Gallery Grid */}
+        {/* Engraved Herbarium Folio Grid */}
         <div
           id="works-gallery-panel"
           role="tabpanel"
@@ -131,15 +183,15 @@ export function WorksPage() {
           {visibleWorks.map((work, idx) => (
             <article
               key={work.id}
-              className="engraved-frame group relative flex flex-col bg-bark-espresso/90 p-2.5 shadow-[0_18px_42px_rgba(0,0,0,0.4)] transition-[border-color,transform] duration-200 hover:border-brass/55 sm:p-3"
+              className="group relative flex flex-col border border-brass/28 bg-bark-espresso/92 p-2.5 shadow-[0_18px_46px_rgba(0,0,0,0.44)] transition-[border-color] duration-200 hover:border-brass/65 sm:p-3"
             >
-              <EngravedCorners className="text-brass/55 transition-colors duration-200 group-hover:text-brass" />
+              <GothicCorners className="text-brass/55 transition-colors duration-200 group-hover:text-brass" />
 
               <button
                 type="button"
                 onClick={(e) => openLightbox(idx, e.currentTarget)}
                 aria-label={`${COPY.works.lightbox.zoomIn}: ${work.title}, ${work.placement}`}
-                className="flex h-full w-full flex-col text-left focus-visible:outline-offset-4"
+                className="flex flex-1 flex-col text-left focus-visible:outline-offset-4 active:scale-[0.992]"
               >
                 <div className="relative aspect-[3/4] w-full overflow-hidden bg-forest-deep">
                   <img
@@ -160,7 +212,7 @@ export function WorksPage() {
 
                   <span
                     aria-hidden="true"
-                    className="absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center border border-brass/40 bg-forest-deep/85 text-bone/90 backdrop-blur-xs transition-[border-color,background-color] duration-150 group-hover:border-brass group-hover:bg-forest-deep"
+                    className="absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center border border-brass/45 bg-forest-deep/85 text-bone/90 backdrop-blur-xs transition-[border-color,background-color] duration-150 group-hover:border-brass group-hover:bg-forest-deep"
                   >
                     <Maximize2 className="h-3.5 w-3.5" strokeWidth={1.6} />
                   </span>
@@ -168,9 +220,19 @@ export function WorksPage() {
 
                 <div className="flex flex-1 flex-col justify-between px-1.5 pt-4 pb-1.5">
                   <div>
-                    <h2 className="font-display text-2xl leading-snug font-normal text-bone">
-                      {work.title}
-                    </h2>
+                    <div className="flex flex-wrap items-baseline gap-2.5">
+                      <span className="font-display text-lg leading-none text-brass/80 tabular-nums">
+                        {formatFolioNumber(idx)}
+                      </span>
+                      <h2 className="font-display text-2xl leading-snug font-normal text-bone">
+                        {work.title}
+                      </h2>
+                      {work.healed === true && (
+                        <span className="inline-flex shrink-0 items-center border border-brass/38 bg-forest-card/80 px-2 py-0.5 text-[11px] tracking-[0.06em] text-brass uppercase">
+                          {COPY.works.lightbox.healedBadge}
+                        </span>
+                      )}
+                    </div>
                     <p className="mt-1.5 text-xs tracking-[0.04em] text-muted">{work.placement}</p>
                   </div>
                   {work.technique && (
@@ -185,7 +247,7 @@ export function WorksPage() {
         </div>
       </section>
 
-      <LaceDivider className="my-14 sm:my-20" />
+      <LaceTrim className="my-14 sm:my-20" />
 
       {/* Style Pages Directory */}
       <section aria-labelledby="styles-directory-heading">
@@ -207,9 +269,9 @@ export function WorksPage() {
             <Link
               key={style.slug}
               to={style.path}
-              className="engraved-frame group relative flex flex-col justify-between bg-forest-card/75 p-5 transition-[border-color,background-color,transform] duration-200 hover:border-brass/60 hover:bg-forest-card active:scale-[0.99]"
+              className="group relative flex flex-col justify-between border border-brass/25 bg-forest-card/75 p-5 transition-[border-color,background-color,transform] duration-200 hover:border-brass/65 hover:bg-forest-card active:scale-[0.99]"
             >
-              <EngravedCorners className="text-brass/45 transition-colors duration-200 group-hover:text-brass/80" />
+              <GothicCorners className="text-brass/45 transition-colors duration-200 group-hover:text-brass/85" />
               <div>
                 <h3 className="font-display text-2xl font-normal text-bone">{style.label}</h3>
                 <p className="mt-2.5 text-xs leading-relaxed text-muted">
@@ -228,7 +290,7 @@ export function WorksPage() {
       {/* Practical Editorial Block with Internal Links */}
       <section
         aria-labelledby="works-process-heading"
-        className="mt-14 border-t border-brass/20 pt-12 sm:mt-20 sm:pt-14"
+        className="mt-14 border-t border-brass/22 pt-12 sm:mt-20 sm:pt-14"
       >
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="space-y-4 lg:col-span-7">
@@ -245,13 +307,16 @@ export function WorksPage() {
               флеш, который не повторяется на других клиентах.
             </p>
             <p className="text-sm leading-relaxed text-muted sm:text-base">
-              Сеансы проходят в спокойной приватной студии в Санкт-Петербурге по предварительной
-              записи. Перед встречей мы согласовываем примерный размер, расположение и ориентир по
-              стоимости, а после работы вы получаете подробные рекомендации по заживлению.
+              Сеансы проходят в спокойном формате один на один в тату-коворкинге «
+              {SITE_CONFIG.studio.spaceName}» ({SITE_CONFIG.metro}) в Санкт-Петербурге по
+              предварительной записи. Перед встречей мы согласовываем примерный размер, расположение
+              и ориентир по стоимости, а после работы вы получаете подробные рекомендации по
+              заживлению.
             </p>
           </div>
 
-          <div className="flex flex-col justify-between gap-4 border border-brass/25 bg-bark-espresso/60 p-6 lg:col-span-5">
+          <div className="relative flex flex-col justify-between gap-4 border border-brass/28 bg-bark-espresso/70 p-6 lg:col-span-5">
+            <GothicCorners className="text-brass/50" />
             <div className="space-y-3">
               <h3 className="font-display text-2xl font-normal text-bone">Полезные разделы</h3>
               <p className="text-xs leading-relaxed text-muted">
@@ -260,24 +325,31 @@ export function WorksPage() {
               </p>
             </div>
 
-            <nav aria-label="Полезные страницы" className="flex flex-col gap-3 pt-2">
+            <nav aria-label="Полезные страницы" className="flex flex-col gap-0.5 pt-1">
               <Link
                 to="/prices/"
-                className="editorial-link w-fit py-1 text-xs font-medium tracking-[0.08em] text-bone uppercase transition-colors hover:text-brass"
+                onClick={() => trackGoal('view_prices')}
+                className="group inline-flex min-h-[44px] w-fit items-center text-xs font-medium tracking-[0.08em] text-bone uppercase transition-colors duration-150 hover:text-brass"
               >
-                Цены на тату и вилка по размерам
+                <span className="border-b border-brass/35 pb-0.5 transition-colors duration-150 group-hover:border-brass">
+                  Цены на тату и вилка по размерам
+                </span>
               </Link>
               <Link
                 to="/care/"
-                className="editorial-link w-fit py-1 text-xs font-medium tracking-[0.08em] text-bone uppercase transition-colors hover:text-brass"
+                className="group inline-flex min-h-[44px] w-fit items-center text-xs font-medium tracking-[0.08em] text-bone uppercase transition-colors duration-150 hover:text-brass"
               >
-                Подготовка к сеансу и уход за тату
+                <span className="border-b border-brass/35 pb-0.5 transition-colors duration-150 group-hover:border-brass">
+                  Подготовка к сеансу и уход за тату
+                </span>
               </Link>
               <Link
                 to="/about/"
-                className="editorial-link w-fit py-1 text-xs font-medium tracking-[0.08em] text-bone uppercase transition-colors hover:text-brass"
+                className="group inline-flex min-h-[44px] w-fit items-center text-xs font-medium tracking-[0.08em] text-bone uppercase transition-colors duration-150 hover:text-brass"
               >
-                О мастере и приватной студии в СПб
+                <span className="border-b border-brass/35 pb-0.5 transition-colors duration-150 group-hover:border-brass">
+                  О мастере и пространстве у {SITE_CONFIG.metro}
+                </span>
               </Link>
             </nav>
           </div>
@@ -291,6 +363,7 @@ export function WorksPage() {
             currentIndex={lightboxIndex}
             onClose={closeLightbox}
             onNavigate={setLightboxIndex}
+            onBookSimilar={handleBookSimilarFromLightbox}
           />
         </Suspense>
       )}

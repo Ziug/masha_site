@@ -1,3 +1,4 @@
+import { useCallback, useState } from 'react';
 import { LazyMotion, MotionConfig } from 'motion/react';
 import { Booking } from './components/Booking';
 import { CookieBanner } from './components/CookieBanner';
@@ -6,6 +7,7 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { MoodInterlude } from './components/MoodInterlude';
 import { SelectedWorks } from './components/SelectedWorks';
+import type { BookingReference, TattooWork } from './data/works';
 import { AboutPage } from './pages/AboutPage';
 import { CarePage } from './pages/CarePage';
 import { PricesPage } from './pages/PricesPage';
@@ -13,43 +15,90 @@ import { PrivacyPage } from './pages/PrivacyPage';
 import { StylePage } from './pages/StylePage';
 import { TermsPage } from './pages/TermsPage';
 import { WorksPage } from './pages/WorksPage';
-import { RouterProvider, usePathname } from './router';
+import { RouterProvider, useNavigate, usePathname } from './router';
 import { getRouteByPath } from './routes';
+import { trackGoal } from './utils/analytics';
 
 const loadMotionFeatures = () =>
   import('./motionFeatures').then((mod) => mod.domMax);
 
-function HomePage() {
+interface HomePageProps {
+  bookingRef: BookingReference | null;
+  onClearReference: () => void;
+  onBookSimilar: (work: TattooWork) => void;
+  onBookFlash: (flashRef: BookingReference) => void;
+}
+
+function HomePage({
+  bookingRef,
+  onClearReference,
+  onBookSimilar,
+  onBookFlash,
+}: HomePageProps) {
   return (
     <>
       <Hero />
-      <SelectedWorks />
-      <MoodInterlude />
-      <Booking />
+      <SelectedWorks onBookSimilar={onBookSimilar} />
+      <MoodInterlude onBookFlash={onBookFlash} />
+      <Booking reference={bookingRef} onClearReference={onClearReference} />
     </>
   );
 }
 
 export function AppRoutes() {
   const pathname = usePathname();
+  const navigate = useNavigate();
   const route = getRouteByPath(pathname);
+  const [bookingRef, setBookingRef] = useState<BookingReference | null>(null);
+
+  const handleClearReference = useCallback(() => {
+    setBookingRef(null);
+  }, []);
+
+  const handleBookSimilar = useCallback(
+    (work: TattooWork) => {
+      trackGoal('book_similar_from_lightbox', { work_id: work.id });
+      setBookingRef({
+        kind: 'work',
+        id: work.id,
+        title: work.title,
+        placement: work.placement,
+        approxSize: work.approxSize,
+        thumb: work.thumb ?? work.card ?? work.image,
+      });
+      navigate('/#booking');
+    },
+    [navigate]
+  );
+
+  const handleBookFlash = useCallback(
+    (flashRef: BookingReference) => {
+      trackGoal('click_flash_book', { flash_id: flashRef.id });
+      setBookingRef({
+        ...flashRef,
+        kind: 'flash',
+      });
+      navigate('/#booking');
+    },
+    [navigate]
+  );
 
   let page;
   switch (route?.id) {
     case 'works':
-      page = <WorksPage />;
+      page = <WorksPage onBookSimilar={handleBookSimilar} />;
       break;
     case 'style-botanika':
-      page = <StylePage slug="botanika" />;
+      page = <StylePage slug="botanika" onBookSimilar={handleBookSimilar} />;
       break;
     case 'style-ornament':
-      page = <StylePage slug="ornament" />;
+      page = <StylePage slug="ornament" onBookSimilar={handleBookSimilar} />;
       break;
     case 'style-grafika':
-      page = <StylePage slug="grafika" />;
+      page = <StylePage slug="grafika" onBookSimilar={handleBookSimilar} />;
       break;
     case 'style-gravyura':
-      page = <StylePage slug="gravyura" />;
+      page = <StylePage slug="gravyura" onBookSimilar={handleBookSimilar} />;
       break;
     case 'prices':
       page = <PricesPage />;
@@ -68,7 +117,14 @@ export function AppRoutes() {
       break;
     case 'home':
     default:
-      page = <HomePage />;
+      page = (
+        <HomePage
+          bookingRef={bookingRef}
+          onClearReference={handleClearReference}
+          onBookSimilar={handleBookSimilar}
+          onBookFlash={handleBookFlash}
+        />
+      );
       break;
   }
 
@@ -81,7 +137,7 @@ export function AppRoutes() {
         <div className="relative min-h-screen overflow-x-clip bg-forest-deep text-bone">
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[80] focus:border focus:border-brass focus:bg-forest-deep focus:px-4 focus:py-2 focus:text-xs focus:text-bone"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[80] focus:inline-flex focus:min-h-[44px] focus:items-center focus:border focus:border-brass focus:bg-forest-deep focus:px-4 focus:py-2 focus:text-xs focus:text-bone"
           >
             Перейти к содержанию
           </a>

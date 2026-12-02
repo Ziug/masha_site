@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" width="420" height="560" fill="none">
+  <title>Gothic Lancet Arch &amp; Botanical Filigree Frame</title>
+  <g stroke="#C4A26B" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer rectangular hairline engraving rule -->
+    <rect x="10" y="10" width="400" height="540" stroke-width="0.75" opacity="0.45"/>
+    <rect x="16" y="16" width="388" height="528" stroke-width="0.45" opacity="0.28"/>
+
+    <!-- Corner botanical clasp ornaments -->
+    <!-- Top-Left -->
+    <path d="M16 52 L16 16 L52 16" stroke-width="1.2" opacity="0.82"/>
+    <path d="M16 28 C28 28, 28 16, 40 16 M22 22 L31 31" stroke-width="0.75" opacity="0.7"/>
+    <circle cx="22" cy="22" r="1.8" fill="#C4A26B" opacity="0.78"/>
+    <!-- Top-Right -->
+    <path d="M404 52 L404 16 L368 16" stroke-width="1.2" opacity="0.82"/>
+    <path d="M404 28 C392 28, 392 16, 380 16 M398 22 L389 31" stroke-width="0.75" opacity="0.7"/>
+    <circle cx="398" cy="22" r="1.8" fill="#C4A26B" opacity="0.78"/>
+    <!-- Bottom-Left -->
+    <path d="M16 508 L16 544 L52 544" stroke-width="1.2" opacity="0.82"/>
+    <path d="M16 532 C28 532, 28 544, 40 544 M22 538 L31 529" stroke-width="0.75" opacity="0.7"/>
+    <circle cx="22" cy="538" r="1.8" fill="#C4A26B" opacity="0.78"/>
+    <!-- Bottom-Right -->
+    <path d="M404 508 L404 544 L368 544" stroke-width="1.2" opacity="0.82"/>
+    <path d="M404 532 C392 532, 392 544, 380 544 M398 538 L389 529" stroke-width="0.75" opacity="0.7"/>
+    <circle cx="398" cy="538" r="1.8" fill="#C4A26B" opacity="0.78"/>
+
+    <!-- Primary pointed Gothic Lancet Ogive Arch -->
+    <path d="M32 528 L32 224 C32 132, 92 64, 210 26 C328 64, 388 132, 388 224 L388 528 Z" stroke-width="1.35" opacity="0.88"/>
+    <!-- Inner parallel pointed arch -->
+    <path d="M40 520 L40 226 C40 140, 98 76, 210 38 C322 76, 380 140, 380 226 L380 520 Z" stroke-width="0.75" opacity="0.58"/>
+    <!-- Innermost fine pearl-dotted arch lining -->
+    <path d="M46 514 L46 228 C46 146, 102 84, 210 46 C318 84, 374 146, 374 228 L374 514" stroke-width="0.55" stroke-dasharray="1.5 3.5" opacity="0.45"/>
+
+    <!-- Gothic Apex Finial (Pointed fleur-de-lis / thorn spire) -->
+    <path d="M210 26 L210 12" stroke-width="1.15" opacity="0.9"/>
+    <path d="M210 15 C204 20, 200 26, 210 34 C220 26, 216 20, 210 15 Z" stroke-width="0.85" fill="#C4A26B" fill-opacity="0.16" opacity="0.9"/>
+    <path d="M196 27 C202 25, 206 23, 210 26 C214 23, 218 25, 224 27" stroke-width="0.8" opacity="0.78"/>
+    <circle cx="210" cy="11" r="1.5" fill="#C4A26B" opacity="0.92"/>
+
+    <!-- Upper Spandrel Botanical Tracery (Left) -->
+    <path d="M36 168 C48 118, 86 68, 138 42" stroke-width="0.65" opacity="0.52"/>
+    <path d="M44 128 C58 122, 66 108, 60 94 C50 102, 44 114, 44 128 Z" stroke-width="0.75" opacity="0.62"/>
+    <path d="M64 98 C80 94, 92 80, 90 64 C76 70, 66 84, 64 98 Z" stroke-width="0.75" opacity="0.62"/>
+    <path d="M98 66 C112 66, 126 56, 132 44 C118 46, 106 54, 98 66 Z" stroke-width="0.75" opacity="0.62"/>
+    <!-- Delicate thorn ticks in left spandrel -->
+    <path d="M52 72 L46 66 M78 52 L74 44 M42 104 L34 100" stroke-width="0.7" opacity="0.55"/>
+    <circle cx="56" cy="54" r="9.5" stroke-width="0.65" opacity="0.46"/>
+    <circle cx="56" cy="54" r="5" stroke-width="0.5" opacity="0.38"/>
+    <circle cx="56" cy="54" r="1.4" fill="#C4A26B" opacity="0.65"/>
+
+    <!-- Upper Spandrel Botanical Tracery (Right — mirrored) -->
+    <path d="M384 168 C372 118, 334 68, 282 42" stroke-width="0.65" opacity="0.52"/>
+    <path d="M376 128 C362 122, 354 108, 360 94 C370 102, 376 114, 376 128 Z" stroke-width="0.75" opacity="0.62"/>
+    <path d="M356 98 C340 94, 328 80, 330 64 C344 70, 354 84, 356 98 Z" stroke-width="0.75" opacity="0.62"/>
+    <path d="M322 66 C308 66, 294 56, 288 44 C302 46, 314 54, 322 66 Z" stroke-width="0.75" opacity="0.62"/>
+    <path d="M368 72 L374 66 M342 52 L346 44 M378 104 L386 100" stroke-width="0.7" opacity="0.55"/>
+    <circle cx="364" cy="54" r="9.5" stroke-width="0.65" opacity="0.46"/>
+    <circle cx="364" cy="54" r="5" stroke-width="0.5" opacity="0.38"/>
+    <circle cx="364" cy="54" r="1.4" fill="#C4A26B" opacity="0.65"/>
+
+    <!-- Side pilaster thorn-diamond clasps (mid-height) -->
+    <path d="M26 268 L32 256 L38 268 L32 280 Z" stroke-width="0.75" fill="#C4A26B" fill-opacity="0.14" opacity="0.75"/>
+    <path d="M382 268 L388 256 L394 268 L388 280 Z" stroke-width="0.75" fill="#C4A26B" fill-opacity="0.14" opacity="0.75"/>
+
+    <!-- Bottom ledger sill cartouche -->
+    <path d="M164 528 L178 520 L242 520 L256 528 L242 536 L178 536 Z" stroke-width="0.8" fill="#131B16" fill-opacity="0.85" opacity="0.82"/>
+    <path d="M188 528 L232 528" stroke-width="0.55" opacity="0.55"/>
+    <circle cx="210" cy="528" r="2.2" fill="#C4A26B" opacity="0.85"/>
+    <circle cx="171" cy="528" r="1.2" fill="#C4A26B" opacity="0.65"/>
+    <circle cx="249" cy="528" r="1.2" fill="#C4A26B" opacity="0.65"/>
+  </g>
+</svg>

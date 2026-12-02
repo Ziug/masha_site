@@ -1,8 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const rootDir = process.cwd();
+const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(scriptDir, '..');
 const distDir = path.join(rootDir, 'dist');
 const publicDir = path.join(rootDir, 'public');
 const ssrDir = path.join(rootDir, '.ssr-tmp');
@@ -23,18 +24,12 @@ function escapeHtmlText(value) {
 }
 
 function replaceMetaByName(html, name, content) {
-  const regex = new RegExp(
-    `<meta\\s+[^>]*name="${name}"[^>]*\\/?>`,
-    'i'
-  );
+  const regex = new RegExp(`<meta\\s+[^>]*name="${name}"[^>]*\\/?>`, 'i');
   return html.replace(regex, `<meta name="${name}" content="${escapeHtmlAttr(content)}" />`);
 }
 
 function replaceMetaByProperty(html, property, content) {
-  const regex = new RegExp(
-    `<meta\\s+[^>]*property="${property}"[^>]*\\/?>`,
-    'i'
-  );
+  const regex = new RegExp(`<meta\\s+[^>]*property="${property}"[^>]*\\/?>`, 'i');
   return html.replace(
     regex,
     `<meta property="${property}" content="${escapeHtmlAttr(content)}" />`
@@ -114,7 +109,7 @@ function build404Html(template) {
   );
 
   const notFoundMarkup = `
-    <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;background:#131B16;color:#E8E0D2;font-family:'Golos Text',-apple-system,sans-serif;">
+    <div style="min-height:100svh;display:flex;align-items:center;justify-content:center;padding:2rem;background:#131B16;color:#E8E0D2;font-family:'Golos Text',-apple-system,sans-serif;">
       <main style="max-width:34rem;width:100%;border:1px solid rgba(181,149,99,0.28);background:#231B16;padding:2.5rem 2rem;text-align:center;">
         <p style="margin:0;font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;color:#B59563;">404</p>
         <h1 style="margin:0.75rem 0 1rem;font-family:'Viaoda Libre',Georgia,serif;font-weight:400;font-size:2.25rem;line-height:1.1;color:#E8E0D2;">Страница не найдена</h1>

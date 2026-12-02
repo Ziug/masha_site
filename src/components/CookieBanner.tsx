@@ -30,7 +30,7 @@ export function CookieBanner() {
   return (
     <aside
       aria-label="Уведомление о файлах cookie"
-      className="fixed right-3 bottom-3 left-3 z-50 mx-auto max-w-2xl border border-brass/35 bg-bark-espresso/95 px-4 py-3.5 shadow-[0_14px_38px_rgba(0,0,0,0.52)] backdrop-blur-md sm:right-6 sm:bottom-5 sm:left-6 sm:px-5"
+      className="fixed right-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] left-3 z-50 mx-auto max-w-2xl border border-brass/40 bg-bark-espresso/96 px-4 py-3.5 shadow-[0_16px_44px_rgba(0,0,0,0.58)] backdrop-blur-md sm:right-6 sm:bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:left-6 sm:px-5"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
         <p className="text-xs leading-relaxed text-bone/90 sm:text-[13px]">
@@ -45,7 +45,7 @@ export function CookieBanner() {
         <button
           type="button"
           onClick={handleAccept}
-          className="inline-flex min-h-[44px] shrink-0 items-center justify-center border border-brass/55 bg-forest-deep/85 px-5 text-xs font-medium tracking-[0.1em] text-bone uppercase transition-[border-color,background-color,transform] duration-150 hover:border-brass hover:bg-forest-card active:scale-[0.98]"
+          className="inline-flex min-h-[44px] shrink-0 items-center justify-center border border-brass/55 bg-forest-deep/90 px-5 text-xs font-medium tracking-[0.12em] text-bone uppercase transition-[border-color,background-color,transform] duration-150 hover:border-brass hover:bg-forest-card active:scale-[0.97]"
         >
           Понятно
         </button>

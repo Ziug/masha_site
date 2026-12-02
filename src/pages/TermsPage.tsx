@@ -1,5 +1,6 @@
-import { EngravedCorners, LaceDivider } from '../components/EngravedOrnaments';
+import { GothicCorners, LaceDivider } from '../components/EngravedOrnaments';
 import { PageShell } from '../components/PageShell';
+import { SITE_CONFIG } from '../config/siteConfig';
 import { Link } from '../router';
 
 const CONTRAINDICATIONS = [
@@ -24,8 +25,8 @@ export function TermsPage() {
     >
       <div className="space-y-10 text-sm leading-relaxed text-muted sm:text-base">
         {/* 18+ */}
-        <section aria-labelledby="terms-age" className="engraved-frame relative bg-bark-espresso/85 p-6">
-          <EngravedCorners className="text-brass/55" />
+        <section aria-labelledby="terms-age" className="engraved-frame relative bg-bark-espresso/90 p-6 shadow-[0_18px_42px_rgba(0,0,0,0.38)]">
+          <GothicCorners className="text-brass/65" />
           <h2 id="terms-age" className="font-display text-2xl font-normal text-bone sm:text-3xl">
             Возраст строго 18+
           </h2>
@@ -106,12 +107,6 @@ export function TermsPage() {
             Авторские права и индивидуальные эскизы
           </h2>
           <p>
-            Индивидуальные эскизы создаются под конкретного человека с учётом анатомии выбранной
-            зоны и не повторяются на других клиентах. Я также не копирую чужие готовые татуировки
-            один в один, но мы можем оттолкнуться от референсов по настроению и собрать оригинальную
-            композицию.
-          </p>
-          <p>
             Все авторские права на разработанные эскизы, свободные флеши и фотографии выполненных
             работ принадлежат мастеру. Если вы предпочитаете, чтобы фотография вашей готовой
             татуировки не публиковалась в портфолио и социальных сетях, просто скажите об этом
@@ -125,26 +120,28 @@ export function TermsPage() {
             id="terms-studio"
             className="font-display text-2xl font-normal text-bone sm:text-3xl"
           >
-            Формат визита в студию
+            Формат визита
           </h2>
           <p>
-            Приём проходит в приватной студии в спокойной обстановке один на один. Чтобы сохранить
-            стерильность и сосредоточенность во время работы, прошу приходить на сеанс без
-            сопровождающих и предупреждать в Telegram, если немного задерживаетесь.
+            Приём проходит в формате приватной работы один на один в тату-коворкинге «
+            {SITE_CONFIG.studio.spaceName}» ({SITE_CONFIG.studio.metro},{' '}
+            {SITE_CONFIG.studio.streetAddress}). Чтобы сохранить стерильность и сосредоточенность во
+            время работы, прошу приходить на сеанс без сопровождающих и предупреждать в Telegram,
+            если немного задерживаетесь.
           </p>
         </section>
 
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-4 text-sm">
-          <Link to="/prices/" className="editorial-link text-bone hover:text-brass">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-1 pt-4 text-sm">
+          <Link to="/prices/" className="editorial-link min-h-[44px] text-bone hover:text-brass">
             Цены на тату в СПб
           </Link>
-          <Link to="/care/" className="editorial-link text-bone hover:text-brass">
+          <Link to="/care/" className="editorial-link min-h-[44px] text-bone hover:text-brass">
             Подготовка и уход
           </Link>
-          <Link to="/privacy/" className="editorial-link text-bone hover:text-brass">
+          <Link to="/privacy/" className="editorial-link min-h-[44px] text-bone hover:text-brass">
             Политика конфиденциальности
           </Link>
-          <Link to="/#booking" className="editorial-link text-bone hover:text-brass">
+          <Link to="/#booking" className="editorial-link min-h-[44px] text-bone hover:text-brass">
             Перейти к записи
           </Link>
         </div>

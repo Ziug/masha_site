@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" fill="none">
+  <title>Botanical Engraving Colophon Seal</title>
+  <g stroke="#C4A26B" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer engraved concentric guilloché rings -->
+    <circle cx="110" cy="110" r="102" stroke-width="0.9" opacity="0.75"/>
+    <circle cx="110" cy="110" r="97" stroke-width="0.5" stroke-dasharray="1.5 3" opacity="0.52"/>
+    <circle cx="110" cy="110" r="76" stroke-width="0.75" opacity="0.62"/>
+    <circle cx="110" cy="110" r="71" stroke-width="0.45" opacity="0.4"/>
+
+    <!-- 8-point engraving compass ticks on outer ring -->
+    <path d="M110 4 L110 18 M110 202 L110 216 M4 110 L18 110 M202 110 L216 110" stroke-width="1" opacity="0.82"/>
+    <path d="M35 35 L44 44 M185 35 L176 44 M35 185 L44 176 M185 185 L176 176" stroke-width="0.7" opacity="0.55"/>
+
+    <!-- Left curving botanical fern/laurel wreath between r=76 and r=97 -->
+    <path d="M110 198 C62 198, 22 158, 22 110 C22 68, 52 34, 92 24" stroke-width="0.9" opacity="0.8"/>
+    <path d="M40 162 C32 152, 30 140, 36 132 C42 140, 44 152, 40 162 Z" stroke-width="0.7" opacity="0.72"/>
+    <path d="M27 132 C22 120, 23 108, 30 100 C34 110, 33 122, 27 132 Z" stroke-width="0.7" opacity="0.72"/>
+    <path d="M26 98 C25 86, 30 74, 39 68 C40 78, 35 90, 26 98 Z" stroke-width="0.7" opacity="0.72"/>
+    <path d="M40 66 C44 54, 52 44, 62 40 C60 50, 52 60, 40 66 Z" stroke-width="0.7" opacity="0.72"/>
+    <path d="M64 182 C54 176, 48 166, 52 156 C60 162, 66 172, 64 182 Z" stroke-width="0.7" opacity="0.72"/>
+    <!-- Tiny thorns along left wreath -->
+    <path d="M52 178 L46 184 M31 146 L24 148 M25 82 L18 80 M54 46 L50 38" stroke-width="0.65" opacity="0.58"/>
+
+    <!-- Right curving botanical wreath (mirrored) -->
+    <path d="M110 198 C158 198, 198 158, 198 110 C198 68, 168 34, 128 24" stroke-width="0.9" opacity="0.8"/>
+    <path d="M180 162 C188 152, 190 140, 184 132 C178 140, 176 152, 180 162 Z" stroke-width="0.7" opacity="0.72"/>
+    <path d="M193 132 C198 120, 197 108, 190 100 C186 110, 187 122, 193 132 Z" stroke-width="0.7" opacity="0.72"/>
+    <path d="M194 98 C195 86, 190 74, 181 68 C180 78, 185 90, 194 98 Z" stroke-width="0.7" opacity="0.72"/>
+    <path d="M180 66 C176 54, 168 44, 158 40 C160 50, 168 60, 180 66 Z" stroke-width="0.7" opacity="0.72"/>
+    <path d="M156 182 C166 176, 172 166, 168 156 C160 162, 154 172, 156 182 Z" stroke-width="0.7" opacity="0.72"/>
+    <path d="M168 178 L174 184 M189 146 L196 148 M195 82 L202 80 M166 46 L170 38" stroke-width="0.65" opacity="0.58"/>
+
+    <!-- Apex Gothic Star / Thorn Bud -->
+    <path d="M110 17 L113 24 L120 26 L113 28 L110 35 L107 28 L100 26 L107 24 Z" stroke-width="0.75" fill="#C4A26B" fill-opacity="0.22" opacity="0.9"/>
+
+    <!-- Central Engraved Thorned Botanical Stem & Star Medallion -->
+    <path d="M110 56 L110 164" stroke-width="0.95" opacity="0.82"/>
+    <!-- Pointed gothic quatrefoil at center -->
+    <path d="M110 68 C117 92, 128 103, 152 110 C128 117, 117 128, 110 152 C103 128, 92 117, 68 110 C92 103, 103 92, 110 68 Z" stroke-width="0.85" fill="#C4A26B" fill-opacity="0.08" opacity="0.85"/>
+    <path d="M110 82 C114 98, 122 106, 138 110 C122 114, 114 122, 110 138 C106 122, 98 114, 82 110 C98 106, 106 98, 110 82 Z" stroke-width="0.6" opacity="0.65"/>
+    <!-- Engraving hatching diagonals -->
+    <path d="M84 84 L136 136 M136 84 L84 136" stroke-width="0.45" opacity="0.4"/>
+    <circle cx="110" cy="110" r="4" fill="#131B16" stroke-width="0.9" opacity="0.92"/>
+    <circle cx="110" cy="110" r="1.4" fill="#C4A26B" opacity="0.95"/>
+    <!-- Bottom base thorn cross -->
+    <path d="M101 196 L110 189 L119 196" stroke-width="0.8" opacity="0.78"/>
+  </g>
+</svg>

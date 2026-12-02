@@ -1,5 +1,6 @@
-import { EngravedCorners, LaceDivider } from '../components/EngravedOrnaments';
+import { GothicCorners, LaceDivider } from '../components/EngravedOrnaments';
 import { PageShell } from '../components/PageShell';
+import { CARE_FAQ } from '../data/faqs';
 import { Link } from '../router';
 
 const PREP_ITEMS = [
@@ -45,24 +46,6 @@ const AVOID_LIST = [
   'Интенсивные тренировки и сильное потоотделение в первые 5–7 дней после сеанса.',
   'Прямые солнечные лучи и солярий в первый месяц; в дальнейшем защищайте татуировку кремом с SPF 50.',
   'Алкоголь в первые два дня после работы, а также тесная синтетическая одежда, натирающая рисунок.',
-] as const;
-
-const CARE_FAQ = [
-  {
-    question: 'Можно ли принимать душ со свежей татуировкой?',
-    answer:
-      'Да, короткий тёплый душ разрешён с первого дня. Старайтесь не направлять сильную горячую струю прямо на рисунок и не распаривать кожу. После душа аккуратно промокните зону чистым бумажным полотенцем.',
-  },
-  {
-    question: 'Под заживляющей плёнкой скопилась тёмная жидкость. Это нормально?',
-    answer:
-      'Да, в первые сутки под плёнкой собирается смесь сукровицы и излишков пигмента, из-за чего рисунок может казаться слегка размытым. Если плёнка герметична и не подтекает, ничего делать не нужно.',
-  },
-  {
-    question: 'Какой крем выбрать для заживления?',
-    answer:
-      'Подойдут аптечные заживляющие средства с декспантенолом или специализированные тату-кремы без отдушек. Важно наносить крем очень тонким слоем, чтобы кожа могла дышать.',
-  },
 ] as const;
 
 export function CarePage() {
@@ -119,8 +102,8 @@ export function CarePage() {
         </p>
 
         <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2">
-          <article className="engraved-frame relative bg-bark-espresso/85 p-6">
-            <EngravedCorners className="text-brass/55" />
+          <article className="engraved-frame relative bg-bark-espresso/90 p-6 shadow-[0_18px_42px_rgba(0,0,0,0.38)]">
+            <GothicCorners className="text-brass/65" />
             <h3 className="font-display text-2xl font-normal text-bone">Заживляющая плёнка</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted">
               Дышащая мембранная плёнка наклеивается в студии и носится 4–5 дней. Она надёжно
@@ -134,8 +117,8 @@ export function CarePage() {
             </p>
           </article>
 
-          <article className="engraved-frame relative bg-bark-espresso/85 p-6">
-            <EngravedCorners className="text-brass/55" />
+          <article className="engraved-frame relative bg-bark-espresso/90 p-6 shadow-[0_18px_42px_rgba(0,0,0,0.38)]">
+            <GothicCorners className="text-brass/65" />
             <h3 className="font-display text-2xl font-normal text-bone">
               Классический уход с пелёнками
             </h3>
@@ -217,17 +200,17 @@ export function CarePage() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted">
-          <Link to="/prices/" className="editorial-link text-bone hover:text-brass">
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-muted">
+          <Link to="/prices/" className="editorial-link min-h-[44px] text-bone hover:text-brass">
             Цены на тату в СПб
           </Link>
-          <Link to="/terms/" className="editorial-link text-bone hover:text-brass">
+          <Link to="/terms/" className="editorial-link min-h-[44px] text-bone hover:text-brass">
             Правила записи и противопоказания
           </Link>
-          <Link to="/about/" className="editorial-link text-bone hover:text-brass">
-            О мастере и студии
+          <Link to="/about/" className="editorial-link min-h-[44px] text-bone hover:text-brass">
+            О мастере и пространстве
           </Link>
-          <Link to="/#booking" className="editorial-link text-bone hover:text-brass">
+          <Link to="/#booking" className="editorial-link min-h-[44px] text-bone hover:text-brass">
             Перейти к записи
           </Link>
         </div>

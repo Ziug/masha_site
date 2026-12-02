@@ -1,7 +1,8 @@
-import { LaceDivider } from '../components/EngravedOrnaments';
+import { GothicCorners, LaceDivider } from '../components/EngravedOrnaments';
 import { PageShell } from '../components/PageShell';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { Link } from '../router';
+import { trackGoal } from '../utils/analytics';
 
 export function PrivacyPage() {
   return (
@@ -34,7 +35,11 @@ export function PrivacyPage() {
           </p>
         </section>
 
-        <section aria-labelledby="privacy-no-db" className="space-y-3">
+        <section
+          aria-labelledby="privacy-no-db"
+          className="engraved-frame relative space-y-3 bg-bark-espresso/90 p-6 shadow-[0_18px_42px_rgba(0,0,0,0.38)]"
+        >
+          <GothicCorners className="text-brass/65" />
           <h2
             id="privacy-no-db"
             className="font-display text-2xl font-normal text-bone sm:text-3xl"
@@ -109,6 +114,7 @@ export function PrivacyPage() {
               href={SITE_CONFIG.socials.telegramUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackGoal('click_telegram', { source: 'privacy' })}
               className="editorial-link text-bone transition-colors duration-150 hover:text-brass"
             >
               {SITE_CONFIG.socials.telegramHandle}
@@ -122,17 +128,17 @@ export function PrivacyPage() {
 
         <LaceDivider className="my-8" />
 
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-          <Link to="/" className="editorial-link text-bone hover:text-brass">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm">
+          <Link to="/" className="editorial-link min-h-[44px] text-bone hover:text-brass">
             На главную
           </Link>
-          <Link to="/terms/" className="editorial-link text-bone hover:text-brass">
+          <Link to="/terms/" className="editorial-link min-h-[44px] text-bone hover:text-brass">
             Правила записи и сеанса
           </Link>
-          <Link to="/prices/" className="editorial-link text-bone hover:text-brass">
+          <Link to="/prices/" className="editorial-link min-h-[44px] text-bone hover:text-brass">
             Цены на тату
           </Link>
-          <Link to="/about/" className="editorial-link text-bone hover:text-brass">
+          <Link to="/about/" className="editorial-link min-h-[44px] text-bone hover:text-brass">
             О мастере
           </Link>
         </div>

@@ -1,8 +1,9 @@
 import { MapPin } from 'lucide-react';
-import fishBone from '../assets/logo-fish-bone.webp';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { Link } from '../router';
 import { STYLE_LINKS } from '../routes';
+import { trackGoal } from '../utils/analytics';
+import { LaceTrim, WaxSealStamp } from './EngravedOrnaments';
 
 const SECTION_LINKS = [
   { to: '/works/', label: 'Работы' },
@@ -12,49 +13,64 @@ const SECTION_LINKS = [
 ] as const;
 
 export function Footer() {
+  const hasChannel = Boolean(SITE_CONFIG.socials.telegramChannelUrl);
+
   return (
-    <footer className="border-t border-brass/18 bg-forest-deep pt-10 pb-[calc(2.5rem+env(safe-area-inset-bottom,0px))] sm:py-12 sm:pb-[calc(3rem+env(safe-area-inset-bottom,0px))]">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 gap-7 md:grid-cols-12 md:gap-8">
-          {/* Brand Colophon & Location */}
-          <div className="border-b border-brass/14 pb-6 md:col-span-4 md:border-b-0 md:pb-0">
-            <Link to="/" className="stamp-mark inline-flex items-center gap-3">
-              <img
-                src={fishBone}
-                alt=""
-                className="h-7 w-auto object-contain opacity-90 select-none"
-                width={58}
-                height={28}
-              />
-              <span className="font-display text-lg text-bone">{SITE_CONFIG.artistName}</span>
-            </Link>
-            <p className="mt-3 text-xs leading-relaxed text-muted">
-              {SITE_CONFIG.city}, {SITE_CONFIG.studio.streetAddress}
+    <footer className="relative overflow-hidden bg-forest-deep pb-[calc(2.5rem+env(safe-area-inset-bottom,0px))] sm:pb-[calc(3rem+env(safe-area-inset-bottom,0px))]">
+      {/* Repeating Victorian Lace Crown */}
+      <LaceTrim className="opacity-75" />
+
+      <div className="mx-auto max-w-6xl px-5 pt-12 sm:px-8 sm:pt-16">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-8">
+          {/* Column 1: Monumental Wax-Seal Colophon & Studio */}
+          <div className="border-b border-brass/16 pb-7 md:col-span-4 md:border-b-0 md:pb-0">
+            <p className="mb-3 text-[11px] font-medium tracking-[0.12em] text-sage uppercase">
+              Студия
             </p>
+            <Link
+              to="/"
+              aria-label={SITE_CONFIG.artistName}
+              className="group inline-flex min-h-[44px] items-center gap-4"
+            >
+              <WaxSealStamp size="lg" className="shrink-0 transition-transform duration-200 group-active:scale-[0.96]" />
+              <div>
+                <span className="font-display block text-2xl leading-none text-bone">
+                  {SITE_CONFIG.artistName}
+                </span>
+                <span className="mt-1.5 block text-xs text-muted">
+                  {SITE_CONFIG.city}, {SITE_CONFIG.studio.metro}
+                </span>
+              </div>
+            </Link>
+
+            <p className="mt-4 text-xs leading-relaxed text-muted">
+              {SITE_CONFIG.studio.streetAddress}, приватная работа один на один
+            </p>
+
             <a
               href={SITE_CONFIG.studio.yandexMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="editorial-link mt-2 inline-flex min-h-[36px] items-center gap-1.5 text-xs text-sage transition-colors hover:text-bone"
+              onClick={() => trackGoal('click_yandex_maps', { source: 'footer_address' })}
+              className="editorial-link mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-xs text-brass transition-colors duration-150 hover:text-bone"
             >
               <MapPin className="h-3.5 w-3.5 shrink-0 text-brass" strokeWidth={1.6} />
               <span>{SITE_CONFIG.studio.spaceName}</span>
             </a>
           </div>
 
-          {/* Mobile 2-Column Nav Grid (Sections + Styles side-by-side) */}
+          {/* Columns 2 & 3: Sections + Styles side-by-side on mobile */}
           <div className="grid grid-cols-2 gap-x-6 gap-y-4 md:contents">
-            {/* Site Sections */}
             <div className="md:col-span-3">
-              <p className="mb-2.5 text-[11px] font-medium tracking-[0.1em] text-sage uppercase">
+              <p className="mb-2 text-[11px] font-medium tracking-[0.12em] text-sage uppercase">
                 Разделы
               </p>
-              <ul className="space-y-0.5 text-sm text-muted">
+              <ul className="space-y-0 text-sm text-muted">
                 {SECTION_LINKS.map((item) => (
                   <li key={item.to}>
                     <Link
                       to={item.to}
-                      className="editorial-link min-h-[38px] transition-colors hover:text-bone"
+                      className="editorial-link min-h-[44px] transition-colors duration-150 hover:text-bone"
                     >
                       {item.label}
                     </Link>
@@ -63,17 +79,16 @@ export function Footer() {
               </ul>
             </div>
 
-            {/* Styles */}
             <div className="md:col-span-3">
-              <p className="mb-2.5 text-[11px] font-medium tracking-[0.1em] text-sage uppercase">
+              <p className="mb-2 text-[11px] font-medium tracking-[0.12em] text-sage uppercase">
                 Стили
               </p>
-              <ul className="space-y-0.5 text-sm text-muted">
+              <ul className="space-y-0 text-sm text-muted">
                 {STYLE_LINKS.map((style) => (
                   <li key={style.slug}>
                     <Link
                       to={style.path}
-                      className="editorial-link min-h-[38px] transition-colors hover:text-bone"
+                      className="editorial-link min-h-[44px] transition-colors duration-150 hover:text-bone"
                     >
                       {style.label}
                     </Link>
@@ -83,28 +98,43 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Socials — Horizontal row on mobile, clean column on desktop */}
-          <div className="border-t border-brass/14 pt-5 md:col-span-2 md:border-t-0 md:pt-0">
-            <p className="mb-2.5 text-[11px] font-medium tracking-[0.1em] text-sage uppercase">
+          {/* Column 4: Direct Contact */}
+          <div className="border-t border-brass/16 pt-6 md:col-span-2 md:border-t-0 md:pt-0">
+            <p className="mb-2 text-[11px] font-medium tracking-[0.12em] text-sage uppercase">
               Связь
             </p>
-            <ul className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted md:flex-col md:gap-0 md:space-y-0.5">
+            <ul className="flex flex-wrap gap-x-6 gap-y-0 text-sm text-muted md:flex-col md:gap-0">
               <li>
                 <a
                   href={SITE_CONFIG.socials.telegramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="editorial-link min-h-[38px] transition-colors hover:text-bone"
+                  onClick={() => trackGoal('click_telegram', { source: 'footer' })}
+                  className="editorial-link min-h-[44px] transition-colors duration-150 hover:text-bone"
                 >
                   Telegram
                 </a>
               </li>
+              {hasChannel && (
+                <li>
+                  <a
+                    href={SITE_CONFIG.socials.telegramChannelUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackGoal('click_telegram_channel', { source: 'footer' })}
+                    className="editorial-link min-h-[44px] transition-colors duration-150 hover:text-bone"
+                  >
+                    Канал с флешами
+                  </a>
+                </li>
+              )}
               <li>
                 <a
                   href={SITE_CONFIG.socials.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="editorial-link min-h-[38px] transition-colors hover:text-bone"
+                  onClick={() => trackGoal('click_instagram', { source: 'footer' })}
+                  className="editorial-link min-h-[44px] transition-colors duration-150 hover:text-bone"
                 >
                   Instagram
                 </a>
@@ -114,7 +144,8 @@ export function Footer() {
                   href={SITE_CONFIG.studio.yandexMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="editorial-link min-h-[38px] transition-colors hover:text-bone"
+                  onClick={() => trackGoal('click_yandex_maps', { source: 'footer' })}
+                  className="editorial-link min-h-[44px] transition-colors duration-150 hover:text-bone"
                 >
                   Яндекс Карты
                 </a>
@@ -123,18 +154,24 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Quiet Legal Line */}
-        <div className="mt-7 flex flex-col gap-3 border-t border-brass/14 pt-5 text-xs text-muted sm:mt-10 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 sm:order-2">
-            <Link to="/terms/" className="editorial-link min-h-[36px] transition-colors hover:text-bone">
+        {/* One Quiet Bottom Colophon Line: Legal + Open-Archive Engraving Credit */}
+        <div className="mt-8 flex flex-col gap-2 border-t border-brass/16 pt-4 text-xs text-muted lg:mt-12 lg:flex-row lg:items-center lg:justify-between lg:pt-5">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-0">
+            <Link
+              to="/terms/"
+              className="editorial-link min-h-[44px] transition-colors duration-150 hover:text-bone"
+            >
               Правила записи
             </Link>
-            <Link to="/privacy/" className="editorial-link min-h-[36px] transition-colors hover:text-bone">
+            <Link
+              to="/privacy/"
+              className="editorial-link min-h-[44px] transition-colors duration-150 hover:text-bone"
+            >
               Конфиденциальность
             </Link>
           </div>
-          <p className="text-sage sm:order-1">
-            {SITE_CONFIG.artistName}, {SITE_CONFIG.city}
+          <p className="leading-relaxed text-sage/85">
+            Гравюры и кружево из открытых архивов Wikimedia и The Met
           </p>
         </div>
       </div>

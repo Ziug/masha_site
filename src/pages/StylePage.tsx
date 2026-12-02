@@ -1,12 +1,13 @@
 import { lazy, Suspense, useCallback, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Maximize2 } from 'lucide-react';
-import { EngravedCorners, LaceDivider } from '../components/EngravedOrnaments';
+import { GothicCorners, LaceTrim } from '../components/EngravedOrnaments';
 import { PageShell } from '../components/PageShell';
 import { COPY } from '../config/siteConfig';
 import { getOtherStyles, STYLES_DATA } from '../data/styles';
 import { WORKS, type TattooWork } from '../data/works';
-import { Link } from '../router';
+import { Link, useNavigate } from '../router';
 import { getRouteByPath, type StyleSlug } from '../routes';
+import { trackGoal } from '../utils/analytics';
 
 const SpecimenLightbox = lazy(() =>
   import('../components/SpecimenLightbox').then((mod) => ({ default: mod.SpecimenLightbox }))
@@ -17,6 +18,7 @@ const FEATURED_SIZES = '(max-width: 640px) 92vw, (max-width: 1024px) 55vw, 420px
 
 export interface StylePageProps {
   slug: StyleSlug;
+  onBookSimilar?: (work: TattooWork) => void;
 }
 
 function getWorkSrcSet(work: TattooWork): string | undefined {
@@ -26,21 +28,26 @@ function getWorkSrcSet(work: TattooWork): string | undefined {
   return undefined;
 }
 
+function formatFolioNumber(index: number): string {
+  return String(index + 1).padStart(2, '0');
+}
+
 interface WorkPlateCardProps {
   work: TattooWork;
+  folioNumber: string;
   onOpen: (trigger: HTMLElement | null) => void;
 }
 
-function WorkPlateCard({ work, onOpen }: WorkPlateCardProps) {
+function WorkPlateCard({ work, folioNumber, onOpen }: WorkPlateCardProps) {
   return (
-    <article className="engraved-frame group relative flex flex-col bg-bark-espresso/90 p-2.5 shadow-[0_18px_42px_rgba(0,0,0,0.4)] transition-[border-color,transform] duration-200 hover:border-brass/55 sm:p-3">
-      <EngravedCorners className="text-brass/55 transition-colors duration-200 group-hover:text-brass" />
+    <article className="group relative flex flex-col border border-brass/28 bg-bark-espresso/92 p-2.5 shadow-[0_18px_46px_rgba(0,0,0,0.44)] transition-[border-color] duration-200 hover:border-brass/65 sm:p-3">
+      <GothicCorners className="text-brass/55 transition-colors duration-200 group-hover:text-brass" />
 
       <button
         type="button"
         onClick={(e) => onOpen(e.currentTarget)}
         aria-label={`${COPY.works.lightbox.zoomIn}: ${work.title}, ${work.placement}`}
-        className="flex h-full w-full flex-col text-left focus-visible:outline-offset-4"
+        className="flex h-full w-full flex-col text-left focus-visible:outline-offset-4 active:scale-[0.992]"
       >
         <div className="relative aspect-[3/4] w-full overflow-hidden bg-forest-deep">
           <img
@@ -61,7 +68,7 @@ function WorkPlateCard({ work, onOpen }: WorkPlateCardProps) {
 
           <span
             aria-hidden="true"
-            className="absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center border border-brass/40 bg-forest-deep/85 text-bone/90 backdrop-blur-xs transition-[border-color,background-color] duration-150 group-hover:border-brass group-hover:bg-forest-deep"
+            className="absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center border border-brass/45 bg-forest-deep/85 text-bone/90 backdrop-blur-xs transition-[border-color,background-color] duration-150 group-hover:border-brass group-hover:bg-forest-deep"
           >
             <Maximize2 className="h-3.5 w-3.5" strokeWidth={1.6} />
           </span>
@@ -69,9 +76,19 @@ function WorkPlateCard({ work, onOpen }: WorkPlateCardProps) {
 
         <div className="flex flex-1 flex-col justify-between px-1.5 pt-4 pb-1.5">
           <div>
-            <h3 className="font-display text-2xl leading-snug font-normal text-bone">
-              {work.title}
-            </h3>
+            <div className="flex flex-wrap items-baseline gap-2.5">
+              <span className="font-display text-lg leading-none text-brass/80 tabular-nums">
+                {folioNumber}
+              </span>
+              <h3 className="font-display text-2xl leading-snug font-normal text-bone">
+                {work.title}
+              </h3>
+              {work.healed === true && (
+                <span className="inline-flex shrink-0 items-center border border-brass/38 bg-forest-card/80 px-2 py-0.5 text-[11px] tracking-[0.06em] text-brass uppercase">
+                  {COPY.works.lightbox.healedBadge}
+                </span>
+              )}
+            </div>
             <p className="mt-1.5 text-xs tracking-[0.04em] text-muted">{work.placement}</p>
           </div>
           {work.technique && (
@@ -85,9 +102,10 @@ function WorkPlateCard({ work, onOpen }: WorkPlateCardProps) {
   );
 }
 
-export function StylePage({ slug }: StylePageProps) {
+export function StylePage({ slug, onBookSimilar }: StylePageProps) {
   const style = STYLES_DATA[slug];
   const route = getRouteByPath(style.path);
+  const navigate = useNavigate();
   const otherStyles = useMemo(() => getOtherStyles(slug), [slug]);
 
   const primaryWorks = useMemo(
@@ -107,18 +125,50 @@ export function StylePage({ slug }: StylePageProps) {
 
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
+  const skipFocusRestoreRef = useRef(false);
 
-  const openLightbox = useCallback((index: number, trigger?: HTMLElement | null) => {
-    if (trigger) lastTriggerRef.current = trigger;
-    setLightboxIndex(index);
-  }, []);
+  const openLightbox = useCallback(
+    (index: number, trigger?: HTMLElement | null) => {
+      if (trigger) lastTriggerRef.current = trigger;
+      const targetWork = lightboxWorks[index];
+      if (targetWork) {
+        trackGoal('open_lightbox', { work: targetWork.id });
+      }
+      setLightboxIndex(index);
+    },
+    [lightboxWorks]
+  );
 
   const closeLightbox = useCallback(() => {
     setLightboxIndex(null);
     requestAnimationFrame(() => {
+      if (skipFocusRestoreRef.current) {
+        skipFocusRestoreRef.current = false;
+        return;
+      }
       lastTriggerRef.current?.focus();
     });
   }, []);
+
+  const handleBookSimilar = useCallback(
+    (work: TattooWork) => {
+      if (onBookSimilar) {
+        onBookSimilar(work);
+      } else {
+        trackGoal('book_similar_from_lightbox', { work: work.id });
+        navigate('/#booking');
+      }
+    },
+    [onBookSimilar, navigate]
+  );
+
+  const handleBookSimilarFromLightbox = useCallback(
+    (work: TattooWork) => {
+      skipFocusRestoreRef.current = true;
+      handleBookSimilar(work);
+    },
+    [handleBookSimilar]
+  );
 
   return (
     <PageShell
@@ -151,7 +201,7 @@ export function StylePage({ slug }: StylePageProps) {
 
       {/* Primary Works Showcase */}
       <section aria-labelledby="style-works-heading">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 sm:mb-8">
           <h2
             id="style-works-heading"
             className="font-display text-3xl font-normal text-bone sm:text-4xl"
@@ -160,9 +210,11 @@ export function StylePage({ slug }: StylePageProps) {
           </h2>
           <Link
             to="/works/"
-            className="editorial-link py-1 text-xs font-medium tracking-[0.08em] text-brass uppercase transition-colors hover:text-bone"
+            className="group inline-flex min-h-[44px] items-center text-xs font-medium tracking-[0.08em] text-brass uppercase transition-colors duration-150 hover:text-bone"
           >
-            Все работы в архиве
+            <span className="border-b border-brass/35 pb-0.5 transition-colors duration-150 group-hover:border-bone">
+              Все работы в архиве
+            </span>
           </Link>
         </div>
 
@@ -170,15 +222,15 @@ export function StylePage({ slug }: StylePageProps) {
           (() => {
             const featuredWork = primaryWorks[0];
             return (
-              <article className="engraved-frame relative bg-bark-espresso/85 p-4 shadow-[0_20px_48px_rgba(0,0,0,0.42)] sm:p-6">
-                <EngravedCorners className="text-brass/60" />
+              <article className="relative border border-brass/30 bg-bark-espresso/88 p-4 shadow-[0_22px_54px_rgba(0,0,0,0.48)] sm:p-6">
+                <GothicCorners className="text-brass/65" />
                 <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-8">
                   <div className="md:col-span-6 lg:col-span-5">
                     <button
                       type="button"
                       onClick={(e) => openLightbox(0, e.currentTarget)}
                       aria-label={`${COPY.works.lightbox.zoomIn}: ${featuredWork.title}, ${featuredWork.placement}`}
-                      className="group relative block w-full overflow-hidden border border-brass/25 bg-forest-deep text-left"
+                      className="group relative block w-full overflow-hidden border border-brass/28 bg-forest-deep text-left active:scale-[0.992]"
                     >
                       <div className="relative aspect-[3/4] w-full overflow-hidden">
                         <img
@@ -209,9 +261,19 @@ export function StylePage({ slug }: StylePageProps) {
                   </div>
 
                   <div className="space-y-4 md:col-span-6 lg:col-span-7">
-                    <h3 className="font-display text-3xl font-normal text-bone sm:text-4xl">
-                      {featuredWork.title}
-                    </h3>
+                    <span className="font-display text-4xl leading-none text-brass/45 tabular-nums select-none">
+                      01
+                    </span>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <h3 className="font-display text-3xl font-normal text-bone sm:text-4xl">
+                        {featuredWork.title}
+                      </h3>
+                      {featuredWork.healed === true && (
+                        <span className="inline-flex shrink-0 items-center border border-brass/40 bg-forest-card/80 px-2 py-0.5 text-[11px] tracking-[0.06em] text-brass uppercase">
+                          {COPY.works.lightbox.healedBadge}
+                        </span>
+                      )}
+                    </div>
                     {featuredWork.note && (
                       <p className="text-sm leading-relaxed text-bone/85 sm:text-base">
                         {featuredWork.note}
@@ -231,11 +293,19 @@ export function StylePage({ slug }: StylePageProps) {
                       )}
                     </dl>
 
-                    <div className="pt-2">
+                    <div className="flex flex-wrap items-center gap-3 pt-2">
+                      <button
+                        type="button"
+                        onClick={() => handleBookSimilar(featuredWork)}
+                        className="inline-flex min-h-[46px] items-center justify-center border border-brass/80 bg-brass/15 px-5 text-xs font-medium tracking-[0.1em] text-bone uppercase transition-[border-color,background-color,transform] duration-150 hover:border-brass hover:bg-brass/25 active:scale-[0.97]"
+                      >
+                        {COPY.works.lightbox.bookSimilar}
+                      </button>
+
                       <button
                         type="button"
                         onClick={(e) => openLightbox(0, e.currentTarget)}
-                        className="inline-flex min-h-[46px] items-center gap-2 border border-brass/45 bg-forest-deep/70 px-5 text-xs font-medium tracking-[0.1em] text-bone uppercase transition-[border-color,background-color,transform] duration-150 hover:border-brass hover:bg-forest-card active:scale-[0.98]"
+                        className="inline-flex min-h-[46px] items-center gap-2 border border-brass/40 bg-forest-deep/70 px-5 text-xs font-medium tracking-[0.1em] text-bone uppercase transition-[border-color,background-color,transform] duration-150 hover:border-brass hover:bg-forest-card active:scale-[0.97]"
                       >
                         <Maximize2 className="h-3.5 w-3.5 text-brass" strokeWidth={1.6} />
                         <span>Открыть в полном размере</span>
@@ -258,6 +328,7 @@ export function StylePage({ slug }: StylePageProps) {
               <WorkPlateCard
                 key={work.id}
                 work={work}
+                folioNumber={formatFolioNumber(idx)}
                 onOpen={(trigger) => openLightbox(idx, trigger)}
               />
             ))}
@@ -283,9 +354,11 @@ export function StylePage({ slug }: StylePageProps) {
             </div>
             <Link
               to="/works/"
-              className="editorial-link py-1 text-xs font-medium tracking-[0.08em] text-brass uppercase transition-colors hover:text-bone"
+              className="group inline-flex min-h-[44px] items-center text-xs font-medium tracking-[0.08em] text-brass uppercase transition-colors duration-150 hover:text-bone"
             >
-              Смотреть все работы
+              <span className="border-b border-brass/35 pb-0.5 transition-colors duration-150 group-hover:border-bone">
+                Смотреть все работы
+              </span>
             </Link>
           </div>
 
@@ -294,6 +367,7 @@ export function StylePage({ slug }: StylePageProps) {
               <WorkPlateCard
                 key={work.id}
                 work={work}
+                folioNumber={formatFolioNumber(primaryWorks.length + idx)}
                 onOpen={(trigger) => openLightbox(primaryWorks.length + idx, trigger)}
               />
             ))}
@@ -301,7 +375,7 @@ export function StylePage({ slug }: StylePageProps) {
         </section>
       )}
 
-      <LaceDivider className="my-14 sm:my-20" />
+      <LaceTrim className="my-14 sm:my-20" />
 
       {/* Structured Editorial Sections */}
       <div className="space-y-12 sm:space-y-14">
@@ -337,7 +411,8 @@ export function StylePage({ slug }: StylePageProps) {
             ))}
           </div>
 
-          <div className="border border-brass/25 bg-forest-card/70 p-6 lg:col-span-5">
+          <div className="relative border border-brass/28 bg-forest-card/70 p-6 lg:col-span-5">
+            <GothicCorners className="text-brass/45" />
             <h3 className="font-display text-2xl font-normal text-bone">Подходящие зоны</h3>
             <p className="mt-2 text-xs leading-relaxed text-muted">
               Участки тела, на которых этот стиль особенно естественно раскрывает силуэт и ритм
@@ -376,44 +451,51 @@ export function StylePage({ slug }: StylePageProps) {
 
       {/* Price, Aftercare & Studio Links */}
       <section aria-label="Стоимость и уход" className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div className="engraved-frame relative flex flex-col justify-between bg-bark-espresso/75 p-6">
-          <EngravedCorners className="text-brass/45" />
+        <div className="relative flex flex-col justify-between border border-brass/28 bg-bark-espresso/75 p-6">
+          <GothicCorners className="text-brass/50" />
           <div className="space-y-3">
             <h2 className="font-display text-2xl font-normal text-bone sm:text-3xl">
               Ориентир по стоимости
             </h2>
             <p className="text-sm leading-relaxed text-muted">{style.priceHint}</p>
           </div>
-          <div className="mt-5 flex flex-wrap gap-5 pt-2">
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 pt-1">
             <Link
               to="/prices/"
-              className="editorial-link py-1 text-xs font-medium tracking-[0.08em] text-brass uppercase transition-colors hover:text-bone"
+              onClick={() => trackGoal('view_prices')}
+              className="group inline-flex min-h-[44px] items-center text-xs font-medium tracking-[0.08em] text-brass uppercase transition-colors duration-150 hover:text-bone"
             >
-              Прайс по размерам
+              <span className="border-b border-brass/35 pb-0.5 transition-colors duration-150 group-hover:border-bone">
+                Прайс по размерам
+              </span>
             </Link>
             <Link
               to="/about/"
-              className="editorial-link py-1 text-xs font-medium tracking-[0.08em] text-bone/85 uppercase transition-colors hover:text-bone"
+              className="group inline-flex min-h-[44px] items-center text-xs font-medium tracking-[0.08em] text-bone/85 uppercase transition-colors duration-150 hover:text-bone"
             >
-              О мастере и студии
+              <span className="border-b border-brass/35 pb-0.5 transition-colors duration-150 group-hover:border-brass">
+                О мастере и пространстве
+              </span>
             </Link>
           </div>
         </div>
 
-        <div className="engraved-frame relative flex flex-col justify-between bg-forest-card/75 p-6">
-          <EngravedCorners className="text-brass/45" />
+        <div className="relative flex flex-col justify-between border border-brass/28 bg-forest-card/75 p-6">
+          <GothicCorners className="text-brass/50" />
           <div className="space-y-3">
             <h2 className="font-display text-2xl font-normal text-bone sm:text-3xl">
               Подготовка и заживление
             </h2>
             <p className="text-sm leading-relaxed text-muted">{style.careHint}</p>
           </div>
-          <div className="mt-5 pt-2">
+          <div className="mt-4 pt-1">
             <Link
               to="/care/"
-              className="editorial-link py-1 text-xs font-medium tracking-[0.08em] text-brass uppercase transition-colors hover:text-bone"
+              className="group inline-flex min-h-[44px] items-center text-xs font-medium tracking-[0.08em] text-brass uppercase transition-colors duration-150 hover:text-bone"
             >
-              Памятка по подготовке и уходу
+              <span className="border-b border-brass/35 pb-0.5 transition-colors duration-150 group-hover:border-bone">
+                Памятка по подготовке и уходу
+              </span>
             </Link>
           </div>
         </div>
@@ -444,7 +526,7 @@ export function StylePage({ slug }: StylePageProps) {
 
       {/* Cross-links to the other 3 styles */}
       <section aria-labelledby="other-styles-heading" className="mt-14 sm:mt-20">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <h2
             id="other-styles-heading"
             className="font-display text-3xl font-normal text-bone sm:text-4xl"
@@ -453,9 +535,11 @@ export function StylePage({ slug }: StylePageProps) {
           </h2>
           <Link
             to="/works/"
-            className="editorial-link py-1 text-xs font-medium tracking-[0.08em] text-brass uppercase transition-colors hover:text-bone"
+            className="group inline-flex min-h-[44px] items-center text-xs font-medium tracking-[0.08em] text-brass uppercase transition-colors duration-150 hover:text-bone"
           >
-            Полный архив работ
+            <span className="border-b border-brass/35 pb-0.5 transition-colors duration-150 group-hover:border-bone">
+              Полный архив работ
+            </span>
           </Link>
         </div>
 
@@ -464,9 +548,9 @@ export function StylePage({ slug }: StylePageProps) {
             <Link
               key={other.slug}
               to={other.path}
-              className="engraved-frame group relative flex flex-col justify-between bg-forest-card/70 p-5 transition-[border-color,background-color,transform] duration-200 hover:border-brass/60 hover:bg-forest-card active:scale-[0.99]"
+              className="group relative flex flex-col justify-between border border-brass/25 bg-forest-card/70 p-5 transition-[border-color,background-color,transform] duration-200 hover:border-brass/65 hover:bg-forest-card active:scale-[0.99]"
             >
-              <EngravedCorners className="text-brass/45 transition-colors duration-200 group-hover:text-brass/80" />
+              <GothicCorners className="text-brass/45 transition-colors duration-200 group-hover:text-brass/85" />
               <div>
                 <h3 className="font-display text-2xl font-normal text-bone">{other.label}</h3>
                 <p className="mt-2 text-xs leading-relaxed text-muted">{other.shortDescription}</p>
@@ -487,6 +571,7 @@ export function StylePage({ slug }: StylePageProps) {
             currentIndex={lightboxIndex}
             onClose={closeLightbox}
             onNavigate={setLightboxIndex}
+            onBookSimilar={handleBookSimilarFromLightbox}
           />
         </Suspense>
       )}

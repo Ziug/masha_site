@@ -1,30 +1,36 @@
 import { useCallback, useEffect, useRef } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import type { TattooWork } from '../data/works';
 import { COPY } from '../config/siteConfig';
+import type { TattooWork } from '../data/works';
+import { useNavigate } from '../router';
+import { trackGoal } from '../utils/analytics';
 
-interface SpecimenLightboxProps {
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+
+export interface SpecimenLightboxProps {
   works: TattooWork[];
   currentIndex: number | null;
   onClose: () => void;
   onNavigate: (nextIndex: number) => void;
+  onBookSimilar?: (work: TattooWork) => void;
 }
 
 /**
- * Pure, borderless full-screen image viewer.
- * Shows only the photograph strictly constrained to fit within the viewport
- * (max-w-[94vw] max-h-[92dvh] object-contain) so even 4K+ images never overflow.
+ * Museum darkroom full-screen archival specimen viewer.
+ * Zero filters on the tattoo photograph; crisp archival metadata bar below.
  */
 export function SpecimenLightbox({
   works,
   currentIndex,
   onClose,
   onNavigate,
+  onBookSimilar,
 }: SpecimenLightboxProps) {
   const isOpen = currentIndex !== null && works[currentIndex] !== undefined;
   const work = isOpen ? works[currentIndex] : null;
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = useReducedMotion() ?? false;
+  const navigate = useNavigate();
 
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -68,7 +74,7 @@ export function SpecimenLightbox({
         goNext();
       } else if (e.key === 'Tab' && dialogRef.current) {
         const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
         );
         if (focusables.length === 0) return;
         const first = focusables[0];
@@ -106,10 +112,23 @@ export function SpecimenLightbox({
     }
   };
 
+  const handleBookSimilar = () => {
+    if (!work) return;
+    onClose();
+    if (onBookSimilar) {
+      onBookSimilar(work);
+    } else {
+      trackGoal('book_similar_from_lightbox', { work: work.id });
+      navigate('/#booking');
+    }
+  };
+
+  const folioNumber = currentIndex !== null ? String(currentIndex + 1).padStart(2, '0') : '';
+
   return (
     <AnimatePresence>
       {isOpen && work && currentIndex !== null && (
-        <motion.div
+        <m.div
           ref={dialogRef}
           role="dialog"
           aria-modal="true"
@@ -117,67 +136,128 @@ export function SpecimenLightbox({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: prefersReduced ? 0.05 : 0.18 }}
+          transition={{ duration: prefersReduced ? 0.05 : 0.18, ease: EASE_OUT }}
           onClick={onClose}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/92 p-3 backdrop-blur-xs sm:p-6"
+          className="fixed inset-0 z-[70] flex h-[100dvh] flex-col justify-between overscroll-contain bg-forest-deep/97 backdrop-blur-md"
         >
-          {/* Minimal Floating Close Button */}
-          <button
-            ref={closeBtnRef}
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onClose();
-            }}
-            aria-label={COPY.works.lightbox.close}
-            className="fixed top-[calc(0.75rem+env(safe-area-inset-top,0px))] right-3 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/50 text-bone/90 transition-[background-color,color,transform] duration-150 hover:bg-black/80 hover:text-bone active:scale-[0.94] sm:top-5 sm:right-5"
-          >
-            <X className="h-5 w-5" strokeWidth={1.6} />
-          </button>
+          {/* Darkroom Top Bar */}
+          <div className="flex shrink-0 items-center justify-between px-4 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] pb-2 sm:px-6">
+            <div className="flex items-center gap-3">
+              <span className="font-display text-lg leading-none text-brass tabular-nums">
+                {folioNumber}
+              </span>
+              <span aria-hidden="true" className="h-3 w-px bg-brass/35" />
+              <span className="text-xs tracking-[0.08em] text-muted tabular-nums">
+                {currentIndex + 1} {COPY.works.lightbox.ofWord} {works.length}
+              </span>
+            </div>
 
-          {/* Subtle Floating Prev / Next Controls */}
-          {works.length > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  goPrev();
-                }}
-                aria-label={COPY.works.lightbox.prev}
-                className="fixed top-1/2 left-2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-bone/85 transition-[background-color,color,transform] duration-150 hover:bg-black/80 hover:text-bone active:scale-[0.94] sm:left-5"
-              >
-                <ChevronLeft className="h-5 w-5" strokeWidth={1.6} />
-              </button>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  goNext();
-                }}
-                aria-label={COPY.works.lightbox.next}
-                className="fixed top-1/2 right-2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-bone/85 transition-[background-color,color,transform] duration-150 hover:bg-black/80 hover:text-bone active:scale-[0.94] sm:right-5"
-              >
-                <ChevronRight className="h-5 w-5" strokeWidth={1.6} />
-              </button>
-            </>
-          )}
+            <button
+              ref={closeBtnRef}
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onClose();
+              }}
+              aria-label={COPY.works.lightbox.close}
+              className="inline-flex h-11 w-11 items-center justify-center border border-brass/35 bg-forest-deep/85 text-bone/90 transition-[border-color,background-color,color,transform] duration-150 hover:border-brass hover:bg-forest-card hover:text-bone active:scale-[0.94]"
+            >
+              <X className="h-5 w-5" strokeWidth={1.6} />
+            </button>
+          </div>
 
-          {/* Pure Borderless Image Constrained to Viewport */}
-          <motion.img
-            key={work.id}
-            src={work.image}
-            alt={work.alt}
+          {/* Center Photo Stage */}
+          <div className="relative flex min-h-0 flex-1 items-center justify-center px-3 py-2 sm:px-16">
+            {works.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    goPrev();
+                  }}
+                  aria-label={COPY.works.lightbox.prev}
+                  className="absolute top-1/2 left-2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-brass/30 bg-forest-deep/80 text-bone/90 transition-[border-color,background-color,color,transform] duration-150 hover:border-brass hover:bg-forest-card hover:text-bone active:scale-[0.94] sm:left-5"
+                >
+                  <ChevronLeft className="h-5 w-5" strokeWidth={1.6} />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    goNext();
+                  }}
+                  aria-label={COPY.works.lightbox.next}
+                  className="absolute top-1/2 right-2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-brass/30 bg-forest-deep/80 text-bone/90 transition-[border-color,background-color,color,transform] duration-150 hover:border-brass hover:bg-forest-card hover:text-bone active:scale-[0.94] sm:right-5"
+                >
+                  <ChevronRight className="h-5 w-5" strokeWidth={1.6} />
+                </button>
+              </>
+            )}
+
+            <m.img
+              key={work.id}
+              src={work.image}
+              alt={work.alt}
+              onClick={(e) => e.stopPropagation()}
+              initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
+              transition={{ duration: prefersReduced ? 0.05 : 0.2, ease: EASE_OUT }}
+              className="h-auto max-h-full w-auto max-w-full object-contain select-none"
+            />
+          </div>
+
+          {/* Quiet Bottom Archival Specimen Bar */}
+          <div
             onClick={(e) => e.stopPropagation()}
-            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
-            transition={{ duration: prefersReduced ? 0.05 : 0.2, ease: [0.23, 1, 0.32, 1] }}
-            className="max-h-[92dvh] max-w-[94vw] h-auto w-auto object-contain select-none"
-          />
-        </motion.div>
+            className="shrink-0 border-t border-brass/25 bg-bark-espresso/95 px-4 pt-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom,0px))] sm:px-8"
+          >
+            <div className="mx-auto flex max-w-5xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="hidden font-display text-xl text-brass/80 tabular-nums sm:inline">
+                    {folioNumber}
+                  </span>
+                  <h2 className="font-display text-xl leading-tight font-normal text-bone sm:text-2xl">
+                    {work.title}
+                  </h2>
+                  {work.healed === true && (
+                    <span className="inline-flex shrink-0 items-center border border-brass/40 bg-forest-card/80 px-2 py-0.5 text-[11px] tracking-[0.06em] text-brass uppercase">
+                      {COPY.works.lightbox.healedBadge}
+                    </span>
+                  )}
+                </div>
+
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted">
+                  <span>{work.placement}</span>
+                  {work.technique && (
+                    <>
+                      <span aria-hidden="true" className="h-2.5 w-px bg-brass/35" />
+                      <span>{work.technique}</span>
+                    </>
+                  )}
+                  {work.approxSize && (
+                    <>
+                      <span aria-hidden="true" className="h-2.5 w-px bg-brass/35" />
+                      <span className="tabular-nums">{work.approxSize}</span>
+                    </>
+                  )}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleBookSimilar}
+                className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center border border-brass/80 bg-brass/15 px-5 text-xs font-medium tracking-[0.12em] text-bone uppercase transition-[border-color,background-color,transform] duration-150 hover:border-brass hover:bg-brass/25 active:scale-[0.97] sm:w-auto"
+              >
+                {COPY.works.lightbox.bookSimilar}
+              </button>
+            </div>
+          </div>
+        </m.div>
       )}
     </AnimatePresence>
   );

@@ -1,59 +1,62 @@
 /* ==========================================================================
-   Masha Tattoo — Forest Herbarium & Engraved Folio Design Tokens
+   Masha Tattoo — Nocturnal Herbarium & Engraved Lace Design Tokens (v2)
    ========================================================================== */
 
 :root {
-  /* Core Surfaces — Deep Pine Forest & Warm Espresso Wood */
-  --bg-forest-deep: #131B16;
-  --bg-forest-card: #1A241E;
-  --bg-bark-espresso: #231B16;
-  --bg-bark-elevated: #2D231C;
-  --surface-vellum: #ECE5D8;
+  /* Core Surfaces — Nocturnal Pine Forest & Candlelit Espresso Wood */
+  --bg-forest-deep: #0D1410;
+  --bg-forest-card: #141E18;
+  --bg-forest-velvet: #1C2921;
+  --bg-bark-espresso: #1D1511;
+  --bg-bark-elevated: #281D17;
+  --surface-vellum: #EFE8DC;
 
   /* Engraved Hairlines */
-  --border-moss: #2E3D33;
-  --border-bark: #45362B;
-  --border-subtle: rgba(232, 224, 210, 0.12);
+  --border-moss: #26362B;
+  --border-bark: #3E2F25;
+  --border-subtle: rgba(239, 232, 220, 0.11);
 
-  /* Ink & Parchment Typography */
-  --text-bone: #E8E0D2;
-  --text-muted: #B8B0A1;
-  --text-sage: #9FB09B;
+  /* Ink & Aged Vellum Typography */
+  --text-bone: #EFE8DC;
+  --text-muted: #BDB4A4;
+  --text-sage: #93A68E;
 
-  /* Botanical, Brass & Dried-Floral Accents */
-  --accent-moss: #5B6E4E;
-  --accent-moss-hover: #7A9165;
-  --accent-burgundy: #6E2C36;
-  --accent-burgundy-soft: #96525C;
-  --accent-brass: #B59563;
+  /* Living Moss, Oxidized Brass & Deep Dried Rose Accents */
+  --accent-moss: #5F7552;
+  --accent-moss-hover: #7D966D;
+  --accent-burgundy: #7D2F3B;
+  --accent-burgundy-soft: #A04B57;
+  --accent-brass: #C5A36A;
 
   /* Emil-craft Easing & Timing */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --duration-press: 150ms;
   --duration-ui: 220ms;
-  --duration-reveal: 650ms;
+  --duration-reveal: 520ms;
 }
 
 @theme {
-  --color-forest-deep: #131B16;
-  --color-forest-card: #1A241E;
-  --color-bark-espresso: #231B16;
-  --color-bark-elevated: #2D231C;
-  --color-vellum: #ECE5D8;
+  --color-forest-deep: #0D1410;
+  --color-forest-card: #141E18;
+  --color-forest-velvet: #1C2921;
+  --color-bark-espresso: #1D1511;
+  --color-bark-elevated: #281D17;
+  --color-vellum: #EFE8DC;
 
-  --color-border-moss: #2E3D33;
-  --color-border-bark: #45362B;
+  --color-border-moss: #26362B;
+  --color-border-bark: #3E2F25;
 
-  --color-bone: #E8E0D2;
-  --color-muted: #B8B0A1;
-  --color-sage: #9FB09B;
+  --color-bone: #EFE8DC;
+  --color-muted: #BDB4A4;
+  --color-sage: #93A68E;
 
-  --color-moss: #5B6E4E;
-  --color-moss-hover: #7A9165;
-  --color-burgundy: #6E2C36;
-  --color-burgundy-soft: #96525C;
-  --color-brass: #B59563;
+  --color-moss: #5F7552;
+  --color-moss-hover: #7D966D;
+  --color-burgundy: #7D2F3B;
+  --color-burgundy-soft: #A04B57;
+  --color-brass: #C5A36A;
 
   --font-display: "Viaoda Libre", Georgia, "Times New Roman", serif;
   --font-sans: "Golos Text", -apple-system, BlinkMacSystemFont, sans-serif;

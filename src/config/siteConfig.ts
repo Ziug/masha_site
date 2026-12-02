@@ -1,27 +1,95 @@
 export interface SizeOption {
+  id: 'xs' | 'sm' | 'md' | 'lg';
   label: string;
   range: string;
-  price?: string;
+  price: string;
+  priceRangeFull: string;
   value: string;
+  description: string;
 }
 
 export const SITE_CONFIG = {
   artistName: 'Маша',
   brandMarkText: 'Маша',
   city: 'Санкт-Петербург',
-  studioNote: 'тату-коворкинг, по записи',
+  metro: 'м. Достоевская',
+  studioNote: 'приватная работа один на один в тату-коворкинге, м. Достоевская',
+  studioFullNote:
+    'приватная работа один на один в тату-коворкинге «Гуд Плейс Тату Спот», м. Достоевская',
   studio: {
     spaceName: 'Гуд Плейс Тату Спот',
     streetAddress: 'ул. Достоевского, 40-44Б',
+    metro: 'м. Достоевская',
+    formatNote:
+      'приватная работа один на один в тату-коворкинге «Гуд Плейс Тату Спот», м. Достоевская',
     yandexMapsUrl: 'https://yandex.ru/maps/org/gud_pleys_tatu_spot/175728010810',
+    yandexReviewsLabel: 'Отзывы на Яндекс Картах',
+  },
+  pricing: {
+    startingPrice: 'от 4 000 ₽',
+    prepaymentNote: 'Запись подтверждается предоплатой',
+    disclaimer:
+      'Важно помнить, что итоговая цена может меняться в зависимости от сложности, детализации и размера работы. Ниже представлена примерная стоимость, на которую можно ориентироваться при планировании сеанса.',
+  },
+  bookingWindow: {
+    isOpen: true,
+    statusLabel: 'Открыта запись',
+    responseTime: 'Отвечаю в течение дня',
+    ageRequirement: 'Строго 18+',
   },
   socials: {
     telegramHandle: '@mashhket',
     telegramUrl: 'https://t.me/mashhket',
+    /** Укажите ссылку на Telegram-канал со свободными флешами и окнами, когда он будет открыт */
+    telegramChannelUrl: '' as string,
+    telegramChannelHandle: '' as string,
     instagramHandle: '@mashhket',
     instagramUrl: 'https://instagram.com/mashhket',
   },
 } as const;
+
+export const PRICE_TIERS: SizeOption[] = [
+  {
+    id: 'xs',
+    label: 'Миниатюра',
+    range: 'до 5 см',
+    price: '4–5 тыс. ₽',
+    priceRangeFull: '4 000 – 5 000 ₽',
+    value: 'Миниатюра (до 5 см, 4 000 – 5 000 ₽)',
+    description:
+      'Небольшие ботанические ветви, мини-графика, символы и аккуратные акценты для запястья, ключицы, шеи или щиколотки.',
+  },
+  {
+    id: 'sm',
+    label: 'Небольшой',
+    range: '5–10 см',
+    price: '6–8 тыс. ₽',
+    priceRangeFull: '6 000 – 8 000 ₽',
+    value: 'Небольшой (5–10 см, 6 000 – 8 000 ₽)',
+    description:
+      'Выразительные цветы, тонкая графика, гравюрная миниатюра и лаконичный орнамент для предплечья, плеча, ключицы или голени.',
+  },
+  {
+    id: 'md',
+    label: 'Средний',
+    range: '10–15 см',
+    price: '9–11 тыс. ₽',
+    priceRangeFull: '9 000 – 11 000 ₽',
+    value: 'Средний (10–15 см, 9 000 – 11 000 ₽)',
+    description:
+      'Детализированные ботанические композиции, шипастый орнамент и сюжетная графика для бедра, плеча, предплечья или спины.',
+  },
+  {
+    id: 'lg',
+    label: 'Крупный',
+    range: '15+ см',
+    price: 'индивидуально',
+    priceRangeFull: 'индивидуально',
+    value: 'Крупный (15+ см, индивидуальный расчёт)',
+    description:
+      'Масштабные анатомические проекты для бедра, руки, спины или торса. Стоимость рассчитывается по эскизу, плотности детализации и объёму сеансов.',
+  },
+];
 
 export const COPY = {
   nav: {
@@ -30,7 +98,10 @@ export const COPY = {
   },
   hero: {
     headline: 'Ботаника, орнамент и тихая графика',
-    locationLine: 'Санкт-Петербург, по записи',
+    locationLine: 'Санкт-Петербург, м. Достоевская, по записи',
+    cityMetroLine: 'Санкт-Петербург, м. Достоевская',
+    formatLine: 'По записи один на один',
+    startingPrice: 'от 4 000 ₽',
     ctaWorks: 'Работы',
     ctaBook: 'Записаться',
   },
@@ -52,6 +123,9 @@ export const COPY = {
       ofWord: 'из',
       placementLabel: 'Место',
       techniqueLabel: 'Техника',
+      sizeLabel: 'Размер',
+      healedBadge: 'Зажившая',
+      bookSimilar: 'Хочу похожую',
       ctaBook: 'Записаться на сеанс',
     },
   },
@@ -73,10 +147,47 @@ export const COPY = {
       },
     ],
   },
+  trust: {
+    items: [
+      {
+        label: 'Стерильность',
+        value: 'Одноразовые иглы и картриджи вскрываются при вас',
+      },
+      {
+        label: 'Пространство',
+        value: 'Приватная работа один на один, м. Достоевская',
+      },
+      {
+        label: 'Стоимость',
+        value: 'От 4 000 ₽, точная сумма согласуется до сеанса',
+      },
+    ],
+    reviewsLink: 'Отзывы на Яндекс Картах',
+  },
+  warmLead: {
+    eyebrow: 'Свободные флеши и окна',
+    heading: 'Если пока присматриваетесь',
+    body: 'Свободные авторские эскизы и ближайшие окна на сеанс выходят в Telegram и Instagram. Можно забронировать готовый флеш или написать, чтобы посмотреть актуальные эскизы.',
+    channelCta: 'Telegram-канал с флешами',
+    directCta: 'Посмотреть свободные флеши',
+    directPrefill:
+      'Привет, Маша! Хочу посмотреть свободные флеши и ближайшие окна на запись.',
+    flashCta: 'Забронировать флеш',
+    flashReservedLabel: 'Забронирован',
+  },
   booking: {
     heading: 'Запись',
     telegramCta: 'Написать в Telegram',
     instagramCta: 'Instagram Direct',
+    instagramCopiedToast: 'Текст скопирован, вставьте в Direct',
+    startingPrice: 'от 4 000 ₽',
+    pricesLinkLabel: 'Прайс по размерам',
+    statusNote: 'Открыта запись',
+    responseTime: 'Отвечаю в течение дня',
+    prepaymentHint: 'Запись по предоплате, она входит в стоимость сеанса',
+    studioFormat:
+      'Приватная работа один на один в тату-коворкинге «Гуд Плейс Тату Спот», м. Достоевская',
+    reviewsLink: 'Отзывы на Яндекс Картах',
     builderTitle: 'Собрать сообщение',
     steps: [
       { id: 'format', label: 'Формат' },
@@ -94,28 +205,11 @@ export const COPY = {
     monthLabel: 'Когда удобно',
     monthPlaceholder: 'декабрь, выходные',
     sizeLabel: 'Размер',
-    sizeOptions: [
-      {
-        label: 'Небольшой',
-        range: '5–9 см',
-        price: '4–5 тыс. ₽',
-        value: 'Небольшой (5–9 см, 4 000 – 5 000 ₽)',
-      },
-      {
-        label: 'Средний',
-        range: '10–18 см',
-        price: '6–8 тыс. ₽',
-        value: 'Средний (10–18 см, 6 000 – 8 000 ₽)',
-      },
-      {
-        label: 'Крупный',
-        range: '18+ см',
-        price: '9–11 тыс. ₽',
-        value: 'Крупный (18+ см, 9 000 – 11 000 ₽)',
-      },
-    ] as SizeOption[],
+    sizeOptions: PRICE_TIERS,
     noteLabel: 'Идея',
     notePlaceholder: 'Ботаника, шипастый орнамент, графика, референсы...',
+    referenceLabel: 'Ориентир по работе',
+    referenceClear: 'Убрать',
     previewLabel: 'Ваше сообщение',
     copyAndTelegram: 'Открыть в Telegram',
     copyNote: 'Скопировать',
@@ -126,5 +220,6 @@ export const COPY = {
     templateSize: 'Размер',
     templateWhen: 'Удобное время',
     templateDetails: 'Идея',
+    templateReference: 'Ориентир',
   },
 } as const;
