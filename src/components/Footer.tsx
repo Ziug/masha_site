@@ -1,4 +1,4 @@
-import fishBone from '../assets/logo-fish-bone.png';
+import fishBone from '../assets/logo-fish-bone.webp';
 import { SITE_CONFIG } from '../config/siteConfig';
 
 export function Footer() {

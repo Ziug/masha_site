@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { m, useReducedMotion, useScroll, useTransform } from 'motion/react';
 
 interface BotanicalDriftProps {
   src: string;
+  width?: number;
+  height?: number;
   className?: string;
   imgClassName?: string;
   /** Vertical scroll parallax range in pixels (e.g. 28 moves from -28 to +28) */
@@ -18,6 +20,8 @@ interface BotanicalDriftProps {
 
 export function BotanicalDrift({
   src,
+  width,
+  height,
   className = '',
   imgClassName = '',
   parallax = 26,
@@ -62,7 +66,7 @@ export function BotanicalDrift({
       aria-hidden="true"
       className={`pointer-events-none select-none ${className}`}
     >
-      <motion.div
+      <m.div
         style={{ y }}
         animate={
           enablePointerLean && !prefersReduced
@@ -75,6 +79,8 @@ export function BotanicalDrift({
           src={src}
           alt=""
           aria-hidden="true"
+          width={width}
+          height={height}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
           style={{ transformOrigin: origin }}
@@ -82,7 +88,7 @@ export function BotanicalDrift({
             variant === 'slow' ? 'flora-sway-slow' : 'flora-sway-alt'
           } block h-auto w-full object-contain ${imgClassName}`}
         />
-      </motion.div>
+      </m.div>
     </div>
   );
 }

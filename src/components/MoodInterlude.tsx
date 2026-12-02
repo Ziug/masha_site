@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
-import whiteIrises from '../assets/flora/white_irises.png';
-import moodChrysanthemums from '../assets/mood/mood-chrysanthemums.jpg';
-import moodMoss from '../assets/mood/mood-moss.jpg';
+import whiteIrises from '../assets/flora/white_irises.webp';
+import moodChrysanthemums from '../assets/mood/mood-chrysanthemums.webp';
+import moodMoss from '../assets/mood/mood-moss.webp';
 import { COPY } from '../config/siteConfig';
 import { BotanicalDrift } from './BotanicalDrift';
 import { EngravedCorners, LaceDivider } from './EngravedOrnaments';
@@ -24,6 +24,8 @@ export function MoodInterlude() {
 
       <BotanicalDrift
         src={whiteIrises}
+        width={374}
+        height={667}
         origin="bottom right"
         variant="alt"
         parallax={24}
@@ -34,7 +36,7 @@ export function MoodInterlude() {
         <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-12">
           {/* Small Atmospheric Moodboard Pair: Arched Moss Bark + Framed Chrysanthemums */}
           <div className="flex items-end justify-center gap-5 md:col-span-6 md:justify-start sm:gap-6">
-            <motion.div
+            <m.div
               initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 'some' }}
@@ -45,14 +47,16 @@ export function MoodInterlude() {
                 <img
                   src={moodMoss}
                   alt="Фактура мшистой коры"
+                  width={196}
+                  height={210}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover brightness-[0.88] contrast-[1.05]"
                 />
               </div>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 'some' }}
@@ -64,12 +68,14 @@ export function MoodInterlude() {
                 <img
                   src={moodChrysanthemums}
                   alt="Тёмные бордовые хризантемы и свеча"
+                  width={480}
+                  height={368}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover brightness-[0.88] contrast-[1.06] saturate-[0.9]"
                 />
               </div>
-            </motion.div>
+            </m.div>
           </div>
 
           {/* One Quiet Line + Optional Collapsed Care Disclosure */}
@@ -97,7 +103,7 @@ export function MoodInterlude() {
 
               <AnimatePresence initial={false}>
                 {careOpen && (
-                  <motion.div
+                  <m.div
                     id="care-notes"
                     initial={prefersReduced ? { opacity: 1 } : { height: 0, opacity: 0 }}
                     animate={prefersReduced ? { opacity: 1 } : { height: 'auto', opacity: 1 }}
@@ -117,7 +123,7 @@ export function MoodInterlude() {
                         </div>
                       ))}
                     </dl>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>

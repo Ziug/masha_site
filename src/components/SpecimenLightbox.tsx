@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from 'lucide-react';
 import type { TattooWork } from '../data/works';
 import { COPY } from '../config/siteConfig';
@@ -112,7 +112,7 @@ export function SpecimenLightbox({
   return (
     <AnimatePresence>
       {isOpen && work && currentIndex !== null && (
-        <motion.div
+        <m.div
           ref={dialogRef}
           role="dialog"
           aria-modal="true"
@@ -128,7 +128,7 @@ export function SpecimenLightbox({
           onTouchEnd={handleTouchEnd}
           className="fixed inset-0 z-[70] flex items-center justify-center bg-forest-deep/94 p-3 backdrop-blur-md sm:p-6 lg:p-10"
         >
-          <motion.div
+          <m.div
             initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
@@ -177,6 +177,8 @@ export function SpecimenLightbox({
                 <img
                   src={work.image}
                   alt={work.alt}
+                  width={work.width ?? 760}
+                  height={work.height ?? 1013}
                   className={`max-h-[58dvh] w-auto object-contain transition-transform duration-400 ease-[cubic-bezier(0.23,1,0.32,1)] lg:max-h-[82dvh] ${
                     zoomed ? 'scale-150 sm:scale-175' : 'scale-100'
                   }`}
@@ -273,8 +275,8 @@ export function SpecimenLightbox({
                 </a>
               </div>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

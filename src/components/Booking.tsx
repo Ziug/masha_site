@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Check, Copy, ExternalLink, Send } from 'lucide-react';
-import autumnIvyBranch from '../assets/flora/autumn_ivy_branch.png';
-import trailingHeartleafVine from '../assets/flora/trailing_heartleaf_vine.png';
+import autumnIvyBranch from '../assets/flora/autumn_ivy_branch.webp';
+import trailingHeartleafVine from '../assets/flora/trailing_heartleaf_vine.webp';
 import { COPY, SITE_CONFIG } from '../config/siteConfig';
 import { BotanicStepBar } from './BotanicStepBar';
 import { BotanicalDrift } from './BotanicalDrift';
@@ -96,6 +96,8 @@ export function Booking() {
 
       <BotanicalDrift
         src={autumnIvyBranch}
+        width={369}
+        height={676}
         origin="bottom left"
         variant="slow"
         parallax={22}
@@ -103,6 +105,8 @@ export function Booking() {
       />
       <BotanicalDrift
         src={trailingHeartleafVine}
+        width={393}
+        height={634}
         origin="top right"
         variant="alt"
         parallax={20}
@@ -135,7 +139,7 @@ export function Booking() {
                   <Send className="h-4 w-4" strokeWidth={1.6} />
                   {COPY.booking.telegramCta}
                 </span>
-                <span className="text-xs font-normal tracking-normal normal-case opacity-75">
+                <span className="text-xs font-normal tracking-normal normal-case opacity-85">
                   {SITE_CONFIG.socials.telegramHandle}
                 </span>
               </a>
@@ -177,7 +181,7 @@ export function Booking() {
             <div className="min-h-[250px] border-t border-brass/18 pt-6">
               <AnimatePresence mode="wait" custom={stepDir} initial={false}>
                 {step === 0 && (
-                  <motion.div
+                  <m.div
                     key="step-0"
                     custom={stepDir}
                     variants={stepVariants}
@@ -259,11 +263,11 @@ export function Booking() {
                         })}
                       </div>
                     </fieldset>
-                  </motion.div>
+                  </m.div>
                 )}
 
                 {step === 1 && (
-                  <motion.div
+                  <m.div
                     key="step-1"
                     custom={stepDir}
                     variants={stepVariants}
@@ -318,11 +322,11 @@ export function Booking() {
                         className="min-h-[80px] w-full resize-none border border-border-bark bg-forest-deep/90 px-3.5 py-3 text-base leading-snug text-bone placeholder:text-sage/75 transition-colors duration-150 focus:border-brass focus:bg-forest-deep focus:ring-1 focus:ring-brass/35 focus:outline-none"
                       />
                     </label>
-                  </motion.div>
+                  </m.div>
                 )}
 
                 {step === 2 && (
-                  <motion.div
+                  <m.div
                     key="step-2"
                     custom={stepDir}
                     variants={stepVariants}
@@ -369,7 +373,7 @@ export function Booking() {
                         )}
                       </button>
                     </div>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>

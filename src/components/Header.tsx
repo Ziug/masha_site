@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import fishBone from '../assets/logo-fish-bone.png';
+import fishBone from '../assets/logo-fish-bone.webp';
 import { COPY, SITE_CONFIG } from '../config/siteConfig';
 
 export function Header() {
@@ -32,6 +32,7 @@ export function Header() {
             className="h-7 w-auto object-contain select-none"
             width={58}
             height={28}
+            fetchPriority="high"
           />
           <span className="font-display text-lg tracking-[0.04em] text-bone">
             {SITE_CONFIG.brandMarkText}
