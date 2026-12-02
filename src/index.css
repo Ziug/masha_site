@@ -3,6 +3,7 @@
 
 @layer base {
   html {
+    overflow-x: clip;
     background-color: var(--bg-forest-deep);
     color: var(--text-bone);
     font-family: var(--font-sans);

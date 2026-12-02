@@ -299,7 +299,7 @@ export function SelectedWorks() {
         {/* Tactile Herbarium Card Deck + Editorial Plate Inspector */}
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left: Physical Fanned Card Stack */}
-          <div className="flex flex-col items-center lg:col-span-6">
+          <div className="flex min-w-0 flex-col items-center lg:col-span-6">
             <div
               className="relative mx-auto aspect-[3/4] w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[400px]"
               style={{ touchAction: 'pan-y' }}
@@ -382,7 +382,7 @@ export function SelectedWorks() {
 
           {/* Right: Active Plate Details, Controls & Miniature Contact Strip */}
           {activeWork && (
-            <div className="flex flex-col lg:col-span-6">
+            <div className="flex min-w-0 flex-col lg:col-span-6">
               <div className="flex items-center justify-between gap-4 border-b border-brass/20 pb-4">
                 <span className="text-xs tracking-[0.08em] text-muted tabular-nums">
                   {safeIndex + 1} {COPY.works.lightbox.ofWord} {count}

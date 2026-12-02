@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Check, Copy, ExternalLink, Send } from 'lucide-r
 import autumnIvyBranch from '../assets/flora/autumn_ivy_branch.webp';
 import trailingHeartleafVine from '../assets/flora/trailing_heartleaf_vine.webp';
 import { COPY, SITE_CONFIG } from '../config/siteConfig';
+import { trackGoal } from '../utils/analytics';
 import { BotanicStepBar } from './BotanicStepBar';
 import { BotanicalDrift } from './BotanicalDrift';
 import { EngravedCorners, LaceDivider } from './EngravedOrnaments';
@@ -44,7 +45,10 @@ export function Booking() {
     return `${base}?text=${encoded}`;
   }, [assembledMessage]);
 
-  const copyMessage = async () => {
+  const copyMessage = async (shouldTrack = true) => {
+    if (shouldTrack) {
+      trackGoal('copy_booking_message');
+    }
     try {
       await navigator.clipboard.writeText(assembledMessage);
       setCopied(true);
@@ -62,13 +66,15 @@ export function Booking() {
   };
 
   const handleCopyAndOpenTelegram = async () => {
-    await copyMessage();
+    trackGoal('click_telegram');
+    await copyMessage(false);
     window.open(telegramDirectUrl, '_blank', 'noopener,noreferrer');
   };
 
   const handleInstagramWithTemplate = async (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    await copyMessage();
+    trackGoal('click_instagram');
+    await copyMessage(false);
     window.open(SITE_CONFIG.socials.instagramUrl, '_blank', 'noopener,noreferrer');
   };
 
@@ -116,7 +122,7 @@ export function Booking() {
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-8">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-12">
           {/* Left: Direct Zero-Friction Chat Links */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <h2
               id="booking-heading"
               className="font-display text-4xl font-normal tracking-[-0.01em] text-bone sm:text-5xl lg:text-[3.5rem]"
@@ -131,6 +137,7 @@ export function Booking() {
             <div className="mt-8 space-y-3">
               <a
                 href={telegramDirectUrl}
+                onClick={() => trackGoal('click_telegram')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex min-h-[54px] w-full items-center justify-between border border-bone/30 bg-bone px-5 text-xs font-medium tracking-[0.12em] text-forest-deep uppercase transition-[background-color,transform] duration-150 hover:bg-vellum active:scale-[0.98]"
@@ -163,7 +170,7 @@ export function Booking() {
           </div>
 
           {/* Right: Compact Multi-Step Botanical Booking Stationery */}
-          <div className="engraved-frame relative bg-bark-espresso/85 p-5 shadow-[0_22px_54px_rgba(0,0,0,0.38)] sm:p-8 lg:col-span-7">
+          <div className="engraved-frame relative min-w-0 bg-bark-espresso/85 p-5 shadow-[0_22px_54px_rgba(0,0,0,0.38)] sm:p-8 lg:col-span-7">
             <EngravedCorners className="text-brass/60" />
 
             <h3 className="font-display mb-5 text-2xl font-normal text-bone sm:text-3xl">
@@ -242,7 +249,7 @@ export function Booking() {
                               type="button"
                               aria-pressed={active}
                               onClick={() => setSize(active ? '' : opt.value)}
-                              className={`flex min-h-[60px] flex-col items-center justify-center gap-0.5 border px-2 py-2.5 text-center transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.985] ${
+                              className={`flex min-h-[68px] flex-col items-center justify-center gap-0.5 border px-1.5 py-2.5 text-center transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.985] sm:px-2 ${
                                 active
                                   ? 'border-brass/85 bg-brass/14 text-bone shadow-[inset_0_0_0_1px_rgba(181,149,99,0.22)]'
                                   : 'border-border-bark bg-forest-deep/70 text-bone/85 hover:border-brass/55 hover:text-bone'
@@ -253,11 +260,20 @@ export function Booking() {
                               </span>
                               <span
                                 className={`text-[11px] leading-tight tabular-nums ${
-                                  active ? 'text-bone/80' : 'text-sage'
+                                  active ? 'text-bone/85' : 'text-sage'
                                 }`}
                               >
                                 {opt.range}
                               </span>
+                              {opt.price && (
+                                <span
+                                  className={`text-[11px] leading-tight tabular-nums ${
+                                    active ? 'text-brass' : 'text-muted'
+                                  }`}
+                                >
+                                  {opt.price}
+                                </span>
+                              )}
                             </button>
                           );
                         })}
@@ -357,7 +373,7 @@ export function Booking() {
                       </button>
                       <button
                         type="button"
-                        onClick={copyMessage}
+                        onClick={() => copyMessage(true)}
                         className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap border border-border-bark bg-forest-deep/75 px-5 text-xs font-medium tracking-[0.1em] text-bone uppercase transition-[border-color,color,transform] duration-150 hover:border-brass/70 active:scale-[0.98]"
                       >
                         {copied ? (

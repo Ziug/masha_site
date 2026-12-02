@@ -1,6 +1,7 @@
 export interface SizeOption {
   label: string;
   range: string;
+  price?: string;
   value: string;
 }
 
@@ -89,9 +90,24 @@ export const COPY = {
     monthPlaceholder: 'декабрь, выходные',
     sizeLabel: 'Размер',
     sizeOptions: [
-      { label: 'Небольшой', range: '5–9 см', value: 'Небольшой (5–9 см)' },
-      { label: 'Средний', range: '10–18 см', value: 'Средний (10–18 см)' },
-      { label: 'Крупный', range: '18+ см', value: 'Крупный (18+ см)' },
+      {
+        label: 'Небольшой',
+        range: '5–9 см',
+        price: '4–5 тыс. ₽',
+        value: 'Небольшой (5–9 см, 4 000 – 5 000 ₽)',
+      },
+      {
+        label: 'Средний',
+        range: '10–18 см',
+        price: '6–8 тыс. ₽',
+        value: 'Средний (10–18 см, 6 000 – 8 000 ₽)',
+      },
+      {
+        label: 'Крупный',
+        range: '18+ см',
+        price: '9–11 тыс. ₽',
+        value: 'Крупный (18+ см, 9 000 – 11 000 ₽)',
+      },
     ] as SizeOption[],
     noteLabel: 'Идея',
     notePlaceholder: 'Ботаника, шипастый орнамент, графика, референсы...',

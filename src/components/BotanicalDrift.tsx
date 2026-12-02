@@ -83,10 +83,10 @@ export function BotanicalDrift({
           height={height}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
-          style={{ transformOrigin: origin }}
+          style={{ transformOrigin: origin, maxWidth: '100%' }}
           className={`${
             variant === 'slow' ? 'flora-sway-slow' : 'flora-sway-alt'
-          } block h-auto w-full object-contain ${imgClassName}`}
+          } block h-auto w-full max-w-full object-contain ${imgClassName}`}
         />
       </m.div>
     </div>

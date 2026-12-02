@@ -1,0 +1,467 @@
+export type StyleSlug = 'botanika' | 'ornament' | 'grafika' | 'gravyura';
+
+export type RouteId =
+  | 'home'
+  | 'works'
+  | 'style-botanika'
+  | 'style-ornament'
+  | 'style-grafika'
+  | 'style-gravyura'
+  | 'prices'
+  | 'care'
+  | 'about'
+  | 'privacy'
+  | 'terms';
+
+export interface RouteMeta {
+  id: RouteId;
+  path: string;
+  /** Exact visible H1 heading on this route (keeps JSON-LD aligned with visible content) */
+  h1: string;
+  title: string;
+  description: string;
+  canonical: string;
+  ogTitle: string;
+  ogDescription: string;
+  changefreq: 'weekly' | 'monthly' | 'yearly';
+  priority: string;
+  breadcrumbName: string;
+  parentPath?: string;
+  styleSlug?: StyleSlug;
+  buildJsonLd: () => Record<string, unknown>;
+}
+
+export const SITE_ORIGIN = 'https://mashkettattoo.ru';
+export const OG_IMAGE_URL = `${SITE_ORIGIN}/og-cover.jpg`;
+
+const STUDIO_ID = `${SITE_ORIGIN}/#studio`;
+const ARTIST_ID = `${SITE_ORIGIN}/#artist`;
+const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
+
+const SHARED_SAME_AS = ['https://t.me/mashhket', 'https://instagram.com/mashhket'];
+
+function studioEntity(includeDescription = true) {
+  return {
+    '@type': 'TattooParlor',
+    '@id': STUDIO_ID,
+    name: 'Маша',
+    url: `${SITE_ORIGIN}/`,
+    image: OG_IMAGE_URL,
+    ...(includeDescription
+      ? {
+          description:
+            'Приватная тату-студия в Санкт-Петербурге: ботанический блэкворк, органичный орнамент, тонкая графика и гравюра.',
+        }
+      : {}),
+    priceRange: '₽₽',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Санкт-Петербург',
+      addressRegion: 'Санкт-Петербург',
+      addressCountry: 'RU',
+    },
+    areaServed: {
+      '@type': 'City',
+      name: 'Санкт-Петербург',
+    },
+    sameAs: SHARED_SAME_AS,
+  };
+}
+
+function artistEntity() {
+  return {
+    '@type': 'Person',
+    '@id': ARTIST_ID,
+    name: 'Маша',
+    jobTitle: 'Тату-мастер',
+    url: `${SITE_ORIGIN}/about/`,
+    worksFor: { '@id': STUDIO_ID },
+    sameAs: SHARED_SAME_AS,
+  };
+}
+
+function websiteEntity() {
+  return {
+    '@type': 'WebSite',
+    '@id': WEBSITE_ID,
+    url: `${SITE_ORIGIN}/`,
+    name: 'Маша',
+    inLanguage: 'ru-RU',
+    publisher: { '@id': STUDIO_ID },
+  };
+}
+
+function buildBreadcrumb(items: Array<{ name: string; url: string }>) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+function buildSubpageGraph(opts: {
+  path: string;
+  h1: string;
+  description: string;
+  breadcrumbItems: Array<{ name: string; url: string }>;
+  pageType?: 'WebPage' | 'CollectionPage' | 'AboutPage' | 'FAQPage';
+  extraNodes?: Array<Record<string, unknown>>;
+}): Record<string, unknown> {
+  const url = `${SITE_ORIGIN}${opts.path}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      studioEntity(false),
+      websiteEntity(),
+      {
+        '@type': opts.pageType ?? 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: opts.h1,
+        headline: opts.h1,
+        description: opts.description,
+        inLanguage: 'ru-RU',
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': STUDIO_ID },
+      },
+      buildBreadcrumb(opts.breadcrumbItems),
+      ...(opts.extraNodes ?? []),
+    ],
+  };
+}
+
+export const ROUTES: RouteMeta[] = [
+  {
+    id: 'home',
+    path: '/',
+    h1: 'Ботаника, орнамент и тихая графика',
+    title: 'Тату в СПб — Маша | Ботаника, орнамент и графика',
+    description:
+      'Тату-мастер Маша в СПб: ботанический блэкворк, шипастый орнамент, тонкая графика и гравюра. Приватная студия, запись в Telegram.',
+    canonical: `${SITE_ORIGIN}/`,
+    ogTitle: 'Тату в СПб — Маша | Ботаника, орнамент и графика',
+    ogDescription:
+      'Ботанический блэкворк, органичный орнамент и тонкая графика в Санкт-Петербурге. Приватная студия, запись по эскизам и флешам.',
+    changefreq: 'weekly',
+    priority: '1.0',
+    breadcrumbName: 'Главная',
+    buildJsonLd: () => ({
+      '@context': 'https://schema.org',
+      '@graph': [
+        studioEntity(),
+        artistEntity(),
+        websiteEntity(),
+        {
+          '@type': 'WebPage',
+          '@id': `${SITE_ORIGIN}/#webpage`,
+          url: `${SITE_ORIGIN}/`,
+          name: 'Ботаника, орнамент и тихая графика',
+          headline: 'Ботаника, орнамент и тихая графика',
+          description:
+            'Тату-мастер Маша в СПб: ботанический блэкворк, шипастый орнамент, тонкая графика и гравюра. Приватная студия, запись в Telegram.',
+          inLanguage: 'ru-RU',
+          isPartOf: { '@id': WEBSITE_ID },
+          about: { '@id': STUDIO_ID },
+        },
+      ],
+    }),
+  },
+  {
+    id: 'works',
+    path: '/works/',
+    h1: 'Работы',
+    title: 'Портфолио тату в СПб — Маша | Все работы',
+    description:
+      'Портфолио тату-мастера Маши в СПб: ботанический блэкворк, шипастый орнамент, тонкая графика и гравюра. Фильтры и запись.',
+    canonical: `${SITE_ORIGIN}/works/`,
+    ogTitle: 'Портфолио тату в СПб — Маша',
+    ogDescription:
+      'Архив татуировок Маши в Санкт-Петербурге: ботаника, органичный орнамент, тонкая графика и гравюрные работы.',
+    changefreq: 'weekly',
+    priority: '0.9',
+    breadcrumbName: 'Работы',
+    buildJsonLd: () =>
+      buildSubpageGraph({
+        path: '/works/',
+        h1: 'Работы',
+        description:
+          'Портфолио тату-мастера Маши в Санкт-Петербурге: ботанический блэкворк, шипастый орнамент, тонкая графика и гравюра.',
+        pageType: 'CollectionPage',
+        breadcrumbItems: [
+          { name: 'Главная', url: `${SITE_ORIGIN}/` },
+          { name: 'Работы', url: `${SITE_ORIGIN}/works/` },
+        ],
+      }),
+  },
+  {
+    id: 'style-botanika',
+    path: '/styles/botanika/',
+    h1: 'Тату ботаника в СПб',
+    title: 'Тату ботаника в СПб — Маша | Ботанический блэкворк и цветы',
+    description:
+      'Ботанические тату в СПб от мастера Маши: тёмные лилии, ветви, шипы и травы по линиям тела. Индивидуальные эскизы, запись в Telegram.',
+    canonical: `${SITE_ORIGIN}/styles/botanika/`,
+    ogTitle: 'Тату ботаника в СПб — Маша',
+    ogDescription:
+      'Ботанический блэкворк и тёмная флора по анатомии тела в Санкт-Петербурге. Примеры работ, стоимость и запись.',
+    changefreq: 'monthly',
+    priority: '0.9',
+    breadcrumbName: 'Ботаника',
+    parentPath: '/works/',
+    styleSlug: 'botanika',
+    buildJsonLd: () =>
+      buildSubpageGraph({
+        path: '/styles/botanika/',
+        h1: 'Тату ботаника в СПб',
+        description:
+          'Ботанические тату в Санкт-Петербурге от мастера Маши: тёмные лилии, ветви, шипы и травы по линиям тела.',
+        breadcrumbItems: [
+          { name: 'Главная', url: `${SITE_ORIGIN}/` },
+          { name: 'Работы', url: `${SITE_ORIGIN}/works/` },
+          { name: 'Ботаника', url: `${SITE_ORIGIN}/styles/botanika/` },
+        ],
+      }),
+  },
+  {
+    id: 'style-ornament',
+    path: '/styles/ornament/',
+    h1: 'Тату орнамент в СПб',
+    title: 'Тату орнамент в СПб — Маша | Шипастый орнамент и блэкворк',
+    description:
+      'Органичный шипастый орнамент и блэкворк в Санкт-Петербурге от мастера Маши. Композиции по анатомии плеча, шеи, талии и рук. Запись в Telegram.',
+    canonical: `${SITE_ORIGIN}/styles/ornament/`,
+    ogTitle: 'Тату орнамент в СПб — Маша',
+    ogDescription:
+      'Органичный шипастый орнамент и контрастный блэкворк по линиям тела в Санкт-Петербурге.',
+    changefreq: 'monthly',
+    priority: '0.9',
+    breadcrumbName: 'Орнамент',
+    parentPath: '/works/',
+    styleSlug: 'ornament',
+    buildJsonLd: () =>
+      buildSubpageGraph({
+        path: '/styles/ornament/',
+        h1: 'Тату орнамент в СПб',
+        description:
+          'Органичный шипастый орнамент и блэкворк в Санкт-Петербурге от мастера Маши.',
+        breadcrumbItems: [
+          { name: 'Главная', url: `${SITE_ORIGIN}/` },
+          { name: 'Работы', url: `${SITE_ORIGIN}/works/` },
+          { name: 'Орнамент', url: `${SITE_ORIGIN}/styles/ornament/` },
+        ],
+      }),
+  },
+  {
+    id: 'style-grafika',
+    path: '/styles/grafika/',
+    h1: 'Тату графика в СПб',
+    title: 'Тату графика в СПб — Маша | Тонкая графика и чёрные линии',
+    description:
+      'Тату в стиле тонкая графика и чёрный контраст в Санкт-Петербурге от мастера Маши. Точечная штриховка, тёмная иллюстрация и авторские эскизы.',
+    canonical: `${SITE_ORIGIN}/styles/grafika/`,
+    ogTitle: 'Тату графика в СПб — Маша',
+    ogDescription:
+      'Тонкая графика, точечное затенение и плотный чёрный контраст в Санкт-Петербурге.',
+    changefreq: 'monthly',
+    priority: '0.9',
+    breadcrumbName: 'Графика',
+    parentPath: '/works/',
+    styleSlug: 'grafika',
+    buildJsonLd: () =>
+      buildSubpageGraph({
+        path: '/styles/grafika/',
+        h1: 'Тату графика в СПб',
+        description:
+          'Тату в стиле тонкая графика и чёрный контраст в Санкт-Петербурге от мастера Маши.',
+        breadcrumbItems: [
+          { name: 'Главная', url: `${SITE_ORIGIN}/` },
+          { name: 'Работы', url: `${SITE_ORIGIN}/works/` },
+          { name: 'Графика', url: `${SITE_ORIGIN}/styles/grafika/` },
+        ],
+      }),
+  },
+  {
+    id: 'style-gravyura',
+    path: '/styles/gravyura/',
+    h1: 'Тату гравюра в СПб',
+    title: 'Тату гравюра в СПб — Маша | Гравюрная штриховка и леттеринг',
+    description:
+      'Гравюрные тату в СПб от мастера Маши: винтажная штриховка, книжная иллюстрация и орнаментальный леттеринг. Запись в студию.',
+    canonical: `${SITE_ORIGIN}/styles/gravyura/`,
+    ogTitle: 'Тату гравюра в СПб — Маша',
+    ogDescription:
+      'Гравюрная штриховка, винтажная иллюстрация и авторский леттеринг в Санкт-Петербурге.',
+    changefreq: 'monthly',
+    priority: '0.8',
+    breadcrumbName: 'Гравюра',
+    parentPath: '/works/',
+    styleSlug: 'gravyura',
+    buildJsonLd: () =>
+      buildSubpageGraph({
+        path: '/styles/gravyura/',
+        h1: 'Тату гравюра в СПб',
+        description:
+          'Гравюрные тату в Санкт-Петербурге от мастера Маши: винтажная штриховка и орнаментальный леттеринг.',
+        breadcrumbItems: [
+          { name: 'Главная', url: `${SITE_ORIGIN}/` },
+          { name: 'Работы', url: `${SITE_ORIGIN}/works/` },
+          { name: 'Гравюра', url: `${SITE_ORIGIN}/styles/gravyura/` },
+        ],
+      }),
+  },
+  {
+    id: 'prices',
+    path: '/prices/',
+    h1: 'Цены на тату в СПб',
+    title: 'Цены на тату в СПб — Маша | Прайс по размерам и условия',
+    description:
+      'Цены на тату в СПб у мастера Маши: 4 000–5 000 ₽ (5–9 см), 6 000–8 000 ₽ (10–18 см), 9 000–11 000 ₽ (18+ см). Условия и запись.',
+    canonical: `${SITE_ORIGIN}/prices/`,
+    ogTitle: 'Цены на тату в СПб — Маша',
+    ogDescription:
+      'Прозрачная вилка цен по размерам от 4 000 ₽, что входит в стоимость сеанса и как рассчитать проект.',
+    changefreq: 'monthly',
+    priority: '0.8',
+    breadcrumbName: 'Цены',
+    buildJsonLd: () =>
+      buildSubpageGraph({
+        path: '/prices/',
+        h1: 'Цены на тату в СПб',
+        description:
+          'Примерная стоимость татуировки в Санкт-Петербурге у мастера Маши по размерам и сложности.',
+        breadcrumbItems: [
+          { name: 'Главная', url: `${SITE_ORIGIN}/` },
+          { name: 'Цены', url: `${SITE_ORIGIN}/prices/` },
+        ],
+      }),
+  },
+  {
+    id: 'care',
+    path: '/care/',
+    h1: 'Подготовка и уход за тату',
+    title: 'Подготовка к сеансу и уход за тату — Маша | СПб',
+    description:
+      'Как подготовиться к сеансу татуировки и правильно ухаживать за тату во время заживления: заживляющая плёнка, пелёнки, этапы и частые вопросы.',
+    canonical: `${SITE_ORIGIN}/care/`,
+    ogTitle: 'Подготовка и уход за тату — Маша',
+    ogDescription:
+      'Понятная памятка по подготовке к сеансу и заживлению татуировки без лишней суеты.',
+    changefreq: 'monthly',
+    priority: '0.7',
+    breadcrumbName: 'Уход',
+    buildJsonLd: () =>
+      buildSubpageGraph({
+        path: '/care/',
+        h1: 'Подготовка и уход за тату',
+        description:
+          'Как подготовиться к сеансу татуировки и правильно ухаживать за тату во время заживления.',
+        breadcrumbItems: [
+          { name: 'Главная', url: `${SITE_ORIGIN}/` },
+          { name: 'Уход', url: `${SITE_ORIGIN}/care/` },
+        ],
+      }),
+  },
+  {
+    id: 'about',
+    path: '/about/',
+    h1: 'О мастере',
+    title: 'О мастере и студии в СПб — Маша | Приватная тату-студия',
+    description:
+      'Тату-мастер Маша в СПб: подход к эскизам и анатомии, стерильность, одноразовые расходники и спокойная приватная студия.',
+    canonical: `${SITE_ORIGIN}/about/`,
+    ogTitle: 'О мастере — Маша, тату в СПб',
+    ogDescription:
+      'Подход к работе, стерильность и атмосфера приватной тату-студии в Санкт-Петербурге.',
+    changefreq: 'monthly',
+    priority: '0.7',
+    breadcrumbName: 'О мастере',
+    buildJsonLd: () =>
+      buildSubpageGraph({
+        path: '/about/',
+        h1: 'О мастере',
+        description:
+          'Тату-мастер Маша в Санкт-Петербурге: подход к эскизам, стерильность и приватная студия.',
+        pageType: 'AboutPage',
+        breadcrumbItems: [
+          { name: 'Главная', url: `${SITE_ORIGIN}/` },
+          { name: 'О мастере', url: `${SITE_ORIGIN}/about/` },
+        ],
+        extraNodes: [artistEntity()],
+      }),
+  },
+  {
+    id: 'privacy',
+    path: '/privacy/',
+    h1: 'Политика конфиденциальности',
+    title: 'Политика конфиденциальности — Маша | mashkettattoo.ru',
+    description:
+      'Политика обработки персональных данных и использования файлов cookie на сайте mashkettattoo.ru в соответствии с 152-ФЗ.',
+    canonical: `${SITE_ORIGIN}/privacy/`,
+    ogTitle: 'Политика конфиденциальности — mashkettattoo.ru',
+    ogDescription:
+      'Сведения об использовании файлов cookie, веб-аналитики и обращений через мессенджеры.',
+    changefreq: 'yearly',
+    priority: '0.3',
+    breadcrumbName: 'Конфиденциальность',
+    buildJsonLd: () =>
+      buildSubpageGraph({
+        path: '/privacy/',
+        h1: 'Политика конфиденциальности',
+        description:
+          'Политика обработки персональных данных и использования файлов cookie на сайте mashkettattoo.ru.',
+        breadcrumbItems: [
+          { name: 'Главная', url: `${SITE_ORIGIN}/` },
+          { name: 'Конфиденциальность', url: `${SITE_ORIGIN}/privacy/` },
+        ],
+      }),
+  },
+  {
+    id: 'terms',
+    path: '/terms/',
+    h1: 'Правила записи и сеанса',
+    title: 'Правила записи и сеанса тату — Маша | СПб',
+    description:
+      'Правила записи на тату в СПб: возраст 18+, предоплата и перенос сеанса, медицинские противопоказания и авторские права.',
+    canonical: `${SITE_ORIGIN}/terms/`,
+    ogTitle: 'Правила записи и сеанса — Маша',
+    ogDescription:
+      'Возраст 18+, перенос записи, противопоказания и работа с индивидуальными эскизами.',
+    changefreq: 'yearly',
+    priority: '0.4',
+    breadcrumbName: 'Правила записи',
+    buildJsonLd: () =>
+      buildSubpageGraph({
+        path: '/terms/',
+        h1: 'Правила записи и сеанса',
+        description:
+          'Условия записи на татуировку в Санкт-Петербурге: возраст 18+, предоплата, перенос и противопоказания.',
+        breadcrumbItems: [
+          { name: 'Главная', url: `${SITE_ORIGIN}/` },
+          { name: 'Правила записи', url: `${SITE_ORIGIN}/terms/` },
+        ],
+      }),
+  },
+];
+
+export function normalizePathname(rawPath: string): string {
+  const withoutQuery = rawPath.split('?')[0]?.split('#')[0] ?? '/';
+  if (!withoutQuery || withoutQuery === '/') return '/';
+  const withLeading = withoutQuery.startsWith('/') ? withoutQuery : `/${withoutQuery}`;
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+}
+
+export function getRouteByPath(rawPath: string): RouteMeta | undefined {
+  const normalized = normalizePathname(rawPath);
+  return ROUTES.find((r) => r.path === normalized);
+}
+
+export const STYLE_LINKS: Array<{ slug: StyleSlug; path: string; label: string }> = [
+  { slug: 'botanika', path: '/styles/botanika/', label: 'Ботаника' },
+  { slug: 'ornament', path: '/styles/ornament/', label: 'Орнамент' },
+  { slug: 'grafika', path: '/styles/grafika/', label: 'Графика' },
+  { slug: 'gravyura', path: '/styles/gravyura/', label: 'Гравюра' },
+];
