@@ -11,7 +11,7 @@ export function ContactsPage() {
   return (
     <PageShell
       title="Контакты"
-      subtitle={`Тату-мастер ${SITE_CONFIG.artistName} в Санкт-Петербурге (${SITE_CONFIG.studio.district}, ${SITE_CONFIG.studio.metro}). Приём строго по предварительной записи один на один.`}
+      subtitle={`Тату-мастер ${SITE_CONFIG.artistName} в центре Санкт-Петербурга на ${SITE_CONFIG.studio.streetAddress}: в пешей доступности от м. Достоевская, Владимирская и Лиговский проспект. Приём строго по предварительной записи один на один.`}
       breadcrumbs={[{ label: 'Главная', to: '/' }, { label: 'Контакты' }]}
       showBookingCta={false}
     >
@@ -55,9 +55,16 @@ export function ContactsPage() {
                   Ближайшее метро
                 </dt>
                 <dd className="text-sm text-bone sm:col-span-8">
-                  {SITE_CONFIG.studio.nearbyMetro.join(', ')}
-                  <span className="mt-1 block text-xs text-muted">
-                    Пешком около 5–10 минут от станций в центре Санкт-Петербурга
+                  <ul className="space-y-1.5">
+                    {SITE_CONFIG.studio.metroWalkingTimes.map((item) => (
+                      <li key={item.station} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                        <span className="text-bone">{item.station}</span>
+                        <span className="text-xs text-muted tabular-nums">{item.walk}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <span className="mt-2 block text-xs leading-relaxed text-muted">
+                    Удобный пешеходный треугольник в центре Санкт-Петербурга вокруг {SITE_CONFIG.studio.streetAddress}
                   </span>
                 </dd>
               </div>

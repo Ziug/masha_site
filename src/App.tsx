@@ -104,6 +104,9 @@ export function AppRoutes() {
     case 'style-gravyura':
       page = <StylePage slug="gravyura" onBookSimilar={handleBookSimilar} />;
       break;
+    case 'style-gotika':
+      page = <StylePage slug="gotika" onBookSimilar={handleBookSimilar} />;
+      break;
     case 'prices':
       page = <PricesPage />;
       break;

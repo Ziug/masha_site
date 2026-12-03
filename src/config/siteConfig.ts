@@ -9,8 +9,9 @@ export interface SizeOption {
 }
 
 export const SITE_CONFIG = {
+  brandName: 'Машкет',
   artistName: 'Маша',
-  brandMarkText: 'Маша',
+  brandMarkText: 'Машкет',
   city: 'Санкт-Петербург',
   metro: 'м. Достоевская',
   studioNote: 'приватная работа один на один в тату-коворкинге, м. Достоевская',
@@ -22,7 +23,16 @@ export const SITE_CONFIG = {
     postalCode: '191119',
     district: 'Центральный район',
     metro: 'м. Достоевская',
-    nearbyMetro: ['Достоевская', 'Владимирская', 'Звенигородская', 'Лиговский проспект'],
+    nearbyMetro: ['Достоевская', 'Владимирская', 'Лиговский проспект', 'Звенигородская'],
+    metroWalkingTimes: [
+      { station: 'м. Достоевская', walk: '3–4 мин пешком' },
+      { station: 'м. Владимирская', walk: '5 мин пешком' },
+      { station: 'м. Лиговский проспект', walk: '7–8 мин пешком' },
+    ],
+    geo: {
+      latitude: 59.9239,
+      longitude: 30.3514,
+    },
     formatNote:
       'приватная работа один на один в тату-коворкинге «Гуд Плейс Тату Спот», м. Достоевская',
     yandexMapsOrgId: '175728010810',

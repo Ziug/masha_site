@@ -177,13 +177,15 @@ export function AboutPage() {
             <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
               Приём ведётся по предварительной записи в формате приватной работы один на один в
               тату-коворкинге <span className="text-bone">{SITE_CONFIG.studio.spaceName}</span> по
-              адресу <span className="text-bone">{SITE_CONFIG.studio.streetAddress}</span> (
-              {SITE_CONFIG.studio.metro}). Спокойное, аккуратное пространство без суеты, где легко
-              расслабиться во время сеанса.
+              адресу <span className="text-bone">{SITE_CONFIG.studio.streetAddress}</span>. Спокойное,
+              аккуратное пространство без суеты, где легко расслабиться во время сеанса.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-              Подробные ориентиры входа я дополнительно отправляю перед сеансом после подтверждения
-              записи.
+              До студии удобно дойти пешком от трёх станций метро в центре Санкт-Петербурга:{' '}
+              <span className="text-bone">м. Достоевская</span> (3–4 мин пешком),{' '}
+              <span className="text-bone">м. Владимирская</span> (5 мин пешком) и{' '}
+              <span className="text-bone">м. Лиговский проспект</span> (7–8 мин пешком). Подробные
+              ориентиры входа я дополнительно отправляю после подтверждения записи.
             </p>
             <div className="mt-5">
               <a
@@ -300,6 +302,9 @@ export function AboutPage() {
           </Link>
           <Link to="/care/" className="editorial-link min-h-[44px] text-bone hover:text-brass">
             Подготовка и уход
+          </Link>
+          <Link to="/contacts/" className="editorial-link min-h-[44px] text-bone hover:text-brass">
+            Контакты и карта
           </Link>
           <Link to="/terms/" className="editorial-link min-h-[44px] text-bone hover:text-brass">
             Правила записи

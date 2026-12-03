@@ -2,7 +2,7 @@ import { SITE_CONFIG } from './config/siteConfig';
 import { CARE_FAQ, PRICES_FAQ, type FaqItem } from './data/faqs';
 import { STYLES_DATA } from './data/styles';
 
-export type StyleSlug = 'botanika' | 'ornament' | 'grafika' | 'gravyura';
+export type StyleSlug = 'botanika' | 'ornament' | 'grafika' | 'gravyura' | 'gotika';
 
 export type RouteId =
   | 'home'
@@ -11,6 +11,7 @@ export type RouteId =
   | 'style-ornament'
   | 'style-grafika'
   | 'style-gravyura'
+  | 'style-gotika'
   | 'prices'
   | 'care'
   | 'about'
@@ -53,13 +54,14 @@ function studioEntity(includeDescription = true) {
   return {
     '@type': 'TattooParlor',
     '@id': STUDIO_ID,
-    name: SITE_CONFIG.artistName,
+    name: SITE_CONFIG.brandName,
+    alternateName: ['Маша', 'Тату Маша', 'Машкет Тату', 'mashkettattoo'],
     url: `${SITE_ORIGIN}/`,
     image: OG_IMAGE_URL,
     ...(includeDescription
       ? {
           description:
-            'Тату-мастер Маша в Санкт-Петербурге (м. Достоевская): ботанический блэкворк, органичный орнамент, тонкая графика и гравюра. Приватная работа один на один в тату-коворкинге «Гуд Плейс Тату Спот».',
+            'Тату-мастер Маша в Санкт-Петербурге (м. Достоевская, Владимирская, Лиговский проспект): ботанический блэкворк, органичный орнамент, готическая графика и гравюра. Приватная работа один на один в тату-коворкинге «Гуд Плейс Тату Спот».',
         }
       : {}),
     priceRange: 'от 4 000 ₽',
@@ -71,6 +73,11 @@ function studioEntity(includeDescription = true) {
       addressLocality: SITE_CONFIG.city,
       addressRegion: SITE_CONFIG.city,
       addressCountry: 'RU',
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: SITE_CONFIG.studio.geo.latitude,
+      longitude: SITE_CONFIG.studio.geo.longitude,
     },
     containedInPlace: {
       '@type': 'Place',
@@ -90,6 +97,7 @@ function artistEntity() {
     '@type': 'Person',
     '@id': ARTIST_ID,
     name: SITE_CONFIG.artistName,
+    alternateName: [SITE_CONFIG.brandName, 'mashhket'],
     jobTitle: 'Тату-мастер',
     url: `${SITE_ORIGIN}/about/`,
     worksFor: { '@id': STUDIO_ID },
@@ -102,7 +110,8 @@ function websiteEntity() {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
     url: `${SITE_ORIGIN}/`,
-    name: SITE_CONFIG.artistName,
+    name: SITE_CONFIG.brandName,
+    alternateName: `Тату-мастер ${SITE_CONFIG.artistName}`,
     inLanguage: 'ru-RU',
     publisher: { '@id': STUDIO_ID },
   };
@@ -175,11 +184,11 @@ export const ROUTES: RouteMeta[] = [
     id: 'home',
     path: '/',
     h1: 'Ботаника, орнамент и тихая графика',
-    title: 'Тату в СПб — Маша | Ботаника, орнамент и графика',
+    title: 'Тату в СПб — Машкет | Ботаника, орнамент и графика',
     description:
       'Тату-мастер Маша в СПб (м. Достоевская): ботаника, шипастый орнамент, тонкая графика и гравюра от 4 000 ₽. Приватная работа один на один, запись в Telegram.',
     canonical: `${SITE_ORIGIN}/`,
-    ogTitle: 'Тату в СПб — Маша | Ботаника, орнамент и графика',
+    ogTitle: 'Тату в СПб — Машкет | Ботаника, орнамент и графика',
     ogDescription:
       'Ботанический блэкворк, органичный орнамент и тонкая графика в СПб у м. Достоевская. Приватная работа один на один, цены от 4 000 ₽.',
     changefreq: 'weekly',
@@ -210,11 +219,11 @@ export const ROUTES: RouteMeta[] = [
     id: 'works',
     path: '/works/',
     h1: 'Работы',
-    title: 'Портфолио тату в СПб — Маша | Все работы',
+    title: 'Портфолио тату в СПб — Машкет | Все работы',
     description:
       'Портфолио тату-мастера Маши в СПб (м. Достоевская): ботанический блэкворк, шипастый орнамент, тонкая графика и гравюра. Фильтры и запись.',
     canonical: `${SITE_ORIGIN}/works/`,
-    ogTitle: 'Портфолио тату в СПб — Маша',
+    ogTitle: 'Портфолио тату в СПб — Машкет',
     ogDescription:
       'Архив татуировок Маши в Санкт-Петербурге у м. Достоевская: ботаника, органичный орнамент, тонкая графика и гравюрные работы.',
     changefreq: 'weekly',
@@ -237,11 +246,11 @@ export const ROUTES: RouteMeta[] = [
     id: 'style-botanika',
     path: '/styles/botanika/',
     h1: 'Тату ботаника в СПб',
-    title: 'Тату ботаника в СПб — Маша | Ботанический блэкворк и цветы',
+    title: 'Тату ботаника в СПб — Машкет | Ботанический блэкворк и цветы',
     description:
       'Ботанические тату в СПб у м. Достоевская от мастера Маши: тёмные лилии, ветви, шипы и травы от 4 000 ₽. Индивидуальные эскизы, запись в Telegram.',
     canonical: `${SITE_ORIGIN}/styles/botanika/`,
-    ogTitle: 'Тату ботаника в СПб — Маша',
+    ogTitle: 'Тату ботаника в СПб — Машкет',
     ogDescription:
       'Ботанический блэкворк и тёмная флора по анатомии тела в Санкт-Петербурге у м. Достоевская. Примеры работ, цены от 4 000 ₽ и запись.',
     changefreq: 'monthly',
@@ -267,11 +276,11 @@ export const ROUTES: RouteMeta[] = [
     id: 'style-ornament',
     path: '/styles/ornament/',
     h1: 'Тату орнамент в СПб',
-    title: 'Тату орнамент в СПб — Маша | Шипастый орнамент и блэкворк',
+    title: 'Тату орнамент в СПб — Машкет | Шипастый орнамент и блэкворк',
     description:
       'Органичный шипастый орнамент и блэкворк в СПб у м. Достоевская от мастера Маши. Композиции по анатомии плеча, шеи, талии и рук от 4 000 ₽.',
     canonical: `${SITE_ORIGIN}/styles/ornament/`,
-    ogTitle: 'Тату орнамент в СПб — Маша',
+    ogTitle: 'Тату орнамент в СПб — Машкет',
     ogDescription:
       'Органичный шипастый орнамент и контрастный блэкворк по линиям тела в Санкт-Петербурге у м. Достоевская.',
     changefreq: 'monthly',
@@ -297,11 +306,11 @@ export const ROUTES: RouteMeta[] = [
     id: 'style-grafika',
     path: '/styles/grafika/',
     h1: 'Тату графика в СПб',
-    title: 'Тату графика в СПб — Маша | Тонкая графика и чёрные линии',
+    title: 'Тату графика в СПб — Машкет | Тонкая графика и чёрные линии',
     description:
       'Тату в стиле тонкая графика и чёрный контраст в СПб у м. Достоевская от мастера Маши. Точечная штриховка, тёмная иллюстрация и эскизы от 4 000 ₽.',
     canonical: `${SITE_ORIGIN}/styles/grafika/`,
-    ogTitle: 'Тату графика в СПб — Маша',
+    ogTitle: 'Тату графика в СПб — Машкет',
     ogDescription:
       'Тонкая графика, точечное затенение и плотный чёрный контраст в Санкт-Петербурге у м. Достоевская.',
     changefreq: 'monthly',
@@ -327,11 +336,11 @@ export const ROUTES: RouteMeta[] = [
     id: 'style-gravyura',
     path: '/styles/gravyura/',
     h1: 'Тату гравюра в СПб',
-    title: 'Тату гравюра в СПб — Маша | Гравюрная штриховка и леттеринг',
+    title: 'Тату гравюра в СПб — Машкет | Гравюрная штриховка и леттеринг',
     description:
       'Гравюрные тату в СПб у м. Достоевская от мастера Маши: винтажная штриховка, книжная иллюстрация и орнаментальный леттеринг от 4 000 ₽.',
     canonical: `${SITE_ORIGIN}/styles/gravyura/`,
-    ogTitle: 'Тату гравюра в СПб — Маша',
+    ogTitle: 'Тату гравюра в СПб — Машкет',
     ogDescription:
       'Гравюрная штриховка, винтажная иллюстрация и авторский леттеринг в Санкт-Петербурге у м. Достоевская.',
     changefreq: 'monthly',
@@ -354,14 +363,44 @@ export const ROUTES: RouteMeta[] = [
       }),
   },
   {
+    id: 'style-gotika',
+    path: '/styles/gotika/',
+    h1: 'Тату готика в СПб',
+    title: 'Тату готика в СПб — Маша | Готическая графика, шипы и гравюра',
+    description:
+      'Готические тату в СПб у м. Достоевская от мастера Маши: тёмная графика, шипастый орнамент, силуэты соборов и гравюра от 4 000 ₽. Запись в Telegram.',
+    canonical: `${SITE_ORIGIN}/styles/gotika/`,
+    ogTitle: 'Тату готика в СПб — Маша | Готическая графика, шипы и гравюра',
+    ogDescription:
+      'Тату в стиле готика и тёмная графика в Санкт-Петербурге у м. Достоевская: шипы, готический леттеринг, гравюра и ботаника от 4 000 ₽.',
+    changefreq: 'monthly',
+    priority: '0.9',
+    breadcrumbName: 'Готика',
+    parentPath: '/works/',
+    styleSlug: 'gotika',
+    buildJsonLd: () =>
+      buildSubpageGraph({
+        path: '/styles/gotika/',
+        h1: 'Тату готика в СПб',
+        description:
+          'Готические тату в Санкт-Петербурге у м. Достоевская от мастера Маши: тёмная графика, органичные шипы, готический леттеринг и винтажная гравюра.',
+        breadcrumbItems: [
+          { name: 'Главная', url: `${SITE_ORIGIN}/` },
+          { name: 'Работы', url: `${SITE_ORIGIN}/works/` },
+          { name: 'Готика', url: `${SITE_ORIGIN}/styles/gotika/` },
+        ],
+        faqItems: STYLES_DATA.gotika.faq,
+      }),
+  },
+  {
     id: 'prices',
     path: '/prices/',
     h1: 'Цены на тату в СПб',
-    title: 'Цены на тату в СПб — Маша | Прайс по размерам и условия',
+    title: 'Цены на тату в СПб — Машкет | Прайс по размерам и условия',
     description:
       'Цены на тату в СПб у мастера Маши: до 5 см 4–5 тыс. ₽, 5–10 см 6–8 тыс. ₽, 10–15 см 9–11 тыс. ₽, 15+ см индивидуально. Запись у м. Достоевская.',
     canonical: `${SITE_ORIGIN}/prices/`,
-    ogTitle: 'Цены на тату в СПб — Маша',
+    ogTitle: 'Цены на тату в СПб — Машкет',
     ogDescription:
       'Прозрачный прайс по размерам от 4 000 ₽: до 5 см, 5–10 см, 10–15 см и крупные проекты 15+ см. Условия и запись в СПб.',
     changefreq: 'monthly',
@@ -384,11 +423,11 @@ export const ROUTES: RouteMeta[] = [
     id: 'care',
     path: '/care/',
     h1: 'Подготовка и уход за тату',
-    title: 'Подготовка к сеансу и уход за тату — Маша | СПб',
+    title: 'Подготовка к сеансу и уход за тату — Машкет | СПб',
     description:
       'Как подготовиться к сеансу татуировки и правильно ухаживать за тату во время заживления: заживляющая плёнка, пелёнки, этапы и частые вопросы.',
     canonical: `${SITE_ORIGIN}/care/`,
-    ogTitle: 'Подготовка и уход за тату — Маша',
+    ogTitle: 'Подготовка и уход за тату — Машкет',
     ogDescription:
       'Понятная памятка по подготовке к сеансу и заживлению татуировки без лишней суеты.',
     changefreq: 'monthly',
@@ -411,11 +450,11 @@ export const ROUTES: RouteMeta[] = [
     id: 'about',
     path: '/about/',
     h1: 'О мастере',
-    title: 'О мастере и пространстве в СПб — Маша | Тату у м. Достоевская',
+    title: 'О мастере и пространстве в СПб — Машкет | Тату у м. Достоевская',
     description:
       'Тату-мастер Маша в СПб у м. Достоевская: подход к эскизам и анатомии, стерильность, одноразовые расходники и приватная работа один на один.',
     canonical: `${SITE_ORIGIN}/about/`,
-    ogTitle: 'О мастере — Маша, тату в СПб',
+    ogTitle: 'О мастере — Машкет (тату-мастер Маша, СПб)',
     ogDescription:
       'Подход к работе, стерильность и приватная работа один на один в тату-коворкинге «Гуд Плейс Тату Спот» у м. Достоевская.',
     changefreq: 'monthly',
@@ -439,13 +478,13 @@ export const ROUTES: RouteMeta[] = [
     id: 'contacts',
     path: '/contacts/',
     h1: 'Контакты',
-    title: 'Контакты и адрес тату-студии в СПб — Маша | м. Достоевская',
+    title: 'Тату у м. Достоевская, Владимирская и Лиговский проспект — Контакты | Маша СПб',
     description:
-      'Контакты тату-мастера Маши в Санкт-Петербурге: адрес ул. Достоевского, 40-44Б (м. Достоевская, Гуд Плейс Тату Спот), карта проезда и запись в Telegram.',
+      'Тату-мастер Маша в центре СПб: ул. Достоевского, 40-44Б (3–4 мин от м. Достоевская, 5 мин от м. Владимирская, 7–8 мин от м. Лиговский проспект). Карта и запись.',
     canonical: `${SITE_ORIGIN}/contacts/`,
-    ogTitle: 'Контакты и адрес в СПб — Маша',
+    ogTitle: 'Тату у м. Достоевская, Владимирская и Лиговский проспект — Контакты',
     ogDescription:
-      'Санкт-Петербург, ул. Достоевского, 40-44Б (м. Достоевская, тату-коворкинг «Гуд Плейс Тату Спот»). Карта проезда и связь в Telegram и Instagram.',
+      'Санкт-Петербург, ул. Достоевского, 40-44Б: 3–4 мин от м. Достоевская, 5 мин от м. Владимирская, 7–8 мин от м. Лиговский проспект. Карта проезда и связь в Telegram.',
     changefreq: 'monthly',
     priority: '0.8',
     breadcrumbName: 'Контакты',
@@ -454,7 +493,7 @@ export const ROUTES: RouteMeta[] = [
         path: '/contacts/',
         h1: 'Контакты',
         description:
-          'Контакты и адрес тату-мастера Маши в Санкт-Петербурге: 191119, ул. Достоевского, 40-44Б, м. Достоевская, тату-коворкинг «Гуд Плейс Тату Спот».',
+          'Контакты и адрес тату-мастера Маши в Санкт-Петербурге: 191119, ул. Достоевского, 40-44Б (м. Достоевская, Владимирская, Лиговский проспект), тату-коворкинг «Гуд Плейс Тату Спот».',
         pageType: 'ContactPage',
         breadcrumbItems: [
           { name: 'Главная', url: `${SITE_ORIGIN}/` },
@@ -467,7 +506,7 @@ export const ROUTES: RouteMeta[] = [
     id: 'privacy',
     path: '/privacy/',
     h1: 'Политика конфиденциальности',
-    title: 'Политика конфиденциальности — Маша | mashkettattoo.ru',
+    title: 'Политика конфиденциальности — Машкет | mashkettattoo.ru',
     description:
       'Политика обработки персональных данных и использования файлов cookie на сайте mashkettattoo.ru в соответствии с 152-ФЗ.',
     canonical: `${SITE_ORIGIN}/privacy/`,
@@ -493,11 +532,11 @@ export const ROUTES: RouteMeta[] = [
     id: 'terms',
     path: '/terms/',
     h1: 'Правила записи и сеанса',
-    title: 'Правила записи и сеанса тату — Маша | СПб',
+    title: 'Правила записи и сеанса тату — Машкет | СПб',
     description:
       'Правила записи на тату в СПб у м. Достоевская: возраст 18+, предоплата и перенос сеанса, медицинские противопоказания и авторские права.',
     canonical: `${SITE_ORIGIN}/terms/`,
-    ogTitle: 'Правила записи и сеанса — Маша',
+    ogTitle: 'Правила записи и сеанса — Машкет',
     ogDescription:
       'Возраст 18+, перенос записи, противопоказания и работа с индивидуальными эскизами.',
     changefreq: 'yearly',
@@ -534,4 +573,5 @@ export const STYLE_LINKS: Array<{ slug: StyleSlug; path: string; label: string }
   { slug: 'ornament', path: '/styles/ornament/', label: 'Орнамент' },
   { slug: 'grafika', path: '/styles/grafika/', label: 'Графика' },
   { slug: 'gravyura', path: '/styles/gravyura/', label: 'Гравюра' },
+  { slug: 'gotika', path: '/styles/gotika/', label: 'Готика' },
 ];

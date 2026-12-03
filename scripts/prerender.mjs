@@ -92,7 +92,7 @@ function build404Html(template) {
   let html = template;
   html = html.replace(
     /<title>[\s\S]*?<\/title>/i,
-    '<title>Страница не найдена — Маша</title>'
+    '<title>Страница не найдена — Машкет</title>'
   );
   html = replaceMetaByName(
     html,

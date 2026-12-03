@@ -118,9 +118,9 @@ export function WorksPage({ onBookSimilar }: WorksPageProps = {}) {
       {/* Editorial Intro */}
       <section aria-label="О портфолио" className="mb-10 max-w-3xl space-y-4 sm:mb-12">
         <p className="text-sm leading-relaxed text-bone/90 sm:text-base">
-          В этом архиве собраны выполненные татуировки в четырёх основных направлениях: тёмная
-          ботаника, шипастый органичный орнамент, тонкая чёрная графика и гравюрная иллюстрация.
-          Каждая работа строится с вниманием к естественным линиям тела, чистому негативному
+          В этом архиве собраны выполненные татуировки в пяти основных направлениях: тёмная
+          ботаника, шипастый органичный орнамент, тонкая чёрная графика, гравюрная иллюстрация и
+          готика. Каждая работа строится с вниманием к естественным линиям тела, чистому негативному
           пространству и спокойному контрасту, который сохраняет читаемость после заживления.
         </p>
         <p className="text-sm leading-relaxed text-muted sm:text-base">
@@ -264,12 +264,12 @@ export function WorksPage({ onBookSimilar }: WorksPageProps = {}) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {STYLE_LIST.map((style) => (
             <Link
               key={style.slug}
               to={style.path}
-              className="group relative flex flex-col justify-between border border-brass/25 bg-forest-card/75 p-5 transition-[border-color,background-color,transform] duration-200 hover:border-brass/65 hover:bg-forest-card active:scale-[0.99]"
+              className="group relative flex flex-col justify-between border border-brass/25 bg-forest-card/75 p-5 transition-[border-color,background-color,transform] duration-200 hover:border-brass/65 hover:bg-forest-card active:scale-[0.99] sm:last:col-span-2 lg:last:col-span-1"
             >
               <GothicCorners className="text-brass/45 transition-colors duration-200 group-hover:text-brass/85" />
               <div>

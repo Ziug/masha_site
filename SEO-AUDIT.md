@@ -389,3 +389,43 @@ On-site SEO gets you eligible; **off-page local authority + reviews** puts you i
 - [ ] Collect 30–50+ client reviews with photos and natural keywords (*тату*, *СПб*, *ботаника/графика*)
 - [ ] Add new works & healed (зажившие) photos to `src/data/works.ts` as Masha completes new tattoos
 - [ ] Run `seomator compare mashkettattoo.ru` after each deploy to prevent regressions
+
+
+---
+
+## 8. Competitor Deep-Dive & Top 3–5 Attack Plan (2026-12-03)
+
+> **Milestone achieved:** Branded queries (`тату маша`, `тату маша спб`, `тату машкет`) already reached **Top 3** within 24 hours of deploying the 11-page SSG site.
+
+### Live Competitor Technical Benchmark
+
+| Site | Ranks For | Words | Links | Images | JSON-LD Schema | Key Weakness |
+| :--- | :--- | :---: | :---: | :---: | :--- | :--- |
+| **`mashkettattoo.ru` (Us)** | Branded Top 3 | 375 (`/`) · 805 (`/styles/botanika/`) | 37–39 | 41 | `TattooParlor`, `PostalAddress`, `FAQPage`, `BreadcrumbList`, `Person` | Brand-new domain (0 backlinks, 0 external reviews, no `/styles/gotika/`, no metro landing page) |
+| **`prime-tattoo.ru`** | **`тату достоевская`** Top 3 | 465 | 75 | 34 | **None** | Weak `<h1>` ("Добро пожаловать"), zero schema — wins mainly because `<title>` explicitly lists **Достоевская, Владимирская, Звенигородская** + directory links |
+| **`syndrome.tattoo`** | **`тату лиговский`** | **7** | 0 | 0 | **None** | Pure empty CSR SPA — ranks on Maps/address (`Лиговский пр., 65`) + reviews only |
+| **`tattooroy.ru`** | `тату лиговский`, `тату спб` | 676 | 112 | 17 | **None** | Strong Maps + 24/7 positioning + backlinks |
+| **`barakatattoo.ru`** | **`тату спб`** Top 3 | 1,337 | 145 | 48 | **None** | Domain age (since 2009), hundreds of reviews, FAQ on homepage, medical license |
+| **`artofpain.ru`** | **`тату спб`**, **`тату ботаника спб`** Top 3 | 3,545 | 190 | 111 | `Organization`, `ImageObject` | Massive content hub (sketches, styles, artists, blog) + huge VK/Maps footprint |
+| **`broskiytattoo.ru`** | **`тату готика`** *(even in SPb SERPs!)* | 1,896 | 91 | 38 | `TattooParlor`, `GeoCoordinates`, `OpeningHours` | **Located in Moscow, not SPb** — proves a massive open gap for `тату готика спб`! |
+
+### Query-by-Query Path to Top 3–5
+
+1. **`тату готика спб` / `готические тату спб` / `тёмная графика спб` (Easiest #1 Open Gap!)**
+   - Almost no dedicated SPb studio page ranks here (even a Moscow studio shows up!).
+   - **Action:** Add **`/styles/gotika/`** (`<title>Тату готика в СПб — Маша | Готическая графика, шипы и гравюра</title>`, 700–900 words, FAQ, cross-links to `ornament` & `gravyura`, add to `sitemap.xml` & nav/footer).
+2. **`тату достоевская` / `тату владимирская` / `тату лиговский` / `тату центр спб` (Very Beatable!)**
+   - `prime-tattoo.ru` and `syndrome.tattoo` are technically weak.
+   - **Action:**
+     - Create a dedicated local landing page **`/studio-dostoevskaya/`** (or optimize `/about/` + `/contacts/`) targeting **«Тату у м. Достоевская, Владимирская и Лиговский проспект»** with walking times (*3 мин от м. Достоевская, 5 мин от м. Владимирская, 8 мин от м. Лиговский проспект*), address (`ул. Достоевского, 40-44Б`), exact `GeoCoordinates` (`latitude`, `longitude`) in `TattooParlor` JSON-LD, embedded map link, and local FAQ.
+     - Mention `м. Достоевская / Владимирская / Лиговский проспект` naturally in the homepage footer/location ledger too.
+3. **`тату ботаника спб` / `тату цветы спб` / `тату шипы спб` (Already Well-Positioned!)**
+   - `/styles/botanika/` already has **805 words** + full `FAQPage` + `TattooParlor` schema—stronger technically than Garden Tattoo (VK-only) and Mayak.
+   - **Action:** Build **5–10 external links** pointing specifically to `/styles/botanika/` (Pinterest pins, VK album posts, iNKPPL, Telegram) + add more botanical/healed photos as Masha completes them.
+4. **`тату спб` (High-Competition Head Term — 6–12 Month Play)**
+   - Top 5 sites (`artofpain.ru`, `barakatattoo.ru`, `tattooroy.ru`) win via **homepage depth (1,300–3,500 words)**, **Maps 3-Pack reviews (100+)**, **10+ years domain age**, and **hundreds of local backlinks**.
+   - **Action:**
+     - Add a concise **FAQ + Pricing summary + Metro/Location block** on `/` (bringing `/` from 375 → ~700–900 words without cluttering the hero).
+     - Build **30–50+ reviews** on Google Maps & Yandex Maps mentioning *«тату СПб»*, *«Достоевская»*, *«ботаника»*, *«готика»*.
+     - Add **20+ local citations/backlinks** (VK, iNKPPL, 2GIS, Zoon, Profi.ru, Yell, Яндекс Услуги, Avito, Pinterest).
+     - Expand with **high-intent placement/topic pages** later: `тату на бедре спб`, `тату на предплечье спб`, `тату для девушек спб`, `тату минимализм спб`.

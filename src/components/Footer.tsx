@@ -30,13 +30,14 @@ export function Footer() {
             </p>
             <Link
               to="/"
-              aria-label={SITE_CONFIG.artistName}
+              aria-label={`${SITE_CONFIG.brandName} — тату-мастер ${SITE_CONFIG.artistName}`}
               className="group inline-flex min-h-[44px] items-center gap-4"
             >
               <WaxSealStamp size="lg" className="shrink-0 transition-transform duration-200 group-active:scale-[0.96]" />
               <div>
                 <span className="font-display block text-2xl leading-none text-bone">
-                  {SITE_CONFIG.artistName}
+                  {SITE_CONFIG.brandMarkText}
+                  <span className="sr-only"> — тату-мастер {SITE_CONFIG.artistName}</span>
                 </span>
                 <span className="mt-1.5 block text-xs text-muted">
                   {SITE_CONFIG.city}, {SITE_CONFIG.studio.metro}
@@ -46,6 +47,9 @@ export function Footer() {
 
             <p className="mt-4 text-xs leading-relaxed text-muted">
               {SITE_CONFIG.studio.streetAddress}, приватная работа один на один
+              <span className="mt-1 block text-muted/85">
+                м. Достоевская, Владимирская, Лиговский проспект
+              </span>
             </p>
 
             <a

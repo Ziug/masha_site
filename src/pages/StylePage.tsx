@@ -108,15 +108,20 @@ export function StylePage({ slug, onBookSimilar }: StylePageProps) {
   const navigate = useNavigate();
   const otherStyles = useMemo(() => getOtherStyles(slug), [slug]);
 
-  const primaryWorks = useMemo(
-    () => WORKS.filter((work) => work.category === style.category),
-    [style.category]
-  );
+  const primaryWorks = useMemo(() => {
+    if (style.workIds && style.workIds.length > 0) {
+      return style.workIds
+        .map((id) => WORKS.find((work) => work.id === id))
+        .filter((work): work is TattooWork => Boolean(work));
+    }
+    return WORKS.filter((work) => work.category === style.category);
+  }, [style.category, style.workIds]);
 
   const relatedWorks = useMemo(() => {
     if (primaryWorks.length > 2) return [];
-    return WORKS.filter((work) => work.category !== style.category).slice(0, 3);
-  }, [primaryWorks.length, style.category]);
+    const primaryIds = new Set(primaryWorks.map((work) => work.id));
+    return WORKS.filter((work) => !primaryIds.has(work.id)).slice(0, 3);
+  }, [primaryWorks]);
 
   const lightboxWorks = useMemo(
     () => [...primaryWorks, ...relatedWorks],
@@ -524,7 +529,7 @@ export function StylePage({ slug, onBookSimilar }: StylePageProps) {
         </dl>
       </section>
 
-      {/* Cross-links to the other 3 styles */}
+      {/* Cross-links to the other styles */}
       <section aria-labelledby="other-styles-heading" className="mt-14 sm:mt-20">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <h2
@@ -543,7 +548,11 @@ export function StylePage({ slug, onBookSimilar }: StylePageProps) {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+        <div
+          className={`grid grid-cols-1 gap-5 ${
+            otherStyles.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'
+          }`}
+        >
           {otherStyles.map((other) => (
             <Link
               key={other.slug}

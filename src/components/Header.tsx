@@ -92,7 +92,7 @@ export function Header({ fishDocked = true }: HeaderProps) {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-8">
           <Link
             to="/"
-            aria-label={SITE_CONFIG.artistName}
+            aria-label={`${SITE_CONFIG.brandName} — тату-мастер ${SITE_CONFIG.artistName}`}
             className="stamp-mark inline-flex min-h-[44px] shrink-0 items-center gap-2.5 sm:gap-3"
           >
             <span
@@ -122,6 +122,7 @@ export function Header({ fishDocked = true }: HeaderProps) {
               }
             >
               {SITE_CONFIG.brandMarkText}
+              <span className="sr-only"> — тату-мастер {SITE_CONFIG.artistName}</span>
             </span>
           </Link>
 
@@ -204,7 +205,7 @@ export function Header({ fishDocked = true }: HeaderProps) {
                 <Link
                   to="/"
                   onClick={() => setMenuOpen(false)}
-                  aria-label={SITE_CONFIG.artistName}
+                  aria-label={`${SITE_CONFIG.brandName} — тату-мастер ${SITE_CONFIG.artistName}`}
                   className="stamp-mark inline-flex min-h-[44px] items-center gap-2.5"
                 >
                   <img
@@ -216,6 +217,7 @@ export function Header({ fishDocked = true }: HeaderProps) {
                   />
                   <span className="font-display text-lg tracking-[0.04em] text-bone">
                     {SITE_CONFIG.brandMarkText}
+                    <span className="sr-only"> — тату-мастер {SITE_CONFIG.artistName}</span>
                   </span>
                 </Link>
 
