@@ -159,8 +159,8 @@ export function Footer() {
           </div>
         </div>
 
-        {/* One Quiet Bottom Colophon Line: Legal + Open-Archive Engraving Credit */}
-        <div className="mt-8 flex flex-col gap-2 border-t border-brass/16 pt-4 text-xs text-muted lg:mt-12 lg:flex-row lg:items-center lg:justify-between lg:pt-5">
+        {/* Quiet Bottom Legal Line */}
+        <div className="mt-8 border-t border-brass/16 pt-4 text-xs text-muted lg:mt-12 lg:pt-5">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-0">
             <Link
               to="/terms/"
@@ -175,9 +175,6 @@ export function Footer() {
               Конфиденциальность
             </Link>
           </div>
-          <p className="leading-relaxed text-sage/85">
-            Гравюры и кружево из открытых архивов Wikimedia и The Met
-          </p>
         </div>
       </div>
     </footer>
