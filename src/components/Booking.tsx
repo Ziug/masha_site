@@ -223,7 +223,8 @@ export function Booking({ reference = null, onClearReference }: BookingProps) {
                       Студия
                     </dt>
                     <dd className="mt-0.5 text-sm text-bone/92">
-                      {SITE_CONFIG.studio.metro}, {SITE_CONFIG.studio.streetAddress}
+                      <span className="whitespace-nowrap">{SITE_CONFIG.studio.metro},</span>{' '}
+                      <span className="whitespace-nowrap">{SITE_CONFIG.studio.streetAddress}</span>
                     </dd>
                   </div>
                   <a

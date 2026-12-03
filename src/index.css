@@ -23,6 +23,16 @@
     color: var(--text-bone);
   }
 
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
   /* Themed WebKit scrollbars matching nocturnal pine & oxidized brass */
   ::-webkit-scrollbar {
     width: 8px;
