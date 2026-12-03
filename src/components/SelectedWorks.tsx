@@ -427,16 +427,7 @@ export function SelectedWorks({ onBookSimilar }: SelectedWorksProps = {}) {
       {/* Top Repeating Victorian Lace Crown */}
       <LaceTrim className="relative z-10" />
 
-      {/* Quiet botanical engravings framing wide viewport margins */}
-      <BotanicalDrift
-        src={REDESIGN_ASSETS.fernBradburyCutout.src}
-        width={REDESIGN_ASSETS.fernBradburyCutout.width}
-        height={REDESIGN_ASSETS.fernBradburyCutout.height}
-        origin="top left"
-        variant="alt"
-        parallax={22}
-        className="absolute top-36 -left-16 z-[1] hidden w-48 opacity-25 xl:block xl:w-56"
-      />
+      {/* Quiet botanical engraving framing right margin */}
       <BotanicalDrift
         src={REDESIGN_ASSETS.trailingVineArch.src}
         width={REDESIGN_ASSETS.trailingVineArch.width}
@@ -444,7 +435,7 @@ export function SelectedWorks({ onBookSimilar }: SelectedWorksProps = {}) {
         origin="bottom right"
         variant="slow"
         parallax={20}
-        className="absolute -right-12 bottom-20 z-[1] hidden w-48 opacity-35 xl:block xl:w-52"
+        className="absolute -right-10 bottom-12 z-[1] w-36 opacity-25 sm:w-44 sm:opacity-30 xl:-right-12 xl:bottom-20 xl:w-52 xl:opacity-35"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 pt-14 pb-20 sm:px-8 sm:pt-20 sm:pb-28">

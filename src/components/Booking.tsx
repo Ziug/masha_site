@@ -183,7 +183,7 @@ export function Booking({ reference = null, onClearReference }: BookingProps) {
     >
       <div aria-hidden="true" className="candlelight-glow pointer-events-none absolute inset-0" />
 
-      {/* Feathered Museum Botanical Cutouts (desktop margin choreography) */}
+      {/* Feathered Museum Botanical Cutouts */}
       <BotanicalDrift
         src={REDESIGN_ASSETS.roseRedouteCutout.src}
         width={REDESIGN_ASSETS.roseRedouteCutout.width}
@@ -191,7 +191,7 @@ export function Booking({ reference = null, onClearReference }: BookingProps) {
         origin="bottom left"
         variant="slow"
         parallax={22}
-        className="flora-feather-bl absolute -bottom-14 -left-16 z-0 hidden w-64 opacity-30 lg:block"
+        className="flora-feather-bl absolute -bottom-10 -left-12 z-0 w-40 opacity-24 sm:w-52 sm:opacity-28 lg:-bottom-14 lg:-left-16 lg:w-64 lg:opacity-30"
       />
       <BotanicalDrift
         src={REDESIGN_ASSETS.trailingVineArch.src}
@@ -200,7 +200,7 @@ export function Booking({ reference = null, onClearReference }: BookingProps) {
         origin="top right"
         variant="alt"
         parallax={20}
-        className="flora-feather-tr absolute top-16 -right-12 z-0 hidden w-56 opacity-38 lg:block"
+        className="flora-feather-tr absolute top-6 -right-10 z-0 w-36 opacity-28 sm:top-12 sm:w-48 sm:opacity-34 lg:top-16 lg:-right-12 lg:w-56 lg:opacity-38"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-8">

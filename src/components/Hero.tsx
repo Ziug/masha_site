@@ -120,8 +120,9 @@ export function Hero() {
               className="pointer-events-none absolute -top-14 -left-16 -z-10 hidden w-56 opacity-[0.14] select-none xl:block"
             />
 
-            <h1 className="font-display max-w-[14ch] text-[2.25rem] leading-[1.02] font-normal tracking-[-0.025em] text-bone sm:text-5xl lg:max-w-[13ch] lg:text-[clamp(3.15rem,5.2vw,4.9rem)]">
-              {COPY.hero.headline}
+            <h1 className="font-display max-w-[19ch] text-[2.1rem] leading-[1.04] font-normal tracking-[-0.025em] text-bone sm:text-5xl lg:text-[clamp(2.85rem,4.4vw,4.35rem)]">
+              Авторские тату{' '}
+              <span className="whitespace-nowrap">в&nbsp;Санкт-Петербурге</span>
             </h1>
 
             <p className="mt-3.5 max-w-[42ch] text-sm leading-relaxed text-muted sm:text-base lg:mt-4">

@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import moodRoses from '../assets/mood/mood-roses.webp';
+import { REDESIGN_ASSETS } from '../assets/redesign/manifest';
 import { COPY, SITE_CONFIG } from '../config/siteConfig';
 import type { BookingReference } from '../data/works';
 import { Link } from '../router';
 import { trackGoal } from '../utils/analytics';
+import { BotanicalDrift } from './BotanicalDrift';
 import { PointedArchOverlay } from './EngravedOrnaments';
 import { WarmLeadShelf } from './WarmLeadShelf';
 
@@ -26,6 +28,28 @@ export function MoodInterlude({ onBookFlash }: MoodInterludeProps = {}) {
       aria-label="Атмосфера и детали"
       className="relative overflow-hidden bg-forest-deep"
     >
+      <div aria-hidden="true" className="candlelight-glow pointer-events-none absolute inset-0" />
+
+      {/* Quiet botanical margins visible across mobile and desktop */}
+      <BotanicalDrift
+        src={REDESIGN_ASSETS.heartleafVine.src}
+        width={REDESIGN_ASSETS.heartleafVine.width}
+        height={REDESIGN_ASSETS.heartleafVine.height}
+        origin="top left"
+        variant="alt"
+        parallax={18}
+        className="absolute -top-6 -left-10 z-0 w-32 opacity-22 sm:w-44 sm:opacity-26 lg:-left-12 lg:w-52 lg:opacity-30"
+      />
+      <BotanicalDrift
+        src={REDESIGN_ASSETS.whiteLiliesCutout.src}
+        width={REDESIGN_ASSETS.whiteLiliesCutout.width}
+        height={REDESIGN_ASSETS.whiteLiliesCutout.height}
+        origin="bottom right"
+        variant="slow"
+        parallax={20}
+        className="absolute -right-10 -bottom-8 z-0 w-32 opacity-22 sm:w-40 sm:opacity-26 lg:-right-12 lg:w-48 lg:opacity-30"
+      />
+
       {/* Shared SVG lancet arch clip for the Dried Roses Relic */}
       <svg aria-hidden="true" className="pointer-events-none absolute h-0 w-0" focusable="false">
         <defs>

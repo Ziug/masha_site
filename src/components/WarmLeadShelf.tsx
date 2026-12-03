@@ -53,7 +53,7 @@ export function WarmLeadShelf({ onBookFlash }: WarmLeadShelfProps) {
     <div className="relative mt-8 overflow-hidden border border-brass/28 bg-bark-espresso/85 p-5 sm:mt-10 sm:p-7">
       <GothicCorners className="text-brass/60" />
 
-      {/* Quiet botanical specimen plate watermark in right corner on wider screens */}
+      {/* Quiet botanical specimen plate watermark in right corner */}
       <img
         src={REDESIGN_ASSETS.roseRedouteCutout.src}
         alt=""
@@ -62,7 +62,7 @@ export function WarmLeadShelf({ onBookFlash }: WarmLeadShelfProps) {
         height={REDESIGN_ASSETS.roseRedouteCutout.height}
         loading="lazy"
         decoding="async"
-        className="pointer-events-none absolute -top-10 -right-8 hidden w-44 opacity-[0.08] select-none lg:block"
+        className="pointer-events-none absolute -top-8 -right-8 w-36 opacity-[0.14] select-none sm:-top-10 sm:-right-8 sm:w-44 sm:opacity-[0.12]"
       />
 
       <div className="relative z-10 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
