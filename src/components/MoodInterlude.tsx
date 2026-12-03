@@ -69,47 +69,45 @@ export function MoodInterlude({ onBookFlash }: MoodInterludeProps = {}) {
               {COPY.interlude.line}
             </p>
 
-            <div className="mt-5 border-t border-brass/20 pt-3.5 sm:mt-6 sm:pt-4">
-              <button
-                type="button"
-                aria-expanded={careOpen}
-                aria-controls="care-notes"
-                onClick={() => setCareOpen((o) => !o)}
-                className="inline-flex min-h-[44px] items-center gap-2.5 text-sm tracking-[0.04em] text-muted transition-colors duration-150 hover:text-bone active:scale-[0.98]"
-              >
-                <span>{COPY.interlude.careToggle}</span>
-                <ChevronDown
-                  className={`h-4 w-4 text-brass transition-transform duration-200 ${
-                    careOpen ? 'rotate-180' : ''
-                  }`}
-                  strokeWidth={1.6}
-                />
-              </button>
+            <button
+              type="button"
+              aria-expanded={careOpen}
+              aria-controls="care-notes"
+              onClick={() => setCareOpen((o) => !o)}
+              className="mt-4 inline-flex min-h-[44px] items-center gap-2.5 text-sm tracking-[0.04em] text-muted transition-colors duration-150 hover:text-bone active:scale-[0.98] sm:mt-5"
+            >
+              <span>{COPY.interlude.careToggle}</span>
+              <ChevronDown
+                className={`h-4 w-4 text-brass transition-transform duration-200 ${
+                  careOpen ? 'rotate-180' : ''
+                }`}
+                strokeWidth={1.6}
+              />
+            </button>
 
-              <AnimatePresence initial={false}>
-                {careOpen && (
-                  <m.div
-                    id="care-notes"
-                    initial={prefersReduced ? { opacity: 1 } : { height: 0, opacity: 0 }}
-                    animate={prefersReduced ? { opacity: 1 } : { height: 'auto', opacity: 1 }}
-                    exit={prefersReduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                    transition={{ duration: prefersReduced ? 0.05 : 0.24, ease: EASE_OUT }}
-                    className="overflow-hidden"
-                  >
-                    <dl className="mt-3.5 space-y-3.5 border-l border-brass/30 pl-4">
-                      {COPY.interlude.careItems.map((item) => (
-                        <div key={item.title}>
-                          <dt className="text-xs font-medium tracking-[0.06em] text-bone uppercase">
-                            {item.title}
-                          </dt>
-                          <dd className="mt-1 text-sm leading-relaxed text-muted">{item.body}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </m.div>
-                )}
-              </AnimatePresence>
-            </div>
+            <AnimatePresence initial={false}>
+              {careOpen && (
+                <m.div
+                  id="care-notes"
+                  initial={prefersReduced ? { opacity: 1 } : { height: 0, opacity: 0 }}
+                  animate={prefersReduced ? { opacity: 1 } : { height: 'auto', opacity: 1 }}
+                  exit={prefersReduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                  transition={{ duration: prefersReduced ? 0.05 : 0.24, ease: EASE_OUT }}
+                  className="overflow-hidden"
+                >
+                  <dl className="mt-3.5 space-y-3.5 border-l border-brass/30 pl-4">
+                    {COPY.interlude.careItems.map((item) => (
+                      <div key={item.title}>
+                        <dt className="text-xs font-medium tracking-[0.06em] text-bone uppercase">
+                          {item.title}
+                        </dt>
+                        <dd className="mt-1 text-sm leading-relaxed text-muted">{item.body}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </m.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
 
