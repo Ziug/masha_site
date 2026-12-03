@@ -19,8 +19,15 @@ const NAV_LINKS = [
   { to: '/contacts/', label: 'Контакты' },
 ] as const;
 
-export function Header() {
+export interface HeaderProps {
+  /** On the homepage, the fish starts in the Hero arch and swims into the navbar on scroll */
+  fishDocked?: boolean;
+}
+
+export function Header({ fishDocked = true }: HeaderProps) {
   const pathname = usePathname();
+  const isHome = pathname === '/';
+  const showNavFish = !isHome || fishDocked;
   const prefersReduced = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -88,15 +95,32 @@ export function Header() {
             aria-label={SITE_CONFIG.artistName}
             className="stamp-mark inline-flex min-h-[44px] shrink-0 items-center gap-2.5 sm:gap-3"
           >
-            <img
-              src={fishBone}
-              alt=""
-              className="h-7 w-auto object-contain select-none"
-              width={58}
-              height={28}
-              fetchPriority="high"
-            />
-            <span className="font-display text-lg tracking-[0.04em] text-bone">
+            <span
+              id="nav-fish-slot"
+              className="inline-flex h-7 w-[58px] shrink-0 items-center justify-center"
+            >
+              <img
+                src={fishBone}
+                alt=""
+                className={`h-7 w-[58px] object-contain select-none ${
+                  prefersReduced ? 'transition-opacity duration-200' : ''
+                } ${showNavFish ? 'opacity-100' : 'opacity-0'}`}
+                width={58}
+                height={28}
+                fetchPriority="high"
+              />
+            </span>
+            <span
+              className="font-display text-lg tracking-[0.04em] text-bone will-change-transform"
+              style={
+                isHome
+                  ? {
+                      transform:
+                        'translate3d(calc((1 - var(--nav-fish-reveal, 0)) * -68px), 0, 0)',
+                    }
+                  : undefined
+              }
+            >
               {SITE_CONFIG.brandMarkText}
             </span>
           </Link>

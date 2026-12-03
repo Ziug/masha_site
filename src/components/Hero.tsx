@@ -1,17 +1,16 @@
 import { m, useReducedMotion } from 'motion/react';
+import fishBone from '../assets/logo-fish-bone.webp';
 import { REDESIGN_ASSETS } from '../assets/redesign/manifest';
 import { COPY } from '../config/siteConfig';
-import { WORKS } from '../data/works';
 import { Link } from '../router';
 import { trackGoal } from '../utils/analytics';
-import { PointedArchOverlay, WaxSealStamp } from './EngravedOrnaments';
+import { PointedArchOverlay } from './EngravedOrnaments';
 import { HerbariumStage } from './three/HerbariumStage';
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 export function Hero() {
   const prefersReduced = useReducedMotion() ?? false;
-  const signatureWork = WORKS[0];
 
   return (
     <section
@@ -36,7 +35,7 @@ export function Hero() {
         </defs>
       </svg>
 
-      {/* Main Stage: Monumental Asymmetric Typography + Pointed-Arch Tattoo Relic */}
+      {/* Main Stage: Monumental Asymmetric Typography + Pointed-Arch Living Fish Sanctuary */}
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 items-center px-5 py-4 sm:px-8 sm:py-8 lg:py-10">
         <m.div
           initial={prefersReduced ? false : { opacity: 0, y: 10 }}
@@ -44,57 +43,68 @@ export function Hero() {
           transition={{ duration: prefersReduced ? 0.05 : 0.48, ease: EASE_OUT }}
           className="grid w-full grid-cols-1 items-center gap-5 sm:gap-8 lg:grid-cols-12 lg:gap-10"
         >
-          {/* Pointed-Arch Signature Tattoo Relic (Top on mobile, Right-Center on desktop) */}
+          {/* Pointed-Arch Nocturnal Fish Sanctuary (Top on mobile, Right-Center on desktop) */}
           <div className="relative order-1 mx-auto w-[198px] sm:w-[252px] lg:order-2 lg:col-span-5 lg:ml-auto lg:w-full lg:max-w-[366px]">
             <a
               href="#works"
-              aria-label={`Смотреть работы в архиве: ${signatureWork.title}`}
+              aria-label="Перейти к избранным работам"
               className="group relative block aspect-[3/4] w-full bg-forest-deep/85 shadow-[0_28px_84px_rgba(0,0,0,0.68)] transition-transform duration-200 active:scale-[0.985]"
             >
-              {/* True-color unfiltered tattoo photograph clipped cleanly inside lancet ogive */}
+              {/* Deep candlelit sanctuary interior clipped cleanly inside the pointed lancet ogive */}
               <div
-                className="absolute inset-0 overflow-hidden bg-forest-deep"
+                className="absolute inset-0 flex items-center justify-center overflow-hidden bg-[#0B120E]"
                 style={{ clipPath: 'url(#hero-lancet-arch-clip)' }}
               >
-                <img
-                  src={signatureWork.card ?? signatureWork.image}
-                  alt={signatureWork.alt}
-                  width={signatureWork.width ?? 760}
-                  height={signatureWork.height ?? 1013}
-                  loading="eager"
-                  fetchPriority="high"
+                {/* Candlelit pine & brass-burgundy sanctuary depth */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
                   style={{
-                    objectPosition: signatureWork.objectPosition ?? '54% 52%',
-                    transform: signatureWork.cropScale
-                      ? `scale(${signatureWork.cropScale})`
-                      : undefined,
+                    background:
+                      'radial-gradient(ellipse 72% 58% at 50% 48%, rgba(197,163,106,0.16) 0%, rgba(125,47,59,0.11) 36%, rgba(13,20,16,0.92) 78%, rgba(8,13,10,0.98) 100%)',
                   }}
-                  className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.04]"
                 />
+
+                {/* Faint botanical guilloché wreath resting behind the fish */}
+                <img
+                  src={REDESIGN_ASSETS.colophonBotanicalSealSvg.src}
+                  alt=""
+                  aria-hidden="true"
+                  width={REDESIGN_ASSETS.colophonBotanicalSealSvg.width}
+                  height={REDESIGN_ASSETS.colophonBotanicalSealSvg.height}
+                  className="pointer-events-none absolute w-[68%] opacity-[0.22] select-none transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.04]"
+                />
+
+                {/* Subtle vertical shimmer line catching candlelight */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-[14%] left-1/2 w-px -translate-x-1/2 opacity-20"
+                  style={{
+                    background:
+                      'linear-gradient(180deg, transparent 0%, rgba(197,163,106,0.65) 50%, transparent 100%)',
+                  }}
+                />
+
+                {/* Anchor target for the living SwimmingFish (visible immediately on SSR / reduced motion; handed off atomically to SwimmingFish on mount) */}
+                <div
+                  id="hero-fish-anchor"
+                  className="relative z-10 flex w-[64%] items-center justify-center"
+                >
+                  <img
+                    src={fishBone}
+                    alt="Линогравюрный знак рыбы мастера Маши"
+                    width={58}
+                    height={28}
+                    loading="eager"
+                    fetchPriority="high"
+                    className="block h-auto w-full object-contain drop-shadow-[0_10px_28px_rgba(0,0,0,0.68)] select-none"
+                  />
+                </div>
               </div>
 
               {/* Gothic Lancet Arch & Botanical Filigree Crown */}
               <PointedArchOverlay className="pointer-events-none absolute inset-0 z-10 h-full w-full" />
             </a>
-
-            {/* Tactile Linocut Fish Wax Seal anchored at lower-right corner */}
-            <div className="pointer-events-none absolute -right-3 -bottom-3 z-20 sm:-right-4 sm:-bottom-4 lg:-right-5 lg:-bottom-5">
-              <span className="inline-flex lg:hidden">
-                <WaxSealStamp size="sm" />
-              </span>
-              <span className="hidden lg:inline-flex">
-                <WaxSealStamp size="md" />
-              </span>
-            </div>
-
-            {/* Quiet Desktop Archival Plate Index under the Relic */}
-            <div className="mt-3 hidden items-baseline justify-between gap-3 px-1 lg:flex">
-              <div className="flex items-baseline gap-2.5">
-                <span className="font-display text-sm text-brass/90 tabular-nums">01</span>
-                <span className="font-display text-lg text-bone/90">{signatureWork.title}</span>
-              </div>
-              <span className="text-xs text-muted">{signatureWork.placement}</span>
-            </div>
           </div>
 
           {/* Monumental Asymmetric Cyrillic Display Heading (Below relic on mobile, Left on desktop) */}

@@ -7,6 +7,7 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { MoodInterlude } from './components/MoodInterlude';
 import { SelectedWorks } from './components/SelectedWorks';
+import { SwimmingFish } from './components/SwimmingFish';
 import type { BookingReference, TattooWork } from './data/works';
 import { AboutPage } from './pages/AboutPage';
 import { CarePage } from './pages/CarePage';
@@ -50,7 +51,9 @@ export function AppRoutes() {
   const pathname = usePathname();
   const navigate = useNavigate();
   const route = getRouteByPath(pathname);
+  const isHome = !route || route.id === 'home';
   const [bookingRef, setBookingRef] = useState<BookingReference | null>(null);
+  const [fishDocked, setFishDocked] = useState(false);
 
   const handleClearReference = useCallback(() => {
     setBookingRef(null);
@@ -145,7 +148,8 @@ export function AppRoutes() {
           >
             Перейти к содержанию
           </a>
-          <Header />
+          <Header fishDocked={isHome ? fishDocked : true} />
+          {isHome && <SwimmingFish onDockedChange={setFishDocked} />}
           <main id="main-content">{page}</main>
           <Footer />
           <CookieBanner />
