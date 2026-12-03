@@ -19,10 +19,16 @@ export const SITE_CONFIG = {
   studio: {
     spaceName: 'Гуд Плейс Тату Спот',
     streetAddress: 'ул. Достоевского, 40-44Б',
+    postalCode: '191119',
+    district: 'Центральный район',
     metro: 'м. Достоевская',
+    nearbyMetro: ['Достоевская', 'Владимирская', 'Звенигородская', 'Лиговский проспект'],
     formatNote:
       'приватная работа один на один в тату-коворкинге «Гуд Плейс Тату Спот», м. Достоевская',
+    yandexMapsOrgId: '175728010810',
     yandexMapsUrl: 'https://yandex.ru/maps/org/gud_pleys_tatu_spot/175728010810',
+    yandexMapsWidgetUrl:
+      'https://yandex.ru/map-widget/v1/?z=16&ol=biz&oid=175728010810&lang=ru_RU',
     yandexReviewsLabel: 'Отзывы на Яндекс Картах',
   },
   pricing: {

@@ -16,6 +16,7 @@ const NAV_LINKS = [
   { to: '/prices/', label: 'Цены' },
   { to: '/care/', label: 'Уход' },
   { to: '/about/', label: 'О мастере' },
+  { to: '/contacts/', label: 'Контакты' },
 ] as const;
 
 export function Header() {

@@ -14,6 +14,7 @@ export type RouteId =
   | 'prices'
   | 'care'
   | 'about'
+  | 'contacts'
   | 'privacy'
   | 'terms';
 
@@ -65,6 +66,7 @@ function studioEntity(includeDescription = true) {
     hasMap: SITE_CONFIG.studio.yandexMapsUrl,
     address: {
       '@type': 'PostalAddress',
+      postalCode: SITE_CONFIG.studio.postalCode,
       streetAddress: SITE_CONFIG.studio.streetAddress,
       addressLocality: SITE_CONFIG.city,
       addressRegion: SITE_CONFIG.city,
@@ -140,7 +142,7 @@ function buildSubpageGraph(opts: {
   h1: string;
   description: string;
   breadcrumbItems: Array<{ name: string; url: string }>;
-  pageType?: 'WebPage' | 'CollectionPage' | 'AboutPage' | 'FAQPage';
+  pageType?: 'WebPage' | 'CollectionPage' | 'AboutPage' | 'ContactPage' | 'FAQPage';
   faqItems?: readonly FaqItem[];
   extraNodes?: Array<Record<string, unknown>>;
 }): Record<string, unknown> {
@@ -429,6 +431,34 @@ export const ROUTES: RouteMeta[] = [
         breadcrumbItems: [
           { name: 'Главная', url: `${SITE_ORIGIN}/` },
           { name: 'О мастере', url: `${SITE_ORIGIN}/about/` },
+        ],
+        extraNodes: [artistEntity()],
+      }),
+  },
+  {
+    id: 'contacts',
+    path: '/contacts/',
+    h1: 'Контакты',
+    title: 'Контакты и адрес тату-студии в СПб — Маша | м. Достоевская',
+    description:
+      'Контакты тату-мастера Маши в Санкт-Петербурге: адрес ул. Достоевского, 40-44Б (м. Достоевская, Гуд Плейс Тату Спот), карта проезда и запись в Telegram.',
+    canonical: `${SITE_ORIGIN}/contacts/`,
+    ogTitle: 'Контакты и адрес в СПб — Маша',
+    ogDescription:
+      'Санкт-Петербург, ул. Достоевского, 40-44Б (м. Достоевская, тату-коворкинг «Гуд Плейс Тату Спот»). Карта проезда и связь в Telegram и Instagram.',
+    changefreq: 'monthly',
+    priority: '0.8',
+    breadcrumbName: 'Контакты',
+    buildJsonLd: () =>
+      buildSubpageGraph({
+        path: '/contacts/',
+        h1: 'Контакты',
+        description:
+          'Контакты и адрес тату-мастера Маши в Санкт-Петербурге: 191119, ул. Достоевского, 40-44Б, м. Достоевская, тату-коворкинг «Гуд Плейс Тату Спот».',
+        pageType: 'ContactPage',
+        breadcrumbItems: [
+          { name: 'Главная', url: `${SITE_ORIGIN}/` },
+          { name: 'Контакты', url: `${SITE_ORIGIN}/contacts/` },
         ],
         extraNodes: [artistEntity()],
       }),

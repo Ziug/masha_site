@@ -10,6 +10,7 @@ import { SelectedWorks } from './components/SelectedWorks';
 import type { BookingReference, TattooWork } from './data/works';
 import { AboutPage } from './pages/AboutPage';
 import { CarePage } from './pages/CarePage';
+import { ContactsPage } from './pages/ContactsPage';
 import { PricesPage } from './pages/PricesPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { StylePage } from './pages/StylePage';
@@ -108,6 +109,9 @@ export function AppRoutes() {
       break;
     case 'about':
       page = <AboutPage />;
+      break;
+    case 'contacts':
+      page = <ContactsPage />;
       break;
     case 'privacy':
       page = <PrivacyPage />;
