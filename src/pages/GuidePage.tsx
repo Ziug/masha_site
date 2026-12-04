@@ -172,9 +172,9 @@ export function GuidePage({ slug }: GuidePageProps) {
                         {row.map((cell, cIdx) => (
                           <td
                             key={cIdx}
-                            className={`px-4 py-3 leading-relaxed ${
+                            className={`px-4 py-3 align-top leading-relaxed ${
                               cIdx === 0
-                                ? 'font-medium text-bone'
+                                ? 'whitespace-nowrap font-medium text-bone tabular-nums'
                                 : cIdx === 1
                                   ? 'text-brass tabular-nums'
                                   : 'text-muted'
