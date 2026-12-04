@@ -201,6 +201,15 @@ export function CarePage() {
         </div>
 
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-muted">
+          <Link
+            to="/guides/zazhivlenie-tatu-po-dnyam/"
+            className="editorial-link min-h-[44px] text-brass hover:text-bone"
+          >
+            Заживление тату по дням
+          </Link>
+          <Link to="/guides/" className="editorial-link min-h-[44px] text-bone hover:text-brass">
+            Все статьи гида
+          </Link>
           <Link to="/prices/" className="editorial-link min-h-[44px] text-bone hover:text-brass">
             Цены на тату в СПб
           </Link>

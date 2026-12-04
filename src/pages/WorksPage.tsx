@@ -3,6 +3,7 @@ import { ArrowUpRight, Maximize2 } from 'lucide-react';
 import { GothicCorners, LaceTrim } from '../components/EngravedOrnaments';
 import { PageShell } from '../components/PageShell';
 import { COPY, SITE_CONFIG } from '../config/siteConfig';
+import { PLACEMENT_LIST } from '../data/placements';
 import { STYLE_LIST } from '../data/styles';
 import { WORKS, type TattooWork, type WorkCategory } from '../data/works';
 import { Link, useNavigate } from '../router';
@@ -118,10 +119,11 @@ export function WorksPage({ onBookSimilar }: WorksPageProps = {}) {
       {/* Editorial Intro */}
       <section aria-label="О портфолио" className="mb-10 max-w-3xl space-y-4 sm:mb-12">
         <p className="text-sm leading-relaxed text-bone/90 sm:text-base">
-          В этом архиве собраны выполненные татуировки в пяти основных направлениях: тёмная
-          ботаника, шипастый органичный орнамент, тонкая чёрная графика, гравюрная иллюстрация и
-          готика. Каждая работа строится с вниманием к естественным линиям тела, чистому негативному
-          пространству и спокойному контрасту, который сохраняет читаемость после заживления.
+          В этом архиве собраны выполненные татуировки в шести основных направлениях: тёмная
+          ботаника, цветочные композиции, шипастый органичный орнамент, тонкая чёрная графика,
+          гравюрная иллюстрация и готика. Каждая работа строится с вниманием к естественным линиям
+          тела, чистому негативному пространству и спокойному контрасту, который сохраняет
+          читаемость после заживления.
         </p>
         <p className="text-sm leading-relaxed text-muted sm:text-base">
           Все фотографии показаны без искажающих фильтров, чтобы можно было честно оценить
@@ -264,12 +266,12 @@ export function WorksPage({ onBookSimilar }: WorksPageProps = {}) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {STYLE_LIST.map((style) => (
             <Link
               key={style.slug}
               to={style.path}
-              className="group relative flex flex-col justify-between border border-brass/25 bg-forest-card/75 p-5 transition-[border-color,background-color,transform] duration-200 hover:border-brass/65 hover:bg-forest-card active:scale-[0.99] sm:last:col-span-2 lg:last:col-span-1"
+              className="group relative flex flex-col justify-between border border-brass/25 bg-forest-card/75 p-5 transition-[border-color,background-color,transform] duration-200 hover:border-brass/65 hover:bg-forest-card active:scale-[0.99]"
             >
               <GothicCorners className="text-brass/45 transition-colors duration-200 group-hover:text-brass/85" />
               <div>
@@ -280,6 +282,55 @@ export function WorksPage({ onBookSimilar }: WorksPageProps = {}) {
               </div>
               <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.08em] text-brass uppercase transition-colors group-hover:text-bone">
                 <span>Подробнее</span>
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Placements Directory («По зонам тела») */}
+      <section
+        aria-labelledby="placements-directory-heading"
+        className="mt-12 border-t border-brass/20 pt-10 sm:mt-16 sm:pt-12"
+      >
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <h2
+              id="placements-directory-heading"
+              className="font-display text-2xl font-normal text-bone sm:text-3xl"
+            >
+              По зонам тела
+            </h2>
+            <p className="mt-2 text-xs leading-relaxed text-muted sm:text-sm">
+              Подробно о посадке эскиза, ощущениях во время сеанса и особенностях заживления на
+              разных участках тела.
+            </p>
+          </div>
+          <Link
+            to="/guides/bolno-li-delat-tatu/"
+            className="group inline-flex min-h-[44px] items-center text-xs font-medium tracking-[0.08em] text-brass uppercase transition-colors duration-150 hover:text-bone"
+          >
+            <span className="border-b border-brass/35 pb-0.5 transition-colors duration-150 group-hover:border-bone">
+              Карта боли по зонам
+            </span>
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {PLACEMENT_LIST.map((place) => (
+            <Link
+              key={place.slug}
+              to={place.path}
+              className="group relative flex flex-col justify-between border border-brass/24 bg-bark-espresso/70 p-5 transition-[border-color,background-color,transform] duration-200 hover:border-brass/65 hover:bg-bark-espresso active:scale-[0.99]"
+            >
+              <GothicCorners className="text-brass/40 transition-colors duration-200 group-hover:text-brass/80" />
+              <div>
+                <h3 className="font-display text-2xl font-normal text-bone">{place.navLabel}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-muted">{place.shortDescription}</p>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.08em] text-brass uppercase transition-colors group-hover:text-bone">
+                <span>Смотреть зону</span>
                 <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
               </span>
             </Link>

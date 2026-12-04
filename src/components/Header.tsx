@@ -15,6 +15,7 @@ const NAV_LINKS = [
   { to: '/works/', label: COPY.nav.works },
   { to: '/prices/', label: 'Цены' },
   { to: '/care/', label: 'Уход' },
+  { to: '/guides/', label: 'Гид' },
   { to: '/about/', label: 'О мастере' },
   { to: '/contacts/', label: 'Контакты' },
 ] as const;
@@ -73,7 +74,9 @@ export function Header({ fishDocked = true }: HeaderProps) {
   }, [menuOpen]);
 
   const isActive = (to: string) =>
-    pathname === to || (to === '/works/' && pathname.startsWith('/styles/'));
+    pathname === to ||
+    (to === '/works/' && (pathname.startsWith('/styles/') || pathname.startsWith('/mesta/'))) ||
+    (to === '/guides/' && pathname.startsWith('/guides/'));
 
   const handleCloseDrawer = () => {
     setMenuOpen(false);

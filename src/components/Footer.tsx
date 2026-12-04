@@ -1,7 +1,7 @@
 import { MapPin } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { Link } from '../router';
-import { STYLE_LINKS } from '../routes';
+import { PLACEMENT_LINKS, STYLE_LINKS } from '../routes';
 import { trackGoal } from '../utils/analytics';
 import { LaceTrim, WaxSealStamp } from './EngravedOrnaments';
 
@@ -9,6 +9,7 @@ const SECTION_LINKS = [
   { to: '/works/', label: 'Работы' },
   { to: '/prices/', label: 'Цены' },
   { to: '/care/', label: 'Уход' },
+  { to: '/guides/', label: 'Гид' },
   { to: '/about/', label: 'О мастере' },
   { to: '/contacts/', label: 'Контакты' },
 ] as const;
@@ -34,7 +35,7 @@ export function Footer() {
               className="group inline-flex min-h-[44px] items-center gap-4"
             >
               <WaxSealStamp size="lg" className="shrink-0 transition-transform duration-200 group-active:scale-[0.96]" />
-              <div>
+              <span className="block">
                 <span className="font-display block text-2xl leading-none text-bone">
                   {SITE_CONFIG.brandMarkText}
                   <span className="sr-only"> — тату-мастер {SITE_CONFIG.artistName}</span>
@@ -42,7 +43,7 @@ export function Footer() {
                 <span className="mt-1.5 block text-xs text-muted">
                   {SITE_CONFIG.city}, {SITE_CONFIG.studio.metro}
                 </span>
-              </div>
+              </span>
             </Link>
 
             <p className="mt-4 text-xs leading-relaxed text-muted">
@@ -159,8 +160,26 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Compact Placements Row («По зонам тела») */}
+        <div className="mt-8 border-t border-brass/16 pt-4 lg:mt-10 lg:pt-5">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-0 text-xs">
+            <span className="inline-flex min-h-[44px] items-center text-[11px] font-medium tracking-[0.12em] text-sage uppercase">
+              По зонам тела
+            </span>
+            {PLACEMENT_LINKS.map((place) => (
+              <Link
+                key={place.slug}
+                to={place.path}
+                className="editorial-link min-h-[44px] text-muted transition-colors duration-150 hover:text-bone"
+              >
+                {place.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+
         {/* Quiet Bottom Legal Line */}
-        <div className="mt-8 border-t border-brass/16 pt-4 text-xs text-muted lg:mt-12 lg:pt-5">
+        <div className="mt-2 border-t border-brass/16 pt-4 text-xs text-muted lg:pt-5">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-0">
             <Link
               to="/terms/"

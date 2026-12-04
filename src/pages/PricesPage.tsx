@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Check } from 'lucide-react';
+import { ArrowUpRight, Check, Send } from 'lucide-react';
 import { GothicCorners, LaceDivider } from '../components/EngravedOrnaments';
 import { PageShell } from '../components/PageShell';
 import { PRICE_TIERS, SITE_CONFIG } from '../config/siteConfig';
@@ -91,6 +91,32 @@ export function PricesPage() {
             </article>
           ))}
         </div>
+
+        {/* Low-Friction Quick Quote CTA Bar */}
+        <div className="engraved-frame relative mt-8 flex flex-col gap-5 bg-forest-card/85 p-6 shadow-[0_18px_44px_rgba(0,0,0,0.38)] sm:p-7 lg:flex-row lg:items-center lg:justify-between">
+          <GothicCorners className="text-brass/60" />
+          <div className="relative z-10 max-w-2xl">
+            <p className="font-display text-2xl font-normal text-bone sm:text-[1.7rem]">
+              Пришлите идею и примерный размер — назову точную цену за 5 минут
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-muted sm:text-sm">
+              Достаточно указать зону тела, ориентир в сантиметрах и приложить 1–2 референса.
+              Расчёт ни к чему не обязывает.
+            </p>
+          </div>
+          <div className="relative z-10 flex shrink-0 flex-col gap-2.5 sm:flex-row">
+            <a
+              href={SITE_CONFIG.socials.telegramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackGoal('click_telegram', { source: 'prices_quote' })}
+              className="inline-flex min-h-[48px] items-center justify-center gap-2.5 border border-bone/35 bg-bone px-6 text-xs font-medium tracking-[0.12em] text-forest-deep uppercase transition-[background-color,transform] duration-150 hover:bg-vellum active:scale-[0.98]"
+            >
+              <Send className="h-3.5 w-3.5 shrink-0" strokeWidth={1.7} />
+              <span>Узнать точную цену</span>
+            </a>
+          </div>
+        </div>
       </section>
 
       <LaceDivider className="my-12 sm:my-16" />
@@ -154,6 +180,17 @@ export function PricesPage() {
             ровная поверхность предплечья или бедра. Все детали мы спокойно проговариваем заранее,
             чтобы вы понимали финальную сумму до начала сеанса.
           </p>
+          <div className="pt-1">
+            <Link
+              to="/guides/skolko-stoit-tatu/"
+              className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs font-medium tracking-[0.08em] text-brass uppercase transition-colors duration-150 hover:text-bone"
+            >
+              <span className="border-b border-brass/35 pb-0.5 transition-colors duration-150 group-hover:border-bone">
+                Подробно о том, из чего складывается цена татуировки
+              </span>
+              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
+            </Link>
+          </div>
         </div>
 
         <div className="space-y-3">

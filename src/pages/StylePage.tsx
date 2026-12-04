@@ -32,6 +32,25 @@ function formatFolioNumber(index: number): string {
   return String(index + 1).padStart(2, '0');
 }
 
+function getPlacementPath(zone: string): string | null {
+  const lower = zone.toLowerCase();
+  if (lower.includes('бедр')) return '/mesta/na-bedre/';
+  if (lower.includes('плеч')) return '/mesta/na-pleche/';
+  if (lower.includes('предплеч') || lower.includes('рук') || lower.includes('запяст'))
+    return '/mesta/na-ruke/';
+  if (lower.includes('ше')) return '/mesta/na-shee/';
+  return null;
+}
+
+function getOtherStyleGridSpan(index: number, total: number): string {
+  if (total === 5) {
+    if (index < 3) return 'lg:col-span-2';
+    if (index === 3) return 'lg:col-span-3';
+    return 'sm:col-span-2 lg:col-span-3';
+  }
+  return '';
+}
+
 interface WorkPlateCardProps {
   work: TattooWork;
   folioNumber: string;
@@ -46,9 +65,9 @@ function WorkPlateCard({ work, folioNumber, onOpen }: WorkPlateCardProps) {
       <button
         type="button"
         onClick={(e) => onOpen(e.currentTarget)}
-        aria-label={`${COPY.works.lightbox.zoomIn}: ${work.title}, ${work.placement}`}
         className="flex h-full w-full flex-col text-left focus-visible:outline-offset-4 active:scale-[0.992]"
       >
+        <span className="sr-only">{COPY.works.lightbox.zoomIn}: </span>
         <div className="relative aspect-[3/4] w-full overflow-hidden bg-forest-deep">
           <img
             src={work.card ?? work.image}
@@ -398,6 +417,38 @@ export function StylePage({ slug, onBookSimilar }: StylePageProps) {
           ))}
         </section>
 
+        {style.symbolism && (
+          <section
+            aria-labelledby="style-symbolism-heading"
+            className="max-w-3xl space-y-4 border-t border-brass/20 pt-10"
+          >
+            <h2
+              id="style-symbolism-heading"
+              className="font-display text-3xl font-normal text-bone sm:text-4xl"
+            >
+              {style.symbolism.heading}
+            </h2>
+            {style.symbolism.paragraphs.map((paragraph, idx) => (
+              <p key={idx} className="text-sm leading-relaxed text-muted sm:text-base">
+                {paragraph}
+              </p>
+            ))}
+            {(style.slug === 'cvety' || style.slug === 'botanika') && (
+              <div className="pt-1">
+                <Link
+                  to="/guides/znachenie-tatu-cvetov/"
+                  className="group inline-flex min-h-[44px] items-center gap-1.5 text-xs font-medium tracking-[0.08em] text-brass uppercase transition-colors duration-150 hover:text-bone"
+                >
+                  <span className="border-b border-brass/35 pb-0.5 transition-colors duration-150 group-hover:border-bone">
+                    Читать подробный гид по значениям цветов и растений
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
+                </Link>
+              </div>
+            )}
+          </section>
+        )}
+
         <section
           aria-labelledby="style-anatomy-heading"
           className="grid grid-cols-1 gap-8 border-t border-brass/20 pt-10 lg:grid-cols-12 lg:gap-10"
@@ -424,14 +475,25 @@ export function StylePage({ slug, onBookSimilar }: StylePageProps) {
               линий:
             </p>
             <ul className="mt-4 grid grid-cols-2 gap-2.5 text-xs text-bone/90">
-              {style.placements.map((zone) => (
-                <li
-                  key={zone}
-                  className="border border-border-moss bg-forest-deep/65 px-3 py-2.5 text-center"
-                >
-                  {zone}
-                </li>
-              ))}
+              {style.placements.map((zone) => {
+                const placementPath = getPlacementPath(zone);
+                return (
+                  <li key={zone}>
+                    {placementPath ? (
+                      <Link
+                        to={placementPath}
+                        className="flex min-h-[44px] items-center justify-center border border-border-moss bg-forest-deep/65 px-3 py-2 text-center transition-[border-color,color] duration-150 hover:border-brass/65 hover:text-brass"
+                      >
+                        {zone}
+                      </Link>
+                    ) : (
+                      <span className="flex min-h-[44px] items-center justify-center border border-border-moss bg-forest-deep/65 px-3 py-2 text-center">
+                        {zone}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </section>
@@ -550,14 +612,18 @@ export function StylePage({ slug, onBookSimilar }: StylePageProps) {
 
         <div
           className={`grid grid-cols-1 gap-5 ${
-            otherStyles.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'
+            otherStyles.length === 5
+              ? 'sm:grid-cols-2 lg:grid-cols-6'
+              : otherStyles.length === 4
+                ? 'sm:grid-cols-2 lg:grid-cols-4'
+                : 'sm:grid-cols-3'
           }`}
         >
-          {otherStyles.map((other) => (
+          {otherStyles.map((other, idx) => (
             <Link
               key={other.slug}
               to={other.path}
-              className="group relative flex flex-col justify-between border border-brass/25 bg-forest-card/70 p-5 transition-[border-color,background-color,transform] duration-200 hover:border-brass/65 hover:bg-forest-card active:scale-[0.99]"
+              className={`group relative flex flex-col justify-between border border-brass/25 bg-forest-card/70 p-5 transition-[border-color,background-color,transform] duration-200 hover:border-brass/65 hover:bg-forest-card active:scale-[0.99] ${getOtherStyleGridSpan(idx, otherStyles.length)}`}
             >
               <GothicCorners className="text-brass/45 transition-colors duration-200 group-hover:text-brass/85" />
               <div>

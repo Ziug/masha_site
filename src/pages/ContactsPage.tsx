@@ -2,6 +2,7 @@ import { ArrowUpRight, Clock, ExternalLink, MapPin, Send } from 'lucide-react';
 import { GothicCorners, LaceTrim } from '../components/EngravedOrnaments';
 import { PageShell } from '../components/PageShell';
 import { SITE_CONFIG } from '../config/siteConfig';
+import { CONTACTS_FAQ } from '../data/faqs';
 import { Link } from '../router';
 import { trackGoal } from '../utils/analytics';
 
@@ -209,6 +210,69 @@ export function ContactsPage() {
         </div>
       </section>
 
+      {/* Adjacent Metro Walking Routes (Владимирская & Лиговский проспект) */}
+      <section aria-label="Пешие маршруты от соседних станций метро" className="mt-14 sm:mt-18">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <article className="relative border border-brass/25 bg-forest-card/75 p-6 sm:p-7">
+            <GothicCorners className="text-brass/50" />
+            <h2 className="font-display text-2xl font-normal text-bone sm:text-[1.75rem]">
+              Тату у м. Владимирская (5 минут пешком)
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              Станции «Владимирская» и «Достоевская» образуют единый пересадочный узел, поэтому
+              дорога от выхода с красной ветки занимает около пяти минут спокойным шагом. Выйдите на
+              Владимирскую площадь, перейдите дорогу к началу улицы Достоевского и двигайтесь прямо
+              вдоль исторической застройки до дома 40-44Б.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              Тату-коворкинг «{SITE_CONFIG.studio.spaceName}» расположен на тихой стороне улицы:
+              после подтверждения записи я высылаю точный ориентир входа и номер домофона, чтобы вы
+              нашли дверь без лишних поисков.
+            </p>
+          </article>
+
+          <article className="relative border border-brass/25 bg-forest-card/75 p-6 sm:p-7">
+            <GothicCorners className="text-brass/50" />
+            <h2 className="font-display text-2xl font-normal text-bone sm:text-[1.75rem]">
+              Тату рядом с м. Лиговский проспект (7–8 минут пешком)
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              От станции метро «Лиговский проспект» удобно дойти пешком за 7–8 минут. После выхода
+              из вестибюля направляйтесь по улице Разъезжей в сторону центра (мимо уютных кофеен и
+              кварталов старого фонда), затем сверните направо на улицу Достоевского и пройдите
+              буквально один квартал до дома 40-44Б.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              Если вы едете на автомобиле, по улице Достоевского и соседней Разъезжей действует
+              зона городской платной парковки Центрального района — место обычно находится в паре
+              минут ходьбы от входа.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      {/* Local Route FAQs (synced 1:1 with FAQPage JSON-LD) */}
+      <section aria-labelledby="contacts-faq-heading" className="mt-14 sm:mt-18">
+        <h2
+          id="contacts-faq-heading"
+          className="font-display text-2xl font-normal text-bone sm:text-3xl"
+        >
+          Частые вопросы о дороге
+        </h2>
+        <dl className="mt-5 divide-y divide-brass/20 border-t border-b border-brass/20">
+          {CONTACTS_FAQ.map((item) => (
+            <div key={item.question} className="py-5">
+              <dt className="font-display text-xl font-normal text-bone sm:text-2xl">
+                {item.question}
+              </dt>
+              <dd className="mt-2 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
+                {item.answer}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       {/* Quiet Related Links */}
       <section
         aria-label="Полезные разделы"
@@ -220,6 +284,9 @@ export function ContactsPage() {
           </Link>
           <Link to="/care/" className="editorial-link min-h-[44px] hover:text-bone">
             Подготовка и уход
+          </Link>
+          <Link to="/guides/" className="editorial-link min-h-[44px] hover:text-bone">
+            Гид по татуировкам
           </Link>
           <Link to="/terms/" className="editorial-link min-h-[44px] hover:text-bone">
             Правила записи

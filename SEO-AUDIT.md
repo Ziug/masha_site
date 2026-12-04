@@ -429,3 +429,55 @@ On-site SEO gets you eligible; **off-page local authority + reviews** puts you i
      - Build **30–50+ reviews** on Google Maps & Yandex Maps mentioning *«тату СПб»*, *«Достоевская»*, *«ботаника»*, *«готика»*.
      - Add **20+ local citations/backlinks** (VK, iNKPPL, 2GIS, Zoon, Profi.ru, Yell, Яндекс Услуги, Avito, Pinterest).
      - Expand with **high-intent placement/topic pages** later: `тату на бедре спб`, `тату на предплечье спб`, `тату для девушек спб`, `тату минимализм спб`.
+
+
+---
+
+## 9. Deep Competitor Analysis: Non-Geo Queries & Adjacent Metros (2026-12-04)
+
+> **Live Milestones (Day 2 after deploy):**
+> - **`тату достоевская`** → **#1** on Google (iPhone, Brave Incognito, Chrome)
+> - **`тату маша` / `тату машкет`** → **#1**
+> - **`тату спб готика`** → **#2** (within 14 hours of launching `/styles/gotika/`!)
+> - **`тату спб гравюр`** → **#7**
+> - *(Note: Orion Incognito strips local SPb geolocation/IP context, showing generic all-Russia SERPs instead of SPb results.)*
+
+### Competitor Sitemap & Content Scale Audit
+
+| Competitor | Total Indexed URLs | Core Content Architecture | Why They Rank Without `спб` |
+| :--- | :---: | :--- | :--- |
+| **`artofpain.ru`** | **7,716** | `/gallery` (6,677), `/vidy-tatuirovok` (350), `/eskizy` (256), `/stati` (199), `/stili-tatuirovok` (122), `/mesta` (80), `/ceny` (2) | Massive topical authority: e.g., `/vidy-tatuirovok/cvety` has **2,689 words, 106 images, 203 links**, combining gallery + sketches + symbolism + SPb booking; `/ceny` has **2,805 words, 87 images**. |
+| **`tattoo-firmika.ru`** | **328** | Programmatic aggregator: `/p_a2_nav_metro`, `/p_a2_nav_districts`, `/p_a2_nav_prices`, `/p_page_main_articles` | Pure directory capturing every SPb metro, district, and price query via aggregated studio listings. |
+| **`tattooroy.ru`** | **153** | `/blog` (82 articles incl. `/blog/stili-tatu/stil-tatuirovki-gravyura`), `/services` (40), `/master` (12) | Topical blog cluster (82 symbol/style guides) + physical address on Лиговский пр., 74 + strong backlinks & reviews. |
+| **`tattoo-spb.ru`** | **48** | `/services/price` (628 words, 13 imgs), `/faq/153-tattooprice` (328 words), `/aboutus/tattoocabinet` | Exact-match `<title>` & `<h1>` (`Тату цены`) + shows **real tattoo photos paired with session duration & price**. |
+| **`broskiytattoo.ru`** | Multi-page + store | Strong `TattooParlor` + `GeoCoordinates` schema, dark blackwork/gothic niche, 1,896 words on `/` | Strong niche authority in dark graphics/gothic + clean technical SEO (even though located in Moscow). |
+| **`mashkettattoo.ru` (Us)** | **13** | 5 styles, works, prices, care, about, contacts, privacy, terms | Technically cleaner than most competitors, **already winning local SPb queries**, but needs a **topical guide/motif cluster + photo-with-price examples + external backlinks** to break into non-geo queries. |
+
+### Action Plan for Target Queries
+
+#### 1. Non-Geo Style & Motif Queries (`тату цветы`, `тату готика`, `тату ботаника`, `тату гравюра`)
+- **Why we disappear without `спб`:** Non-geo queries trigger **informational + gallery + symbolism** intent across all of Russia (where `artofpain.ru` has 2,600-word guides and 100+ photos).
+- **On-site fixes:**
+  1. **Add `/styles/cvety/` (`Тату цветы — фото, эскизы, значения и цены | СПб`)**: Dedicated page for floral/flower tattoos (lilies, roses, ferns, wild herbs) pairing Masha's botanical works with flower meanings, placement tips, and pricing.
+  2. **Put pure non-geo keyword FIRST in `<title>`** on style pages (e.g., `Тату гравюра — фото, особенности стиля и цены в СПб | Маша`), and add a compact **«Особенности и символизм стиля»** section to `/styles/gotika/`, `/styles/botanika/`, `/styles/gravyura/`.
+  3. **Add 4 placement pages** matching Masha's real works: `/mesta/na-bedre/`, `/mesta/na-pleche/`, `/mesta/na-ruke/`, `/mesta/na-shee/` (captures `тату на бедре`, `тату на плече`, `тату на шее`).
+
+#### 2. Generic High-Intent & Informational Queries (`тату цена/цены`, `тату как сделать`, etc.)
+- **Upgrade `/prices/` for `тату цена` / `тату цены`:**
+  - Put `Тату цены — сколько стоит сделать татуировку в СПб` in `<title>` and add an `<h2>` section **«Примеры работ и примерная стоимость»** showing Masha's real 9 tattoos with their size & approximate price range (proven winning pattern from `tattoo-spb.ru/services/price`!).
+- **Add a high-intent `/guides/` (blog/knowledge) cluster (5–6 evergreen Russian guides, 1,000–1,500 words each):**
+  1. **`/guides/kak-sdelat-tatu/`** — *Как сделать тату: пошаговый гид для первого раза* (`тату как сделать`, `первая татуировка`)
+  2. **`/guides/bolno-li-delat-tatu/`** — *Больно ли делать тату: карта боли по частям тела* (`больно ли делать тату`)
+  3. **`/guides/zazhivlenie-tatu-po-dnyam/`** — *Заживление тату по дням: уход, плёнка и ошибки* (`заживление тату по дням`, `уход за тату`)
+  4. **`/guides/znachenie-tatu-cvetov/`** — *Значение тату цветов и ботаники: лилии, розы, шипы, папоротник* (`значение тату цветы`, `тату лилия значение`)
+  5. **`/guides/skolko-stoit-tatu/`** — *От чего зависит цена татуировки: размер, детализация и сеансы* (`сколько стоит тату`, `почему тату столько стоит`)
+
+#### 3. Adjacent Subway Stations (`тату лиговский`, `тату владимирская`)
+- We already hit **#1 for `тату достоевская`**!
+- **Why `лиговский` and `владимирская` lag:** `tattooroy.ru` and `syndrome.tattoo` have physical addresses on Лиговский пр., while `/contacts/` leads with `Достоевская`.
+- **Action:**
+  - Add dedicated `<h2>` walking-route blocks on `/contacts/`: **«Тату у м. Владимирская (5 минут пешком)»** and **«Тату рядом с м. Лиговский проспект (7–8 минут пешком)»** with exact landmarks, street directions, and FAQ answers.
+  - Mention all 3 stations (`Достоевская`, `Владимирская`, `Лиговский проспект`) in your **Яндекс Карты, 2GIS, Google Business Profile, VK, and Zoon** descriptions.
+
+#### 4. Off-Page Authority (Required to Beat 10-Year-Old Domains on Non-Geo Queries)
+- Register free profiles linking to `https://mashkettattoo.ru/` on: **Яндекс Карты**, **2GIS**, **Google Business Profile**, **VK group**, **iNKPPL.com**, **Zoon.ru**, **Profi.ru**, **Яндекс Услуги**, **Avito Услуги**, and **Pinterest** (pin every tattoo with Russian keywords linking back to `/styles/*`).

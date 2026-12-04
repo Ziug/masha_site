@@ -12,6 +12,9 @@ import type { BookingReference, TattooWork } from './data/works';
 import { AboutPage } from './pages/AboutPage';
 import { CarePage } from './pages/CarePage';
 import { ContactsPage } from './pages/ContactsPage';
+import { GuidePage } from './pages/GuidePage';
+import { GuidesIndexPage } from './pages/GuidesIndexPage';
+import { PlacementPage } from './pages/PlacementPage';
 import { PricesPage } from './pages/PricesPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { StylePage } from './pages/StylePage';
@@ -106,6 +109,39 @@ export function AppRoutes() {
       break;
     case 'style-gotika':
       page = <StylePage slug="gotika" onBookSimilar={handleBookSimilar} />;
+      break;
+    case 'style-cvety':
+      page = <StylePage slug="cvety" onBookSimilar={handleBookSimilar} />;
+      break;
+    case 'mesta-na-bedre':
+      page = <PlacementPage slug="na-bedre" onBookSimilar={handleBookSimilar} />;
+      break;
+    case 'mesta-na-pleche':
+      page = <PlacementPage slug="na-pleche" onBookSimilar={handleBookSimilar} />;
+      break;
+    case 'mesta-na-ruke':
+      page = <PlacementPage slug="na-ruke" onBookSimilar={handleBookSimilar} />;
+      break;
+    case 'mesta-na-shee':
+      page = <PlacementPage slug="na-shee" onBookSimilar={handleBookSimilar} />;
+      break;
+    case 'guides':
+      page = <GuidesIndexPage />;
+      break;
+    case 'guide-kak-sdelat-tatu':
+      page = <GuidePage slug="kak-sdelat-tatu" />;
+      break;
+    case 'guide-bolno-li-delat-tatu':
+      page = <GuidePage slug="bolno-li-delat-tatu" />;
+      break;
+    case 'guide-zazhivlenie-tatu-po-dnyam':
+      page = <GuidePage slug="zazhivlenie-tatu-po-dnyam" />;
+      break;
+    case 'guide-znachenie-tatu-cvetov':
+      page = <GuidePage slug="znachenie-tatu-cvetov" />;
+      break;
+    case 'guide-skolko-stoit-tatu':
+      page = <GuidePage slug="skolko-stoit-tatu" />;
       break;
     case 'prices':
       page = <PricesPage />;
