@@ -101,19 +101,27 @@ export function RouterProvider({ initialPath, children }: RouterProviderProps) {
 
   const isFirstRender = useRef(true);
 
-  // Keep document.title, meta description, and Yandex.Metrika hits in sync during client-side navigation
+  // Keep document.title, meta description, canonical, og:url, and Yandex.Metrika hits in sync during client-side navigation
   useEffect(() => {
     if (typeof document === 'undefined') return;
-    const route = getRouteByPath(pathname);
+    const route = getRouteByPath(pathname) ?? getRouteByPath('/');
     if (route) {
       document.title = route.title;
       const descEl = document.querySelector('meta[name="description"]');
       if (descEl) {
         descEl.setAttribute('content', route.description);
       }
-      const canonicalEl = document.querySelector('link[rel="canonical"]');
-      if (canonicalEl) {
-        canonicalEl.setAttribute('href', route.canonical);
+      let canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link');
+        canonicalEl.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalEl);
+      }
+      canonicalEl.setAttribute('href', route.canonical);
+
+      const ogUrlEl = document.querySelector('meta[property="og:url"]');
+      if (ogUrlEl) {
+        ogUrlEl.setAttribute('content', route.canonical);
       }
     }
 

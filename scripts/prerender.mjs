@@ -36,7 +36,22 @@ function replaceMetaByProperty(html, property, content) {
   );
 }
 
+const CANONICAL_PREFIX = 'https://mashkettattoo.ru/';
+
+function assertValidCanonical(route) {
+  if (
+    typeof route.canonical !== 'string' ||
+    !route.canonical.startsWith(CANONICAL_PREFIX) ||
+    !route.canonical.endsWith('/')
+  ) {
+    throw new Error(
+      `Invalid canonical URL for route "${route.id}" (${route.path}): "${route.canonical}"`
+    );
+  }
+}
+
 function applyRouteHead(template, route) {
+  assertValidCanonical(route);
   let html = template;
 
   html = html.replace(
@@ -46,10 +61,12 @@ function applyRouteHead(template, route) {
 
   html = replaceMetaByName(html, 'description', route.description);
 
-  html = html.replace(
-    /<link\s+[^>]*rel="canonical"[^>]*\/?>/i,
-    `<link rel="canonical" href="${escapeHtmlAttr(route.canonical)}" />`
-  );
+  const canonicalTag = `<link rel="canonical" href="${escapeHtmlAttr(route.canonical)}" />`;
+  const canonicalRegex = /<link\s+[^>]*rel="canonical"[^>]*\/?>/i;
+  if (!canonicalRegex.test(html)) {
+    throw new Error('Could not find <link rel="canonical" ...> placeholder in dist/index.html');
+  }
+  html = html.replace(canonicalRegex, canonicalTag);
 
   html = replaceMetaByProperty(html, 'og:url', route.canonical);
   html = replaceMetaByProperty(html, 'og:title', route.ogTitle);

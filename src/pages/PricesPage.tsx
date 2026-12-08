@@ -7,6 +7,41 @@ import { PRICES_FAQ } from '../data/faqs';
 import { Link } from '../router';
 import { trackGoal } from '../utils/analytics';
 
+const POPULAR_ZONES = [
+  {
+    zone: 'Запястье',
+    typicalSize: 'до 5 см или 5–7 см',
+    priceRange: '4 000 – 6 000 ₽',
+    note: 'Обычно выбирают миниатюру: тонкую ветвь, символ или аккуратную графику с небольшим отступом от сгиба кисти.',
+    linkTo: '/mesta/na-ruke/',
+    linkLabel: 'Тату на руке',
+  },
+  {
+    zone: 'Предплечье',
+    typicalSize: '8–15 см',
+    priceRange: '6 000 – 11 000 ₽',
+    note: 'Ровная спокойная кожа подходит для тонкой графики, гравюрных миниатюр, вертикальных цветов и браслетов.',
+    linkTo: '/mesta/na-ruke/',
+    linkLabel: 'Подробнее о зоне',
+  },
+  {
+    zone: 'Плечо',
+    typicalSize: '10–15+ см',
+    priceRange: 'от 9 000 ₽',
+    note: 'Удобная зона для шипастого орнамента, гравюры и ботаники, которые естественно огибают рельеф руки.',
+    linkTo: '/mesta/na-pleche/',
+    linkLabel: 'Тату на плече',
+  },
+  {
+    zone: 'Шея',
+    typicalSize: 'до 5–10 см',
+    priceRange: '4 000 – 8 000 ₽',
+    note: 'Тонкая графика или миниатюра с учётом высокой чувствительности и подвижности кожи; крупные проекты считаются отдельно.',
+    linkTo: '/mesta/na-shee/',
+    linkLabel: 'Тату на шее',
+  },
+] as const;
+
 const INCLUDED_ITEMS = [
   {
     title: 'Консультация и композиция',
@@ -117,6 +152,62 @@ export function PricesPage() {
             </a>
           </div>
         </div>
+      </section>
+
+      <LaceDivider className="my-12 sm:my-16" />
+
+      {/* Popular Zones Price Reference Ledger */}
+      <section aria-labelledby="zones-heading">
+        <h2 id="zones-heading" className="font-display text-3xl font-normal text-bone sm:text-4xl">
+          Ориентир по популярным зонам
+        </h2>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          Итоговая сумма всегда считается по конкретному эскизу, но по привычным для каждой зоны
+          размерам удобно оценить бюджет заранее.
+        </p>
+
+        <div className="mt-7 divide-y divide-brass/20 border-t border-b border-brass/20">
+          {POPULAR_ZONES.map((item) => (
+            <article
+              key={item.zone}
+              className="grid grid-cols-1 gap-3 py-5 md:grid-cols-12 md:items-baseline md:gap-6"
+            >
+              <div className="md:col-span-3">
+                <h3 className="font-display text-2xl font-normal text-bone">{item.zone}</h3>
+                <p className="mt-1 text-xs tracking-[0.08em] text-sage uppercase tabular-nums">
+                  {item.typicalSize}
+                </p>
+              </div>
+              <p className="text-sm leading-relaxed text-muted md:col-span-5">{item.note}</p>
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1 md:col-span-4 md:flex-col md:items-end md:justify-start md:gap-1 md:pt-0">
+                <p className="text-base font-medium text-brass tabular-nums sm:text-lg">
+                  {item.priceRange}
+                </p>
+                <Link
+                  to={item.linkTo}
+                  className="group inline-flex min-h-[44px] items-center gap-1 text-xs font-medium tracking-[0.08em] text-bone/90 uppercase transition-colors duration-150 hover:text-brass"
+                >
+                  <span className="border-b border-brass/35 pb-0.5 transition-colors duration-150 group-hover:border-brass">
+                    {item.linkLabel}
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-brass/80" strokeWidth={1.6} />
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted">
+          Для более крупных ботанических и орнаментальных композиций от 12–15 см часто выбирают
+          бедро — подробнее о масштабе и посадке на странице{' '}
+          <Link
+            to="/mesta/na-bedre/"
+            className="editorial-link text-bone transition-colors duration-150 hover:text-brass"
+          >
+            тату на бедре
+          </Link>
+          .
+        </p>
       </section>
 
       <LaceDivider className="my-12 sm:my-16" />
